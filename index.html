@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>SchoolOS</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-title" content="SchoolOS">
+<meta name="theme-color" content="#0b1b3b">
 <meta name="claude:search" content="Portal escolar em português para uma turma do 3º ano de Eletrotécnica. Mostra aulas do dia, calendário, horários por turma, mural de avisos, biblioteca de materiais, mapa de avaliações e uma área pessoal com tarefas, notas, lembretes e metas. Dá para ver nos modos aluno, representante e administração. Visual de aplicativo de celular em azul-marinho e azul-claro, com cartões arredondados e ilustrados e menu em pílula, com cores que a pessoa pode trocar. Agenda escolar, school portal, student planner.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,7 +21,7 @@
   --azul-txt:light-dark(#1f4fa8,#a9c7ff);--ativo:light-dark(#0b1b3b,#a9c7ff);--ativo-t:light-dark(#fff,#0b1b3b);--verm:light-dark(#b3261e,#ffa39c);
   --sombra:0 10px 30px light-dark(rgb(20 40 90/.07),rgb(0 0 0/.25));--lat:max(18px,2.6vw)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1{font-size:clamp(28px,4vw,38px);line-height:1.15;font-weight:600;margin:0;letter-spacing:-.02em}
 h2{font-size:18px;line-height:1.3;font-weight:600;margin:0}h3{font-size:16px;line-height:1.35;font-weight:600;margin:0}
@@ -217,7 +222,7 @@ body.porta #papel,body.porta #lado,body.porta #baixo{display:none!important}body
 @media(max-width:699px){
   .portas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.portas a{padding:16px}
   .par{grid-template-columns:minmax(0,1fr)}.b-equipe{order:3}
-  .porta-c{display:block}.porta-t{padding:26px 24px 62px}.porta-t .il{width:128px;height:102px;margin-bottom:10px}.porta-f{position:relative;margin-top:-34px;padding:0 16px 32px;justify-content:start}
+  .porta-c{display:block}.porta-t{padding:26px 24px 62px}.porta-t .il{width:128px;height:102px;margin-bottom:10px}.porta-f{position:relative;margin-top:-34px;padding:0 16px 32px;justify-content:start}.porta-c:has(.porta-f>div>[data-m=menu]) .porta-t{padding-bottom:26px}.porta-c:has(.porta-f>div>[data-m=menu]) .porta-f{margin-top:0;padding-top:12px;gap:10px}
   .ini{display:flex;flex-direction:column;align-items:stretch;gap:16px}.col{display:contents}.b-rapido{order:1}.b-aulas{order:2}.b-prazos{order:3}.b-avisos{order:4}
   .oi{flex-wrap:wrap}.oi-t{order:5;flex-basis:100%}.avatar{margin-right:auto}.oi .procura{display:none}.lupa{display:grid}
   .cab{margin:-18px calc(-1*var(--lat)) 0;padding:18px var(--lat) 52px;border-radius:0}
@@ -1373,6 +1378,15 @@ function comecar(s) {
 }
 if (hot?.ready) hot.ready(comecar); else comecar(hot?.data);
 }
+
+/* dois toques seguidos não aproximam a tela no iPhone; o zoom com dois dedos continua */
+let ultToque = 0, moveu = false;
+addEventListener('touchstart', () => { moveu = false; }, { passive: true });
+addEventListener('touchmove', () => { moveu = true; }, { passive: true });
+addEventListener('touchend', e => {
+  const rapido = e.timeStamp - ultToque < 400; ultToque = e.timeStamp;
+  if (rapido && !moveu && !e.touches.length && e.cancelable && !e.target.closest('button,a,input,select,textarea,summary,label')) e.preventDefault();
+}, { passive: false });
 </script>
 </body>
 </html>
