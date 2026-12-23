@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>SchoolOS</title>
-<meta name="claude:search" content="Portal escolar em português, que começa em branco para a pessoa preencher. Mostra aulas do dia, calendário, horários por turma, mural de avisos, biblioteca de materiais, mapa de avaliações e uma área pessoal com tarefas, notas, lembretes e metas. Dá para ver nos modos aluno, representante e administração. Visual de aplicativo de celular em azul-marinho e azul-claro, com cartões arredondados e ilustrados e menu em pílula. Agenda escolar, school portal, student planner.">
+<meta name="claude:search" content="Portal escolar em português para uma turma do 3º ano de Eletrotécnica. Mostra aulas do dia, calendário, horários por turma, mural de avisos, biblioteca de materiais, mapa de avaliações e uma área pessoal com tarefas, notas, lembretes e metas. Dá para ver nos modos aluno, representante e administração. Visual de aplicativo de celular em azul-marinho e azul-claro, com cartões arredondados e ilustrados e menu em pílula, com cores que a pessoa pode trocar. Agenda escolar, school portal, student planner.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -35,7 +36,7 @@ button:hover,.bt:hover{border-color:var(--azul-txt)}
 .redondo{position:relative;display:grid;place-items:center;width:46px;height:46px;min-height:0;flex:none;padding:0;border:0;border-radius:50%;background:var(--cartao);color:var(--ink);box-shadow:var(--sombra)}
 input,select,textarea{width:100%;min-height:46px;padding:10px 16px;border:1px solid light-dark(#8b97b3,#54668f);border-radius:16px;background:var(--cartao);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.4}
 textarea{min-height:120px;resize:vertical}input[type=color]{padding:5px}
-input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:light-dark(#1f4fa8,#a9c7ff);flex:none;margin:0}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--azul-txt);flex:none;margin:0}
 label{font-weight:600;font-size:15px}
 .seta{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:#fff;color:#0b1b3b}.seta .ic{width:19px;height:19px}
 .bola{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--c,var(--suave));color:var(--ink)}.bola[style]{color:#0b1b3b}
@@ -79,7 +80,7 @@ main{padding:18px var(--lat) 60px}
 .heroi .il{width:44%;max-width:210px;margin-right:-8px;flex:none}
 .resumo{padding:20px;border-radius:28px;background:light-dark(linear-gradient(120deg,#e4edff,#c3d8ff),#1a2d57);background:var(--gelo)}
 .resumo header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.pil{padding:4px 12px;border-radius:14px;background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.1));font-size:13px}
-.resumo>div{display:grid;grid-template-columns:repeat(3,1fr)}.resumo a{display:grid;gap:3px;color:var(--ink);text-decoration:none;padding-left:16px;border-left:1px solid light-dark(#b3caf2,#38508a);font-size:15px}.resumo a:first-child{padding-left:0;border:0}
+.resumo>div{display:grid;grid-template-columns:repeat(3,1fr)}.resumo a{display:grid;gap:3px;color:var(--ink);text-decoration:none;padding-left:16px;border-left:1px solid color-mix(in oklab,var(--azul-txt) 35%,transparent);font-size:15px}.resumo a:first-child{padding-left:0;border:0}
 .resumo strong{font-size:30px;line-height:1.2}.resumo small{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:light-dark(#3f4e6e,#b9c8ea)}.resumo small .ic{width:18px;height:18px;margin-right:12px}
 .rapido{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rapido a,.rapido button{display:grid;justify-items:center;align-content:start;gap:9px;padding:4px 0;border:0;border-radius:16px;background:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;line-height:1.25;text-align:center}
 .rapido .bola{width:58px;height:58px}.rapido>:first-child .bola{background:var(--gelo)}
@@ -90,18 +91,28 @@ main{padding:18px var(--lat) 60px}
 .passos{list-style:none;margin:0;padding:0;display:grid;gap:8px}.passos li{display:flex;align-items:center;gap:13px;min-height:44px}.passos .bola{width:40px;height:40px;background:var(--gelo)}.passos .ok{color:var(--fraco)}.passos .ok .bola{background:var(--ativo);color:var(--ativo-t)}
 .marcas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}.marcas label{min-height:44px;font-weight:500}
 
+/* tela inicial: um destaque e seis portas */
+.heroi{margin-bottom:18px}.pergunta{margin:22px 0 14px;font-size:20px}:root.fundo .pergunta,:root.fundo .volta h2{color:var(--sobre)}
+.portas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.portas a{position:relative;display:grid;align-content:start;justify-items:start;gap:3px;padding:20px;border-radius:26px;background:var(--cartao);box-shadow:var(--sombra);color:var(--ink);text-decoration:none}
+.portas .bola{margin-bottom:10px;background:var(--gelo)}.portas b{font-size:17px;line-height:1.25}.portas small{font-size:14px;color:var(--fraco);line-height:1.35}.portas .conta{position:absolute;top:18px;right:18px}
+.proximo{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:26px;background:var(--gelo)}.proximo .bola{background:var(--cartao)}.proximo small{font-size:14px;color:light-dark(#3f4e6e,#b9c8ea)}.proximo p{font-size:14px}.proximo div{display:grid;gap:1px}
+.materias{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}.materias button{width:100%;min-height:76px;justify-content:flex-start;gap:14px;padding:12px 16px;border-radius:24px;text-align:left}.materias b,.materias small{display:block}.materias b{font-size:16px;line-height:1.3}.materias small{font-size:14px;font-weight:400;color:var(--fraco);margin-top:2px}
+.volta{display:grid;justify-items:start;gap:4px;margin-bottom:16px}.volta h2{font-size:22px}.volta .limpo{margin-left:-10px}.rep{margin-top:18px}
+.mais-op,.abre-mais{border-radius:20px}.mais-op{background:var(--suave)}.mais-op summary,.abre-mais summary{min-height:48px;padding:13px 18px;font-weight:600;font-size:15px;cursor:pointer}.mais-op>div{display:grid;gap:16px;padding:4px 18px 18px}.abre-mais{margin-top:18px}.abre-mais summary{padding:0;min-height:0;font-size:18px}.abre-mais small{color:var(--fraco);font-weight:400;font-size:14px}
+.mais h3{margin-bottom:8px;color:var(--fraco);font-size:14px}.mais .bt{justify-content:flex-start}#lado h2{padding:14px 16px 4px;font-size:13px;font-weight:600;color:var(--fraco)}
+
 /* listas */
 .lista{list-style:none;margin:0;padding:0}.lista>li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--linha)}.lista>li:last-child{border:0}
 .lista .txt{flex:1;display:grid;gap:4px}
 button.abre{display:inline;min-height:0;padding:0;border:0;border-radius:4px;background:none;color:inherit;font-weight:600;font-size:16px;line-height:1.35;text-align:left;overflow-wrap:anywhere}
 .abre:hover{text-decoration:underline;text-underline-offset:3px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;color:var(--fraco);font-size:14px}
-.data{width:52px;flex:none;padding:9px 2px 7px;border-radius:18px;background:var(--c,var(--suave));color:var(--ct,var(--ink));text-align:center;font-size:20px;line-height:1;font-weight:600}.data small{display:block;font-size:13px;font-weight:500;margin-top:3px}
+.data{width:52px;flex:none;padding:9px 2px 7px;border-radius:18px;background:var(--c,var(--suave));color:var(--ct,var(--ink));text-align:center;font-size:20px;line-height:1;font-weight:600}.data small{display:block;color:inherit!important;font-size:13px;font-weight:500;margin-top:3px}
 .disc{display:inline-flex;align-items:center;gap:6px}.disc::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(11 27 59/.2)}
 .st{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:13px;font-size:13px;font-weight:500;background:var(--suave);color:var(--ink)}
-.st.oficial{background:light-dark(#1f4fa8,#a9c7ff);color:light-dark(#fff,#0b1b3b)}.st.revisao{background:#f6d5ab;color:#0b1b3b}.st.recusado{color:var(--verm)}.st .ic{width:13px;height:13px;stroke-width:3}
+.st.oficial{background:var(--azul-txt);color:light-dark(#fff,#0b1b3b)}.st.revisao{background:#f6d5ab;color:#0b1b3b}.st.recusado{color:var(--verm)}.st .ic{width:13px;height:13px;stroke-width:3}
 .atraso{color:var(--verm);font-weight:600}.feita .abre{text-decoration:line-through;color:var(--fraco)}
-.fav[aria-pressed=true] .ic{fill:#5f93f0;stroke:#5f93f0}
+.fav[aria-pressed=true] .ic{fill:color-mix(in oklab,var(--p,#1f4fa8) 65%,#fff);stroke:color-mix(in oklab,var(--p,#1f4fa8) 65%,#fff)}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
 .cartao{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:26px;background:var(--cartao);box-shadow:var(--sombra)}.bloco .cartao{background:var(--suave);box-shadow:none}
 .cartao .corpo{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}.cartao footer{margin-top:auto;display:grid;gap:8px}
@@ -115,7 +126,7 @@ button.abre{display:inline;min-height:0;padding:0;border:0;border-radius:4px;bac
 .foto .cena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgb(9 24 56/.55) 60%,rgb(9 24 56/.94))}
 .foto:nth-child(3n) .cena{background:linear-gradient(105deg,transparent 55%,rgb(255 255 255/.12) 55% 66%,transparent 66%) 0 0/100% 70% no-repeat,linear-gradient(180deg,#4470b8 0 68%,#24457f 68%,#17325f)}
 .foto h3{font-size:16px}.foto:first-child h3 .abre{font-size:22px}.foto p{font-size:14px;color:#dfe8fb}.foto .abre::after{content:"";position:absolute;inset:0}
-.foto-c{position:absolute;inset:12px 12px auto 14px;display:flex;align-items:center;justify-content:space-between}.foto .st{white-space:nowrap;background:#fff;color:#0b1b3b}.foto .st.oficial{background:#1f4fa8;color:#fff}.foto .fav{position:relative;z-index:1;border-radius:50%;background:rgb(255 255 255/.9);color:#0b1b3b}
+.foto-c{position:absolute;inset:12px 12px auto 14px;display:flex;align-items:center;justify-content:space-between}.foto .st{white-space:nowrap;background:#fff;color:#0b1b3b}.foto .st.oficial{background:var(--p,#1f4fa8);color:#fff}.foto .fav{position:relative;z-index:1;border-radius:50%;background:rgb(255 255 255/.9);color:#0b1b3b}
 .foto .seta{position:absolute;right:14px;bottom:14px;pointer-events:none}
 .faixa{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 14px 14px 20px;border-radius:26px;background:var(--gelo);color:var(--ink);text-decoration:none}.faixa div{flex:1;display:grid}.faixa div span{font-size:14px}.faixa i{display:flex}.faixa .bola{width:38px;height:38px;margin-left:-10px;border:2px solid #fff}.faixa .bola .ic{width:18px;height:18px}
 
@@ -123,10 +134,15 @@ button.abre{display:inline;min-height:0;padding:0;border:0;border-radius:4px;bac
 .cal{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
 .cal-nav{display:flex;align-items:center;gap:8px;margin-bottom:12px}.cal-nav h2{margin-right:auto}
 .mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mes>span{padding:4px;text-align:center;font-size:13px;color:var(--fraco)}
-.mes button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;min-height:88px;padding:6px;border:0;border-radius:16px;background:var(--suave);font-weight:500;text-align:left}
-.mes button:not([aria-pressed=true]):hover{background:var(--gelo)}.mes .fora{background:none;color:var(--fraco)}.mes i{font-style:normal;font-size:14px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
-.mes .hj i{background:var(--azul-txt);color:light-dark(#fff,#0b1b3b)}.mes [aria-pressed=true]{background:var(--ativo);color:var(--ativo-t)}
-.mes em{font-style:normal;font-weight:500;font-size:13px;line-height:1.3;padding:2px 7px;border-radius:9px;background:var(--c);color:#0b1b3b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:6px 2px;border:0;border-radius:16px;background:var(--suave);font-weight:500}
+.mes button:not([aria-pressed=true]):hover{background:var(--gelo)}.mes .fora{opacity:.42}.mes i{font-style:normal;font-size:16px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.mes .hj i{background:var(--azul-txt);color:light-dark(#fff,#0b1b3b)}.mes u{display:flex;gap:4px;text-decoration:none}
+.mes .ferias,.legenda .ferias{background:light-dark(#b9e6f7,#164a61)}.mes .semaula,.legenda .semaula{background:light-dark(#fbdcc0,#5e3c22)}
+.mes button.ferias:not([aria-pressed=true]):hover{background:light-dark(#a5def3,#1f5f7b)}.mes button.semaula:not([aria-pressed=true]):hover{background:light-dark(#f8cda6,#744b2b)}
+.mes [aria-pressed=true]{background:var(--ativo);color:var(--ativo-t)}
+.mes em,.legenda em{width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px var(--cartao)}.g-prova{background:light-dark(#c4202e,#ff8f8f)}.g-escola{background:light-dark(#1f4fa8,#a9c7ff)}.g-tarefa{background:light-dark(#4b7a1e,#b9dd7c)}.g-com{background:light-dark(#8a5bc4,#d2b6f7)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--fraco)}.legenda span{display:flex;align-items:center;gap:8px}.legenda i{width:18px;height:18px;border-radius:6px}
+.cal-nav h2 span{color:var(--fraco);font-weight:500}.curta .qd{min-width:62px;font-weight:600;font-size:15px}.curta>li{align-items:flex-start}
 
 /* horários */
 .dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.dias .bloco{padding:16px 14px}.dias h3{padding-bottom:8px}.eh-hoje h3{color:var(--azul-txt)}.abas.dias-p{display:none}
@@ -157,6 +173,39 @@ dialog.det{width:min(470px,calc(100vw - 24px))}
 .cta-c{position:sticky;bottom:0;padding:8px 0 18px;background:var(--cartao)}.cta{display:flex;width:100%;justify-content:space-between;min-height:66px;padding:12px 14px 12px 22px;border:0;border-radius:24px;background:var(--g-marinho);color:#fff;text-align:left;text-decoration:none;align-items:center}.cta b,.cta small{display:block}.cta b{font-size:16px}.cta small{font-size:14px;font-weight:400;color:#d4e0f8;margin-top:3px;overflow-wrap:anywhere}
 #recado{position:fixed;z-index:60;left:50%;bottom:24px;translate:-50% 0;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);width:max-content;min-height:54px;padding:7px 8px 7px 20px;border-radius:27px;background:#0b1b3b;color:#fff;border:1px solid #38508a}#recado:empty{display:none}#recado button{background:#fff;border:0;color:#0b1b3b}
 
+/* entrada e equipe */
+.menu-i{display:grid;gap:12px}.menu-i button{flex-direction:column;align-items:flex-start;gap:2px;min-height:72px;padding:13px 24px;border-radius:26px;font-size:17px;font-weight:600;text-align:left;box-shadow:var(--sombra)}.menu-i small{font-size:14px;font-weight:400;opacity:.85}
+.menu-i .cont{flex-direction:row;align-items:center;gap:14px;padding:16px 20px;font-size:14px;font-weight:400}.menu-i .cont>span:nth-child(2){flex:1}.menu-i .cont b{display:block;font-size:19px}
+.duvidas details{border-top:1px solid var(--linha);padding:4px 0}.duvidas summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}.duvidas details p{padding-bottom:12px;color:var(--fraco)}.troca-modo{text-align:center}
+#papel.teste{background:#f6d5ab;color:#0b1b3b}#papel.teste button{color:#0b1b3b}
+.escolhe{display:grid;gap:15px;padding:24px;border-radius:28px;background:var(--cartao);box-shadow:var(--sombra)}.escolhe h2{font-size:23px;outline:0}.escolhe .dica{margin-top:-8px}.escolhe .pri{justify-content:center;border-radius:26px}
+#recado:not(:has(button)){padding-right:20px}
+body.porta #papel,body.porta #lado,body.porta #baixo{display:none!important}body.porta #casca{display:block;max-width:none}body.porta main{padding:0}
+.porta-c{display:grid;grid-template-columns:1.05fr 1fr;min-height:100dvh}.porta-t{display:flex;flex-direction:column;justify-content:center;padding:40px max(28px,5vw);background:var(--g-marinho);color:#fff}
+.porta-t .il{width:min(340px,80%);margin-bottom:26px}.porta-t h1{font-size:clamp(32px,4.4vw,50px)}.porta-t h1 span{display:block;color:var(--ceu)}.porta-t p{color:#d4e0f8;margin-top:12px;max-width:40ch}
+.porta-f{display:flex;flex-direction:column;justify-content:center;gap:20px;width:min(460px,100%);margin:auto;padding:32px 24px}#entrada{display:grid;gap:15px;padding:24px;border-radius:28px;background:var(--cartao);box-shadow:var(--sombra)}#entrada h2{font-size:23px}#entrada .dica{margin-top:-8px}#entrada>.pri{min-height:52px;border-radius:26px;font-size:16px}
+.senha{position:relative}.senha input{padding-right:98px}.senha button{position:absolute;right:3px;top:3px;min-height:40px;padding:4px 14px;border:0;background:none;color:var(--azul-txt);font-size:14px}
+.avatar.mini{margin-right:0;display:grid;place-items:center;width:44px;height:44px;flex:none;font-size:14px}.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rapida select{flex:1}
+.provis{padding:18px;border-radius:20px;background:var(--gelo);font-size:28px;font-weight:700;letter-spacing:.08em;text-align:center;user-select:all}
+
+/* aparência escolhida pela pessoa: tudo nasce de --p (principal) e --f (fundo) */
+:root.claro{color-scheme:light!important}:root.escuro{color-scheme:dark!important}
+:root.cor{
+  --bg:light-dark(color-mix(in oklab,var(--p) 7%,#f6f7f9),color-mix(in oklab,var(--p) 14%,#05070c));--cartao:light-dark(#fff,color-mix(in oklab,var(--p) 24%,#0d1018));
+  --ink:light-dark(color-mix(in oklab,var(--p) 28%,#07080d),#f1f3fb);--fraco:light-dark(color-mix(in oklab,var(--p) 25%,#4d505a),color-mix(in oklab,var(--p) 18%,#c3c8d6));
+  --linha:light-dark(color-mix(in oklab,var(--p) 13%,#fff),color-mix(in oklab,var(--p) 45%,#1c202c));--gelo:light-dark(color-mix(in oklab,var(--p) 17%,#fff),color-mix(in oklab,var(--p) 48%,#0d1018));--suave:light-dark(color-mix(in oklab,var(--p) 7%,#fff),color-mix(in oklab,var(--p) 36%,#0d1018));
+  --g-marinho:linear-gradient(120deg,color-mix(in oklab,var(--p) 52%,#000) 10%,var(--p));--ceu:color-mix(in oklab,var(--p) 26%,#fff);
+  --azul-txt:light-dark(var(--p),color-mix(in oklab,var(--p) 30%,#fff));--ativo:light-dark(color-mix(in oklab,var(--p) 72%,#000),color-mix(in oklab,var(--p) 26%,#fff))}
+:root.cor .avatar{background:linear-gradient(140deg,color-mix(in oklab,var(--p) 18%,#fff),color-mix(in oklab,var(--p) 45%,#fff))}
+:root.cor .cena,:root.cor .il{filter:var(--filtro)}:root.cor .cena .il{filter:none}
+:root.fundo{--bg:var(--f)}
+:root.fundo .oi-t span,:root.fundo .oi h1,:root.fundo #corpo>.dica{color:var(--sobre)}
+.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.combos button{flex-direction:column;padding:8px 8px 10px;border-radius:20px}
+.combos span{display:grid;grid-template-rows:26px 1fr;gap:6px;width:100%;height:84px;padding:7px;border-radius:14px;background:var(--a);box-shadow:inset 0 0 0 1px rgb(120 130 160/.3)}.combos i{border-radius:8px;background:var(--d)}.combos i:first-child{background:var(--b)}.combos i:last-child{display:none}
+.cores{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px}.cor-b{display:grid;justify-items:center;gap:6px;min-height:44px;padding:9px 4px;border:1px solid transparent;border-radius:18px;background:none;font-size:14px;font-weight:500;text-align:center;cursor:pointer}
+.cor-b i,.cor-b input{width:42px;height:42px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(110 120 150/.55)}.cor-b input{overflow:hidden;box-shadow:none;cursor:pointer;padding:6px;background:conic-gradient(#e5484d,#f5a524,#f7e14b,#46a758,#3b9eff,#8e4ec6,#e5484d)}.cor-b input::-webkit-color-swatch-wrapper{padding:0}.cor-b input::-webkit-color-swatch{border:0;border-radius:50%}.cor-b input::-moz-color-swatch{border:0;border-radius:50%}
+.combos [aria-pressed=true],.cor-b[aria-pressed=true]{border-color:var(--azul-txt);box-shadow:inset 0 0 0 1.5px var(--azul-txt);background:var(--suave)}.escolha[aria-pressed=true]{background:var(--ativo);border-color:var(--ativo);color:var(--ativo-t)}
+
 @media(max-width:959px){
   #casca{display:block}#lado{display:none}main{padding-bottom:120px}
   #baixo{position:fixed;z-index:20;left:50%;translate:-50% 0;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 28px));display:flex;justify-content:space-between;padding:7px;border-radius:32px;background:var(--cartao);border:1px solid light-dark(transparent,#38508a);box-shadow:0 12px 36px rgb(6 14 34/.3)}
@@ -166,13 +215,16 @@ dialog.det{width:min(470px,calc(100vw - 24px))}
   #recado{bottom:94px}.cal{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:699px){
+  .portas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.portas a{padding:16px}
+  .par{grid-template-columns:minmax(0,1fr)}.b-equipe{order:3}
+  .porta-c{display:block}.porta-t{padding:26px 24px 62px}.porta-t .il{width:128px;height:102px;margin-bottom:10px}.porta-f{position:relative;margin-top:-34px;padding:0 16px 32px;justify-content:start}
   .ini{display:flex;flex-direction:column;align-items:stretch;gap:16px}.col{display:contents}.b-rapido{order:1}.b-aulas{order:2}.b-prazos{order:3}.b-avisos{order:4}
   .oi{flex-wrap:wrap}.oi-t{order:5;flex-basis:100%}.avatar{margin-right:auto}.oi .procura{display:none}.lupa{display:grid}
   .cab{margin:-18px calc(-1*var(--lat)) 0;padding:18px var(--lat) 52px;border-radius:0}
   .cab~#corpo,.cab~.filtros{position:relative}.cab+#corpo,.cab+.filtros{margin-top:-28px}
   .cab+#corpo,.cab~.filtros+#corpo{margin-inline:calc(-1*var(--lat));padding:18px var(--lat) 0;border-radius:28px 28px 0 0;background:var(--bg)}.cab+.filtros[hidden]+#corpo{margin-top:-28px}
   .fotos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:222px;gap:12px}.foto{padding:14px 58px 14px 14px}.foto:first-child{grid-area:span 1/span 2}.foto:last-child:nth-child(even){grid-column:span 2}.foto:not(:first-child) .cena{padding:50px 8px 80px}.foto-c{inset:8px 8px auto 10px}.foto h3 .abre{font-size:15px}.foto:first-child h3 .abre{font-size:18px}.foto:not(:first-child) p,.foto .st{font-size:13px}.foto .st{padding-inline:8px}.foto .seta{width:36px;height:36px;right:12px;bottom:12px}
-  .mes button{min-height:50px;padding:4px;align-items:center}.mes em{width:7px;height:7px;padding:0;border-radius:50%;font-size:0;flex:none}.mes button{flex-flow:row wrap;justify-content:center;align-content:flex-start}.mes i{margin-inline:6px}.mes em:nth-of-type(n+4){display:none}.cal-nav button{padding-inline:14px}.cal-nav .icone{padding:0}.mes{gap:3px}.cal .bloco{padding:16px 14px}
+  .mes button{min-height:52px}.mes i{font-size:15px;width:27px;height:27px}.mes em{width:7px;height:7px}.cal-nav button{padding-inline:14px}.cal-nav .icone{padding:0}.mes{gap:3px}.cal .bloco{padding:16px 14px}
   .abas.dias-p{display:flex}.dias{display:block}.dias>section:not(.sel){display:none}.dias .aulas li{display:flex;gap:12px}.dias .aulas time{font-size:15px;color:var(--ink);align-self:center;order:3}.dias .bola{width:46px;height:46px}
   .carga div{grid-template-columns:104px minmax(0,1fr)}
   dialog.det{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}.heroi{min-height:176px}
@@ -208,6 +260,16 @@ dialog.det{width:min(470px,calc(100vw - 24px))}
   <symbol id="i-esq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-dir" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-aparencia" viewBox="0 0 24 24"><path d="M12 4c-5 0-8.500 3.300-8.500 7.500S7 20 10.500 20c1.800 0 1.700-1.400 1.200-2.400-.6-1.300.2-2.600 1.800-2.600h3c2.500 0 4-1.500 4-4C20.500 7 17 4 12 4z"/><path d="M8 10h.01M12 8h.01M16 10h.01"/></symbol>
+  <symbol id="i-equipe" viewBox="0 0 24 24"><path d="M4 8l4 4 4-7 4 7 4-4-1.500 10h-13z"/></symbol>
+  <symbol id="i-d-aut" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.500"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></symbol>
+  <symbol id="i-d-elt" viewBox="0 0 24 24"><path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M18 5l2 2-2 2M18 15l2 2-2 2"/></symbol>
+  <symbol id="i-d-epo" viewBox="0 0 24 24"><path d="M3 12h6M9 7v10l7-5zM16 7v10M16 12h5"/></symbol>
+  <symbol id="i-d-maq" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M8.500 15.500v-7l3.500 4 3.500-4v7"/></symbol>
+  <symbol id="i-d-pcm" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 015-1l-2.700 2.700 1.500 1.500L21 7a4 4 0 01-5.500 5L8 19.500a2 2 0 01-3-3L12.500 9a4 4 0 012-2.500z"/></symbol>
+  <symbol id="i-d-pei" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h4v4H8zM12 10h5v6M8 16h5"/></symbol>
+  <symbol id="i-d-emp" viewBox="0 0 24 24"><path d="M9.500 18h5M10.500 21h3M8.500 14.700a6 6 0 117 0c-.6.500-.8 1.200-.8 2H9.300c0-.8-.2-1.500-.8-2z"/></symbol>
+  <symbol id="i-d-sep" viewBox="0 0 24 24"><path d="M12 3L7 21M12 3l5 18M5 9h14M8.300 15h7.400M9.900 10.500l5.800 4.500M14.100 10.500L8.300 15"/></symbol>
   <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.500 1.500h-15zM10 21h4"/></symbol>
   <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h3M11 12h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/><circle cx="9" cy="12" r="2"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
@@ -232,6 +294,9 @@ dialog.det{width:min(470px,calc(100vw - 24px))}
   <linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3f7ff"/><stop offset="1" stop-color="#93add9"/></linearGradient>
   <g id="lapis"><path fill="url(#gM)" d="M10 0h62v14H10z"/><path fill="#fff" opacity=".35" d="M10 2h62v3H10z"/><path fill="url(#gW)" d="M72 0l22 7-22 7z"/><path fill="#10264f" d="M87 4.700L94 7l-7 2.300z"/><path fill="url(#gS)" d="M6 0h5v14H6z"/><rect fill="#dfe9fc" width="8" height="14" rx="4"/></g>
   <g id="livro"><path d="M14 0h130v5H18a10 10 0 000 20h126v5H14A15 15 0 0114 0z"/><path fill="url(#gW)" d="M18 5h122v20H18a10 10 0 010-20z"/><path stroke="#a9bfe4" fill="none" d="M16 10h124M14 15h126M16 20h124"/></g>
+  <symbol id="il-motor" viewBox="0 0 200 160"><ellipse cx="100" cy="146" rx="84" ry="7" fill="#071630" opacity=".35"/><path fill="url(#gS)" d="M46 118h34v20H40zM112 118h34l6 20h-40z"/><rect x="152" y="76" width="36" height="14" rx="4" fill="url(#gW)"/><rect x="134" y="50" width="24" height="68" rx="10" fill="url(#gS)"/><rect x="22" y="44" width="28" height="80" rx="13" fill="url(#gM)"/><rect x="38" y="40" width="104" height="88" rx="14" fill="url(#gB)"/><path stroke="#7fa6ea" stroke-width="3" stroke-linecap="round" opacity=".65" d="M50 54h80M50 114h80M50 104h26M108 104h22M50 64h26M108 64h22"/><rect x="66" y="22" width="48" height="24" rx="6" fill="url(#gM)"/><path fill="#fff" opacity=".35" d="M72 26h36v4H72z"/><circle cx="91" cy="84" r="25" fill="url(#gA)"/><path fill="#10264f" d="M95 66L79 88h11l-4 15 17-22H92z"/></symbol>
+  <symbol id="il-eletro" viewBox="0 0 200 160"><ellipse cx="100" cy="149" rx="70" ry="6" fill="#071630" opacity=".3"/><g fill="none" stroke-width="5" stroke-linecap="round"><path stroke="#10264f" d="M86 128C70 152 26 142 28 104"/><path stroke="url(#gM)" d="M114 128c16 24 60 14 58-24"/></g><path fill="url(#gB)" d="M22 58h12v46a6 6 0 01-12 0zM26 36h4v22h-4z"/><path fill="url(#gM)" d="M166 58h12v46a6 6 0 01-12 0zM170 36h4v22h-4z"/><rect x="58" y="10" width="84" height="134" rx="16" fill="url(#gB)"/><rect x="69" y="22" width="62" height="34" rx="7" fill="url(#gW)"/><text x="100" y="47" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="700" font-size="22" fill="#17325f">220 V</text><circle cx="100" cy="88" r="24" fill="url(#gA)"/><path stroke="#10264f" stroke-width="6" stroke-linecap="round" d="M100 88l11-13"/><g fill="#dbe7ff"><circle cx="86" cy="128" r="5.500"/><circle cx="114" cy="128" r="5.500"/></g></symbol>
+  <symbol id="il-lamp" viewBox="0 0 200 160"><ellipse cx="100" cy="150" rx="40" ry="5" fill="#071630" opacity=".3"/><g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M34 66h14M152 66h14M50 20l10 10M150 20l-10 10"/></g><path fill="url(#gA)" d="M100 14a48 48 0 00-28 87c6 5 9 11 9 18h38c0-7 3-13 9-18a48 48 0 00-28-87z"/><path fill="#fff" opacity=".4" d="M68 58c2-16 12-28 26-31-10 8-15 18-16 31-1 7-11 7-10 0z"/><path fill="none" stroke="#10264f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M92 118V82l-9-12M108 118V82l9-12M92 82h16"/><path fill="url(#gB)" d="M81 121h38v9H81zM84 133h32v8H84z"/></symbol>
   <symbol id="il-livros" viewBox="0 0 200 160"><ellipse cx="102" cy="149" rx="84" ry="7" fill="#071630" opacity=".35"/><use href="#livro" fill="url(#gB)" x="24" y="118"/><use href="#livro" fill="url(#gM)" transform="translate(40 88) scale(.88 1)"/><use href="#livro" fill="url(#gA)" transform="translate(34 62) scale(.8 .87)"/><path fill="#17325f" d="M64 34v20c0 11 62 11 62 0V34l-31 12z"/><path fill="url(#gB)" d="M95 6l66 24-66 25-66-25z"/><path fill="#fff" opacity=".28" d="M95 6l66 24-4 1.500L95 9 33 31.500 29 30z"/><path stroke="#dbe7ff" stroke-width="2.500" fill="none" d="M95 30l48 7v26"/><path fill="#dbe7ff" d="M139 62h8l3 17h-14z"/></symbol>
   <symbol id="il-mat" viewBox="0 0 200 160"><ellipse cx="104" cy="149" rx="88" ry="7" fill="#071630" opacity=".28"/><path fill="url(#gA)" fill-rule="evenodd" d="M96 146h92V34zM128 132h45V77z"/><path stroke="#24457f" stroke-width="2" d="M108 146v-6M118 146v-9M128 146v-6M138 146v-9M148 146v-6M158 146v-9M168 146v-6M178 146v-9"/><rect x="24" y="20" width="84" height="126" rx="14" fill="url(#gB)"/><rect x="35" y="32" width="62" height="28" rx="6" fill="url(#gW)"/><path stroke="#24457f" stroke-width="3" stroke-linecap="round" d="M74 51h15M80 43h9"/><g fill="url(#gA)"><rect x="35" y="70" width="16" height="14" rx="4"/><rect x="58" y="70" width="16" height="14" rx="4"/><rect x="35" y="92" width="16" height="14" rx="4"/><rect x="58" y="92" width="16" height="14" rx="4"/><rect x="35" y="114" width="16" height="18" rx="4"/><rect x="58" y="114" width="16" height="18" rx="4"/></g><g fill="#fff"><rect x="81" y="70" width="16" height="14" rx="4"/><rect x="81" y="92" width="16" height="40" rx="4"/></g></symbol>
   <symbol id="il-lab" viewBox="0 0 200 160"><ellipse cx="104" cy="149" rx="84" ry="7" fill="#071630" opacity=".28"/><path fill="url(#gS)" opacity=".75" d="M78 24h28v38l38 68a11 11 0 01-10 16H50a11 11 0 01-10-16l38-68z"/><path fill="url(#gB)" d="M58 98h68l18 32a11 11 0 01-10 16H50a11 11 0 01-10-16z"/><ellipse cx="92" cy="98" rx="34" ry="5" fill="#7fa6ea"/><rect x="72" y="15" width="40" height="10" rx="5" fill="#fff"/><g fill="#cfe0ff"><circle cx="78" cy="118" r="5"/><circle cx="100" cy="128" r="7"/><circle cx="92" cy="108" r="3"/><circle cx="118" cy="122" r="4"/></g><path stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" d="M84 32v32l-20 36"/><rect x="156" y="44" width="24" height="102" rx="12" fill="url(#gS)" opacity=".8"/><path fill="url(#gM)" d="M156 88h24v46a12 12 0 01-24 0z"/><rect x="151" y="38" width="34" height="9" rx="4.500" fill="#fff"/></symbol>
@@ -270,13 +335,27 @@ const diaLetivo = s => {
   return w > 0 && w < 6 && !feriado(s) && !Repo.tudo().some(r => r.tipo === 'evento' && r.status === 'oficial' && (SEM_AULA.includes(r.categoria) || r.aula === 'nao') && r.data <= s && fimDe(r) >= s);
 };
 
-/* ---------- papéis: uma pessoa só, que pode ver o app em cada modo ---------- */
+/* ---------- conta: no site publicado, vem do servidor (api/app.js) ---------- */
+const SITE = true; // o arquivo do site é montado com true
+const NA_WEB = SITE && /^https?:$/.test(location.protocol);
+const Conta = { eu: null, dentro: false, como: '', log: [], equipe: {}, contas: [], lista: [], pessoas: {}, estado: 'abrindo' };
+async function api(acao, x) {
+  let r, j;
+  try {
+    r = await fetch('/api/app' + (acao ? '' : `?v=${encodeURIComponent(x || '')}&como=${Conta.como}`), acao ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao, ...x }) } : { cache: 'no-store' });
+    j = await r.json();
+  } catch { throw { cod: 'REDE', erro: 'Sem conexão com o servidor. Confira a internet.' }; }
+  if (!r.ok) throw { status: r.status, cod: j.cod || '', erro: j.erro || 'Algo deu errado.' };
+  return j;
+}
+
+/* ---------- papéis: fora do site, uma pessoa só pode ver o app em cada modo ---------- */
 const PAPEIS = [
   { id: 'admin', rotulo: 'Administração', faz: 'Cadastra, revisa, corrige e torna oficial.' },
   { id: 'representante', rotulo: 'Representante', faz: 'Publica direto para a própria turma.' },
   { id: 'aluno', rotulo: 'Aluno', faz: 'Consulta, sugere e usa a área pessoal.' }
 ];
-const nomePessoa = () => Repo.get('perfil')?.nome || 'Você';
+const nomePessoa = id => NA_WEB ? (id === Conta.eu?.id ? Conta.eu.nome : Conta.pessoas[id] || (id === 'eu' ? 'Administração' : 'Alguém da turma')) : Repo.get('perfil')?.nome || 'Você';
 
 /* ---------- tipos de registro ---------- */
 const PRIVADOS = ['tarefa', 'nota', 'lembrete', 'meta', 'favorito', 'perfil'];
@@ -305,7 +384,7 @@ const Regras = {
   /* Situação de um conteúdo compartilhado depois de salvo por esta pessoa */
   situacao(p, r, pedida) {
     if (p.papel === 'admin') return pedida === 'oficial' ? 'oficial' : 'aluno';
-    if (p.papel === 'representante' && r.turma === p.turma) return 'aluno';
+    if (p.papel === 'representante') return 'aluno';
     return 'revisao';
   }
 };
@@ -392,7 +471,6 @@ const SEDU_2027 = [
   ['02-16', '02-26', 'externa', 'Avaliação Diagnóstica 2027', 'Para estudantes do 3º ano do Ensino Fundamental à 3ª série do Ensino Médio.'],
   ['02-16', '02-26', 'externa', 'Autoavaliação Socioemocional', 'Para estudantes do 6º ano do Ensino Fundamental à 3ª série do Ensino Médio.'],
   ...[['04-13', '04-14', '1ª'], ['08-03', '08-04', '2ª'], ['10-05', '10-06', '3ª']].map(([a, b, n]) => [a, b, 'externa', `AMA, ${n} edição`, 'Avaliação de Monitoramento da Aprendizagem. Para o 5º e o 9º ano do Ensino Fundamental e todas as séries do Ensino Médio.']),
-  ['10-01', '10-14', 'externa', 'Avaliação da Fluência em Leitura', 'Para estudantes do 2º ano do Ensino Fundamental.'],
   ['11-16', '12-03', 'externa', 'PAEBES e PAEBES ALFA', 'Para o 2º, o 5º e o 9º ano do Ensino Fundamental e a 3ª série do Ensino Médio.'],
 
   ...[['03-01', '03-05', 'Semana Escolar de Combate à Violência Contra a Mulher'], ['03-08', '', 'Dia Internacional da Mulher'], ['03-08', '03-12', 'Semana de Valorização de Mulheres que Fizeram História'],
@@ -414,18 +492,20 @@ const CALENDARIO = SEDU_2027.map(([a, b, categoria, titulo, descricao, extra]) =
 }));
 /* Tarde, de 13:10 a 18:30. Antes do recreio: 13:10 às 14:00, 14:00 às 14:45, 14:45 às 15:30. Depois das 16:00: 3 aulas de 50 minutos (a confirmar) */
 const TURMA_BASE = { id: 'turma-tarde', tipo: 'turma', nome: '3V1 ELE', serie: '3ª série', curso: 'Técnico em Eletrotécnica', turno: 'Tarde', recreio: '15:30 às 16:00', inicios: '13:10, 14:00, 14:45, 16:00, 16:50, 17:40', duracao: 50 };
+/* Matérias do 3º ano de Eletrotécnica (sistema da SEDU, dezembro de 2026): [id, nome, cor] */
+const MATERIAS = [['aut', 'Automação e Controle de Processos', '#a6dcf4'], ['bio', 'Biologia', '#a9dfc4'], ['elt', 'Eletivas', '#e6d3bd'], ['epo', 'Eletrônica de Potência', '#f6d5ab'], ['geo', 'Geografia', '#c8e6b8'], ['his', 'História', '#f2c6da'], ['por', 'Língua Portuguesa', '#cbc3ff'], ['maq', 'Máquinas Elétricas', '#8fc4ff'], ['mat', 'Matemática', '#b9ccff'], ['pcm', 'Planejamento e Controle da Manutenção', '#cfd6e4'], ['pei', 'Projetos Elétricos Industriais', '#9fe0dc'], ['emp', 'Projetos Empreendedores', '#f7e3a1'], ['sep', 'Sistemas Elétricos de Potência', '#f7c3c9']];
 function sementes() {
   const fixo = { criadoEm: '2026-12-22T12:00', atualizadoEm: '2026-12-22T12:00', ts: 0 };
   return [
     ...['Secretaria', 'Provas', 'Eventos', 'Biblioteca', 'Transporte', 'Turma'].map(n => ({ ...fixo, id: 'cat-' + n.toLowerCase(), tipo: 'categoria', nome: n })),
     { ...fixo, ...TURMA_BASE },
+    ...MATERIAS.map(([id, nome, cor]) => ({ ...fixo, id, tipo: 'disciplina', nome, professor: '', cor })),
     ...CALENDARIO.map(e => ({ ...fixo, tipo: 'evento', status: 'oficial', autor: 'eu', turma: null, historico: [], ...e }))
   ];
 }
-const COMUNS = [['mat', 'Matemática', '#a9c7ff'], ['por', 'Português', '#cbc3ff'], ['his', 'História', '#f2c6da'], ['geo', 'Geografia', '#b4dfd3'], ['bio', 'Biologia', '#a9dfc4'], ['fis', 'Física', '#a6dcf4'], ['qui', 'Química', '#dcc4f7'], ['ing', 'Inglês', '#f6d5ab'], ['art', 'Arte', '#f7c3c9'], ['edf', 'Educação Física', '#d6e4a9'], ['fil', 'Filosofia', '#cfd6e4'], ['soc', 'Sociologia', '#e6d3bd']];
 
 /* ---------- armazenamento ----------
-   base  = o que já vem no app (categorias, turma da tarde e calendário oficial)
+   base  = o que já vem no app (categorias, matérias, turma e calendário oficial)
    mudou = o que a pessoa criou, editou ou apagou (é só isto que fica gravado)
    Compartilhado e privado ficam em coleções separadas. */
 const Repo = (() => {
@@ -436,11 +516,12 @@ const Repo = (() => {
   const avisa = () => ouvintes.forEach(f => f());
   const colecao = r => ehPrivado(r) ? 'pessoal' : 'escola';
 
-  try {
+  if (!NA_WEB) try {
     const g = JSON.parse(localStorage.getItem(CHAVE) || 'null');
     if (g) { mudou = new Map(g.mudou.map(r => [r.id, r])); pend = new Set(g.pend); }
   } catch { /* sem armazenamento local: segue só na memória */ }
   const gravaLocal = () => {
+    if (NA_WEB) return;
     try { localStorage.setItem(CHAVE, JSON.stringify({ mudou: [...mudou.values()], pend: [...pend] })); } catch { if (!cols) modo = 'memoria'; }
   };
 
@@ -463,6 +544,40 @@ const Repo = (() => {
     enviando = false; gravaLocal(); avisa();
   }
 
+  /* site: busca no servidor o que mudou e envia uma alteração por vez */
+  let versao = '', puxando = null, aviso = () => {};
+  function puxar(forcar) {
+    if (puxando) return forcar ? puxando.then(() => puxar(true)) : puxando;
+    return puxando = (async () => {
+      try {
+        const x = await api('', forcar ? '' : versao);
+        Conta.estado = 'ok';
+        if (x.igual) return;
+        versao = x.v; Conta.eu = x.eu; Conta.equipe = x.equipe; Conta.contas = x.contas || []; Conta.lista = x.lista || []; Conta.log = x.log || []; Conta.pessoas = x.pessoas;
+        const n = new Map([...x.escola, ...x.pessoal].map(r => [r.id, r]));
+        for (const id of pend) n.set(id, mudou.get(id));
+        mudou = n; modo = 'site'; avisa();
+      } catch (e) {
+        if (e.cod === 'ENTRAR') saiu(); else { Conta.estado = e.cod === 'BANCO' ? 'banco' : 'rede'; if (!Conta.eu) avisa(); }
+      }
+    })().finally(() => { puxando = null; });
+  }
+  function saiu() { versao = ''; mudou = new Map(); pend = new Set(); Conta.eu = null; Conta.dentro = false; Conta.como = ''; Conta.contas = []; Conta.log = []; Conta.estado = 'porta'; avisa(); }
+  async function enviarSite() {
+    if (enviando || !Conta.eu) return;
+    enviando = true;
+    while (pend.size && Conta.eu) {
+      const id = [...pend][0], r = mudou.get(id);
+      try { const x = await api('salvar', { r, como: Conta.como }); if (mudou.get(id) === r) { mudou.set(id, x.r); pend.delete(id); } }
+      catch (e) {
+        if (e.cod === 'ENTRAR') { saiu(); break; }
+        if (!e.status || e.status >= 500) { aviso('Sem conexão. Vou tentar salvar de novo em instantes.'); setTimeout(enviarSite, 6000); break; }
+        pend.delete(id); aviso(e.erro); await puxar(true); // recusado: volta ao que está no servidor
+      }
+    }
+    enviando = false;
+  }
+
   function fundir() {
     const nuvem = new Map([...vistos.escola, ...vistos.pessoal].map(r => [r.id, r]));
     for (const id of [...pend]) {
@@ -475,7 +590,7 @@ const Repo = (() => {
   function poe(r) {
     r = JSON.parse(JSON.stringify({ ...r, ts: Date.now() }));
     mudou.set(r.id, r); pend.add(r.id); gravaLocal(); avisa();
-    if (modo === 'conta') enviar();
+    if (NA_WEB) enviarSite(); else if (modo === 'conta') enviar();
     return r;
   }
 
@@ -493,13 +608,16 @@ const Repo = (() => {
     salvar: poe,
     apagar(id) { const r = this.get(id); if (r) poe({ id, tipo: r.tipo, apagado: true }); return r; },
     novoId: () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    puxar, saiu, aoErro: f => { aviso = f; },
     async recomecar() {
+      if (NA_WEB) { await api('limparPessoal'); await puxar(true); return []; }
       const antigos = [...mudou.values()];
       mudou = new Map(); pend = new Set(); gravaLocal(); avisa();
       if (cols) for (const r of antigos) await cols[colecao(r)].doc(r.id).delete();
       return antigos;
     },
     async conectar() {
+      if (NA_WEB) return puxar();
       const c = window.claude;
       if (!c?.use) return;
       const [db, user] = await Promise.all([c.use('db'), c.use('user')]);
@@ -534,10 +652,30 @@ const normal = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,
 const pref = (() => { try { return JSON.parse(localStorage.getItem('schoolos.tela') || '{}'); } catch { return {}; } })();
 const guardaPref = () => { try { localStorage.setItem('schoolos.tela', JSON.stringify(pref)); } catch { /* sem armazenamento */ } };
 let eu;
-const quemSou = () => { const p = Repo.get('perfil'), papel = PAPEIS.find(x => x.id === pref.papel) || PAPEIS[0]; eu = { id: 'eu', nome: p?.nome || '', turma: p?.turma && Repo.get(p.turma) ? p.turma : !p?.turma && p?.turma !== '' && (T => T.length === 1 ? T[0].id : null)(Repo.tudo().filter(r => r.tipo === 'turma')) || null, papel: papel.id, rotulo: papel.rotulo }; };
+/* ---------- aparência: fundo, cor principal e cartões, guardados no perfil ---------- */
+const COMBOS = [['Azul', '', '', ''], ['Rosa', '#9d2463', '#fdeaf2', 'claro'], ['Roxo', '#5b2a9d', '#efe8fd', 'claro'], ['Verde', '#17603f', '#e6f4ec', 'claro'], ['Turquesa', '#0f5c66', '#e2f3f4', 'claro'], ['Vinho', '#7a1f35', '#f8eaec', 'claro'], ['Laranja', '#9a3d10', '#fdeee0', 'claro'], ['Grafite', '#2f3440', '#e9ebef', 'claro'], ['Noite', '#1c3f7a', '#050b1a', 'escuro'], ['Uva', '#5b2a9d', '#12081f', 'escuro']];
+const FUNDOS = [['Branco', '#ffffff'], ['Gelo', '#e4ecfb'], ['Rosa', '#fbd9e6'], ['Lilás', '#e2d6fa'], ['Menta', '#cfeedd'], ['Amarelo', '#fdf0bf'], ['Pêssego', '#fddcc6'], ['Céu', '#a9d4f5'], ['Roxo', '#4b2a80'], ['Azul', '#173a78'], ['Verde', '#14503a'], ['Preto', '#0b0c10']];
+const CORES = [['Azul', '#1c3f7a'], ['Rosa', '#9d2463'], ['Roxo', '#5b2a9d'], ['Verde', '#17603f'], ['Turquesa', '#0f5c66'], ['Vinho', '#7a1f35'], ['Laranja', '#9a3d10'], ['Grafite', '#2f3440']];
+const hexOk = x => /^#[0-9a-f]{6}$/i.test(x || '');
+const rgb = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
+const luz = x => rgb(x).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+/* escurece até o texto branco ficar legível por cima */
+const paraBranco = x => { let v = rgb(x), y = x; while (1.05 / (luz(y) + .05) < 7) { v = v.map(n => Math.floor(n * .95)); y = '#' + v.map(n => n.toString(16).padStart(2, '0')).join(''); } return y; };
+const matiz = x => { const [r, g, b] = rgb(x), a = Math.max(r, g, b), d = a - Math.min(r, g, b); return { h: d ? ((a === r ? (g - b) / d + 6 : a === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60) % 360 : 0, s: a ? d / a : 0 }; };
+const tema = () => Repo.get('perfil')?.tema || {};
+function aplicaTema(t = tema()) {
+  const e = document.documentElement, st = e.style, temCor = hexOk(t.cor), temFundo = hexOk(t.fundo);
+  e.classList.toggle('cor', temCor); e.classList.toggle('fundo', temFundo);
+  e.classList.toggle('claro', t.cartoes === 'claro'); e.classList.toggle('escuro', t.cartoes === 'escuro');
+  if (temCor) { const p = paraBranco(t.cor), m = matiz(p); st.setProperty('--p', p); st.setProperty('--filtro', m.s < .3 ? 'grayscale(.8)' : `hue-rotate(${Math.round(m.h - 218)}deg)`); }
+  if (temFundo) { st.setProperty('--f', t.fundo); st.setProperty('--sobre', luz(t.fundo) > .18 ? '#0b1020' : '#ffffff'); }
+}
+function guardaTema(x) { const em = agoraTxt(), p = Repo.get('perfil'); Repo.salvar({ criadoEm: em, nome: '', ...p, id: 'perfil', tipo: 'perfil', dono: eu?.id || 'eu', tema: { ...tema(), ...x }, atualizadoEm: em }); }
+const ROTULO = u => ({ dono: 'Administrador principal', admin: 'Administrador', representante: u.cargo === 'vice' ? 'Vice-líder da turma' : 'Líder da turma', aluno: 'Aluno' })[u.papel];
+const quemSou = () => { aplicaTema(); if (NA_WEB) { const u = Conta.eu || {}; eu = { id: u.id || '-', nome: u.nome || '', turma: TURMA_BASE.id, papel: u.papel === 'dono' ? 'admin' : u.papel || 'aluno', dono: u.papel === 'dono', rotulo: ROTULO(u) || '' }; return; } const p = Repo.get('perfil'), papel = PAPEIS.find(x => x.id === pref.papel) || PAPEIS[0]; eu = { id: 'eu', nome: p?.nome || '', turma: p?.turma && Repo.get(p.turma) ? p.turma : !p?.turma && p?.turma !== '' && (T => T.length === 1 ? T[0].id : null)(Repo.tudo().filter(r => r.tipo === 'turma')) || null, papel: papel.id, rotulo: papel.rotulo }; };
 quemSou();
 let rota = 'inicio', F = {}, form = null, arquivos = null, baixar = null;
-const zeraFiltros = () => F = { mes: hoje().slice(0, 7), dia: hoje(), aba: 'tarefa', turma: eu.turma || '', diaS: (w => w > 0 && w < 6 ? w : 1)(new Date().getDay()), q: '' };
+const zeraFiltros = () => F = { mes: hoje().slice(0, 7), dia: '', aba: 'tarefa', turma: eu.turma || '', diaS: (w => w > 0 && w < 6 ? w : 1)(new Date().getDay()), q: '' };
 zeraFiltros();
 
 /* ---------- consultas ---------- */
@@ -552,7 +690,7 @@ const favorito = ref => Repo.get(`fav-${eu.id}-${ref}`);
 const sinais = ref => Repo.tudo().filter(r => r.tipo === 'sinal' && r.ref === ref && r.estado === 'aberto');
 const pendencias = () => ({ rev: Repo.tudo().filter(r => PUBLICAVEIS.includes(r.tipo) && r.status === 'revisao'), sin: Repo.tudo().filter(r => r.tipo === 'sinal' && r.estado === 'aberto' && Repo.get(r.ref)) });
 const CAT = { prova: 'Prova', trabalho: 'Trabalho', evento: 'Evento', reuniao: 'Reunião', mudanca: 'Mudança de horário', feriado: 'Feriado', ferias: 'Férias', folga: 'Folga ou recesso', conselho: 'Conselho', planejamento: 'Professores', recuperacao: 'Recuperação', externa: 'Avaliação externa', comemorativa: 'Data comemorativa', trimestre: 'Trimestre', letivo: 'Sábado letivo' };
-const CORCAT = { evento: '#a9c7ff', reuniao: '#dcc4f7', mudanca: '#f6d5ab', feriado: '#cfd6e4', ferias: '#a6dcf4', folga: '#b4dfd3', conselho: '#cbc3ff', planejamento: '#e2d8f3', recuperacao: '#f6d5ab', externa: '#8fb8ff', comemorativa: '#dfe6f2', trimestre: '#f7c3c9', letivo: '#e6d3bd', tarefa: '#d6e4a9' };
+const CORCAT = { evento: '#a9c7ff', reuniao: '#dcc4f7', mudanca: '#f6d5ab', feriado: '#cfd6e4', ferias: '#7fcbe9', folga: '#b4dfd3', conselho: '#cbc3ff', planejamento: '#e2d8f3', recuperacao: '#f6d5ab', externa: '#8fb8ff', comemorativa: '#dfe6f2', trimestre: '#f7c3c9', letivo: '#e6d3bd', tarefa: '#d6e4a9' };
 const NOMES = { aviso: 'aviso', evento: 'data', material: 'material', tarefa: 'tarefa', nota: 'nota', lembrete: 'lembrete', meta: 'meta', disciplina: 'disciplina', turma: 'turma', categoria: 'categoria' };
 const FEM = ['evento', 'tarefa', 'nota', 'meta', 'disciplina', 'turma', 'categoria'];
 const corEv = r => cor(r.disciplina ? Repo.get(r.disciplina)?.cor : CORCAT[r.categoria]);
@@ -569,17 +707,20 @@ const distancia = s => { const n = Math.round((deIso(s) - deIso(hoje())) / 864e5
 const segunda = s => { const w = deIso(s).getDay(); return somaDias(s, w ? 1 - w : -6); };
 
 /* ---------- peças ---------- */
-const ST = { oficial: 'Oficial', aluno: 'Enviado por aluno', revisao: 'Aguardando revisão', recusado: 'Recusado' };
+const ST = { oficial: 'Oficial', aluno: 'Enviado pela turma', revisao: 'Aguardando revisão', recusado: 'Recusado' };
 const selo = (r, curto) => h`<span class="st ${r.status}">${r.status === 'oficial' && ic('ok')}${curto || ST[r.status]}</span>`;
+const alerta = r => r.status !== 'oficial' && selo(r);
 const disc = id => id && Repo.get(id) && h`<span class="disc" style="--c:${cor(Repo.get(id).cor)}">${nomeDe(id)}</span>`;
-const alcance = r => r.turma ? nomeDe(r.turma) : 'Escola toda';
+const alcance = r => r.turma ? nomeDe(r.turma) : 'Toda a turma';
 const blocoData = (s, c) => h`<span class="data" ${c ? h`style="--c:${c};--ct:#0b1b3b"` : ''}>${s.slice(8)}<small>${fmt(s, { month: 'short' }).replace('.', '')}</small></span>`;
+const iniciais = n => n.split(/\s+/).map(x => x[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase();
+const umaTurma = () => lista('turma').length < 2;
 const abre = r => r.id ? h`<button class="abre" data-ac="ver" data-id="${r.id}">${r.titulo}</button>` : h`<b>${r.titulo}</b>`;
 const btFav = r => h`<button class="icone limpo fav" data-ac="favoritar" data-id="${r.id}" aria-pressed="${favorito(r.id) ? 'true' : 'false'}" aria-label="Favoritar: ${r.titulo}">${ic('estrela')}</button>`;
-const ICD = ['mat', 'por', 'his', 'geo', 'bio', 'fis', 'qui', 'ing', 'art', 'edf'];
+const ICD = ['mat', 'por', 'his', 'geo', 'bio', 'fis', 'qui', 'ing', 'art', 'edf', 'aut', 'elt', 'epo', 'maq', 'pcm', 'pei', 'emp', 'sep'];
 const icDisc = id => ic(ICD.includes(id) ? 'd-' + id : 'materiais');
 const bola = id => h`<span class="bola" style="--c:${cor(Repo.get(id)?.cor)}">${icDisc(id)}</span>`;
-const DESENHO = { mat: 'mat', fis: 'lab', bio: 'lab', qui: 'lab', geo: 'globo', his: 'livros', por: 'texto', ing: 'texto', art: 'arte', edf: 'bola' };
+const DESENHO = { mat: 'mat', fis: 'lab', bio: 'lab', qui: 'lab', geo: 'globo', his: 'livros', por: 'texto', ing: 'texto', art: 'arte', edf: 'bola', aut: 'eletro', epo: 'eletro', sep: 'eletro', maq: 'motor', pcm: 'motor', pei: 'mat', emp: 'lamp' };
 const il = n => h`<svg class="il" viewBox="0 0 200 160" aria-hidden="true"><use href="#il-${n}"/></svg>`;
 const desenhoDe = r => r.tipo === 'aviso' ? 'mega' : r.tipo === 'evento' ? (r.categoria === 'prova' ? 'prova' : DESENHO[r.disciplina] || 'cal') : DESENHO[r.disciplina] || 'livros';
 const seta = h`<span class="seta">${ic('seta')}</span>`;
@@ -588,14 +729,14 @@ const novo = (tipo, txt) => h`<button class="pri" data-ac="novo" data-tipo="${ti
 const txtNovo = t => eu.papel === 'aluno' ? 'Sugerir ' + t : 'Publicar ' + t;
 const pesoEv = r => SEM_AULA.includes(r.categoria) || r.aula === 'nao' ? 0 : r.categoria === 'comemorativa' ? 2 : 1;
 const quando = r => r.fim && r.fim !== r.data ? `de ${curta(r.data)} a ${dataCurta(r.fim)}${noDia(r, hoje()) ? ', em andamento' : ''}` : `${distancia(r.data)}${r.hora ? `, ${r.hora}` : ''}`;
-const linhaEvento = r => h`<li>${blocoData(r.data, corEv(r))}<div class="txt">${abre(r)}<span class="meta"><span>${CAT[r.categoria]}, ${quando(r)}</span>${r.aula === 'nao' && h`<span>Sem aula</span>`}${disc(r.disciplina)}${r.nacional ? 'Feriado nacional' : selo(r)}</span></div></li>`;
+const linhaEvento = r => h`<li>${blocoData(r.data, corEv(r))}<div class="txt">${abre(r)}<span class="meta"><span>${maius(quando(r))}</span>${alerta(r)}</span></div></li>`;
 const linhaTarefa = t => h`<li class="${t.feita ? 'feita' : ''}"><input type="checkbox" data-ac="feita" data-id="${t.id}" id="c-${t.id}" ${t.feita && h`checked`} aria-label="Concluir: ${t.titulo}"><div class="txt"><button class="abre" data-ac="editar" data-id="${t.id}">${t.titulo}</button><span class="meta">${t.prazo && h`<span class="${!t.feita && t.prazo < hoje() ? 'atraso' : ''}">${!t.feita && t.prazo < hoje() ? 'Atrasada, prazo ' : 'Prazo '}${distancia(t.prazo)}</span>`}${disc(t.disciplina)}</span></div><button class="icone limpo" data-ac="apagar" data-id="${t.id}" aria-label="Apagar: ${t.titulo}">${ic('x')}</button></li>`;
 const seletor = (id, rot, ops, todas) => h`<label for="f-${id}">${rot}<select id="f-${id}" data-f="${id}">${todas && h`<option value="">${todas}</option>`}${ops.map(([v, t]) => h`<option value="${v}" ${String(F[id] || '') === String(v) && h`selected`}>${t}</option>`)}</select></label>`;
 const campoBusca = rot => h`<label for="f-q">${rot}<input id="f-q" type="search" data-f="q" value="${F.q}" autocomplete="off"></label>`;
 const caixa = (id, rot) => h`<label class="marca-caixa" for="f-${id}"><input type="checkbox" id="f-${id}" data-f="${id}" ${F[id] && h`checked`}>${rot}</label>`;
 const opDisc = () => lista('disciplina').sort((a, b) => a.nome.localeCompare(b.nome)).map(d => [d.id, d.nome]);
 const opTurma = () => lista('turma').sort((a, b) => a.nome.localeCompare(b.nome)).map(t => [t.id, `${t.nome}, ${t.turno.toLowerCase()}`]);
-const opOrigem = [['oficial', 'Oficial'], ['aluno', 'Enviado por aluno'], ['revisao', 'Aguardando revisão']];
+const opOrigem = [['oficial', 'Oficial'], ['aluno', 'Enviado pela turma'], ['revisao', 'Aguardando revisão']];
 const contem = (r, ...c) => !F.q || normal([r.titulo, ...c].join(' ')).includes(normal(F.q));
 
 /* aulas de uma turma em uma data */
@@ -615,7 +756,7 @@ const Telas = {
   inicio: {
     topo() {
       const hr = new Date().getHours(), n = Regras.administrar(eu) ? pendencias().rev.length + pendencias().sin.length : 0;
-      return h`<div class="oi"><button class="avatar" data-ac="perfil" aria-label="Editar seu perfil">${eu.nome ? eu.nome.split(/\s+/).map(x => x[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase() : ic('turma')}</button>
+      return h`<div class="oi"><button class="avatar" data-ac="perfil" aria-label="Editar seu perfil">${eu.nome ? iniciais(eu.nome) : ic('turma')}</button>
         <div class="oi-t"><span>${hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite'}${eu.nome && ','}</span><h1>${eu.nome || 'SchoolOS'}</h1></div>
         <form id="busca-topo" class="procura" role="search">${ic('busca')}<label class="so-leitor" for="q-topo">Buscar no SchoolOS</label><input id="q-topo" type="search" placeholder="Buscar aviso, prova, material…" autocomplete="off"></form>
         <a class="redondo lupa" href="#busca" aria-label="Buscar">${ic('busca')}</a><a class="redondo" href="${n ? '#revisao' : '#mural'}" aria-label="${n ? `Revisão, ${n} pendentes` : 'Avisos'}">${ic('sino')}${n > 0 && h`<b class="ponto">${n}</b>`}</a></div>`;
@@ -628,86 +769,83 @@ const Telas = {
       const ehHoje = dia === hoje(), prox = a.find(x => !ehHoje || min < minutos(x.fim)), ja = ehHoje && prox && min >= minutos(prox.ini);
       const D = Repo.get(prox?.d), lim = somaDias(hoje(), 7);
       const evs = eventos(r => publicado(r) && fimDe(r) >= hoje() && r.categoria !== 'comemorativa'), sete = c => evs.filter(r => r.categoria === c && r.data <= lim).length;
-      const abertas = lista('tarefa', t => !t.feita), lembr = lista('lembrete', l => l.data >= hoje() && l.data <= lim);
-      const prazos = [...abertas.filter(t => t.prazo).map(t => ({ ...t, data: t.prazo })), ...lembr, ...evs].sort(porData).slice(0, 6);
-      const av = avisosAtivos().filter(publicado).sort(recentes).slice(0, 4), E = evs[0];
-      const num = (t, n, s, i, href) => h`<a href="${href}"><span>${t}</span><strong>${n}</strong><small>${s}${ic(i)}</small></a>`;
-      const rapido = (t, i, at) => h`<a ${at}><span class="bola">${ic(i)}</span>${t}</a>`;
-      const passos = Regras.administrar(eu) ? [
-        ['Diga seu nome', !!eu.nome, 'perfil', ''], (T => T.length === 1 && T[0].nome === 'Minha turma' ? ['Dê o nome da sua turma', false, 'editar', '', T[0].id] : ['Cadastre sua turma', T.length > 0, 'novo', 'turma'])(lista('turma')), ['Escolha as disciplinas', lista('disciplina').length > 0, 'comuns', ''],
-        ['Monte o horário da semana', lista('horario').length > 0, 'ir', 'horarios'], ['Coloque as datas da escola', lista('evento').length > 0, 'novo', 'evento']] : [];
-      const falta = passos.filter(p => !p[1]).length;
+      const abertas = lista('tarefa', t => !t.feita);
+      const E = evs[0];
+      const { lider, vice } = Conta.equipe;
+      const passos = Regras.administrar(eu) ? [...(eu.dono ? [['Coloque a lista da turma', Conta.lista.length > 1, 'painel', 'lista', 'Só quem está nela consegue criar conta.']] : []), ['Monte o horário da semana', lista('horario').length > 0, 'ir', 'horarios', 'Assim a tela inicial mostra a próxima aula.'], ...(eu.dono ? [['Escolha o líder e o vice-líder', !!(lider && vice), 'painel', 'funcoes', 'Eles ajudam a publicar para a turma.']] : [])] : [];
+      const passo = passos.find(p => !p[1]), novos = avisosAtivos().filter(r => publicado(r) && r.criadoEm.slice(0, 10) >= somaDias(hoje(), -3)).length, provas = sete('prova') + sete('trabalho');
       const heroi = prox ? { h: '#horarios', t: ja ? 'Aula de agora' : 'Sua próxima aula', n: prox.ini, p: maius(dataLonga(dia)), b: `${D.nome}${D.professor ? `, ${D.professor}` : ''}`, i: 'livros' }
         : E ? { h: '#calendario', t: noDia(E, hoje()) ? 'Acontecendo agora' : 'Próxima data', n: fmt(E.data, { day: 'numeric', month: 'short' }).replace(' de ', ' ').replace('.', ''), p: maius(quando(E)), b: E.titulo, i: desenhoDe(E) }
         : { h: '#calendario', t: 'Tudo pronto para começar', n: 'Em branco', p: 'Coloque a primeira data no calendário.', b: '', i: 'livros' };
-      return h`<div class="ini"><div class="col">
-        <a class="heroi" href="${heroi.h}"><div><span>${heroi.t}</span><strong>${heroi.n}</strong><p>${heroi.p}</p><p><b>${heroi.b}</b></p></div>${il(heroi.i)}</a>
-        ${falta > 0 && h`<section class="bloco b-passos"><header><h2>Primeiros passos</h2><span class="dica">${passos.length - falta} de ${passos.length}</span></header><ul class="passos">${passos.map(([t, ok, ac, tipo, id]) => h`<li class="${ok ? 'ok' : ''}"><span class="bola">${ok ? ic('ok') : ic('soma')}</span>${ok ? h`<span>${t}</span>` : h`<button class="abre" data-ac="${ac}" data-tipo="${tipo}" data-id="${id}">${t}</button>`}</li>`)}</ul></section>`}
-        <section class="resumo"><header><h2>Resumo da semana</h2><span class="pil">Próximos 7 dias</span></header><div>${num('Provas', sete('prova'), 'marcadas', 'avaliacoes', '#avaliacoes')}${num('Entregas', sete('trabalho'), 'a fazer', 'calendario', '#avaliacoes')}${num('Tarefas', abertas.length, 'abertas', 'ok', '#espaco')}</div></section>
-        <section class="bloco b-prazos"><header><h2>Próximas datas</h2><a href="#calendario">Ver calendário</a></header>${prazos.length ? h`<ul class="lista">${prazos.map(r => r.tipo === 'evento' ? linhaEvento(r) : h`<li>${blocoData(r.data, CORCAT.tarefa)}<div class="txt"><button class="abre" data-ac="editar" data-id="${r.id}">${r.titulo}</button><span class="meta"><span class="${r.data < hoje() ? 'atraso' : ''}">${r.tipo === 'tarefa' ? 'Minha tarefa' : 'Meu lembrete'}, ${distancia(r.data)}</span>${disc(r.disciplina)}</span></div></li>`)}</ul>` : vazio('Nenhuma data ainda', 'Provas, férias, entregas e tarefas aparecem aqui.')}</section>
-      </div><div class="col">
-        <section class="bloco b-rapido"><header><h2>Acesso rápido</h2></header><div class="rapido">${rapido('Horários', 'horarios', h`href="#horarios"`)}${rapido('Avaliações', 'avaliacoes', h`href="#avaliacoes"`)}${rapido('Materiais', 'materiais', h`href="#materiais"`)}<button data-ac="novo" data-tipo="tarefa"><span class="bola">${ic('soma')}</span>Nova tarefa</button></div></section>
-        ${prox && h`<section class="bloco b-aulas"><header><h2>${ehHoje ? 'Aulas de hoje' : dia === somaDias(hoje(), 1) ? 'Aulas de amanhã' : 'Aulas de ' + fmt(dia, { weekday: 'long' })}</h2><span class="dica">${nomeDe(eu.turma)}</span></header><ol class="aulas">${a.map(x => h`<li class="${ja && x === prox ? 'agora' : ehHoje && min >= minutos(x.fim) ? 'foi' : ''}">${bola(x.d)}<div><b>${nomeDe(x.d)}</b><small>${Repo.get(x.d)?.professor}</small></div><time>${x.ini}</time></li>`)}</ol></section>`}
-        <section class="bloco b-avisos"><header><h2>Avisos recentes</h2><a href="#mural">Ver mural</a></header>${av.length ? h`<ul class="lista">${av.map(r => h`<li><span class="bola">${ic('mural')}</span><div class="txt">${abre(r)}<span class="meta"><span>${r.fonte}, ${distancia(r.atualizadoEm.slice(0, 10))}</span>${selo(r)}</span></div></li>`)}</ul>` : vazio('Nenhum aviso ainda', 'Os comunicados da escola e da turma aparecem aqui.')}</section>
-      </div></div>`;
+      const porta1 = (href, i, t, d, n) => h`<a href="#${href}"><span class="bola">${ic(i)}</span><b>${t}</b><small>${d}</small>${n > 0 && h`<span class="conta">${n}</span>`}</a>`;
+      return h`<a class="heroi" href="${heroi.h}"><div><span>${heroi.t}</span><strong>${heroi.n}</strong><p>${heroi.p}</p><p><b>${heroi.b}</b></p></div>${il(heroi.i)}</a>
+        ${passo && h`<section class="passos proximo"><span class="bola">${ic('seta')}</span><div><small>Próximo passo</small><button class="abre" data-ac="${passo[2]}" data-tipo="${passo[3]}" data-k="${passo[3]}">${passo[0]}</button><p>${passo[4]}</p></div></section>`}
+        <h2 class="pergunta">O que você quer ver?</h2>
+        <nav class="portas" aria-label="Atalhos">${porta1('calendario', 'calendario', 'Calendário', 'Férias, feriados e datas')}${porta1('horarios', 'horarios', 'Horário', 'As aulas da semana')}${porta1('mural', 'mural', 'Avisos', novos ? (novos === 1 ? '1 aviso novo' : `${novos} avisos novos`) : 'Recados da turma', novos)}${porta1('avaliacoes', 'avaliacoes', 'Provas e entregas', provas ? 'Nos próximos 7 dias' : 'Nada nos próximos 7 dias', provas)}${porta1('materiais', 'materiais', 'Materiais', 'Separados por matéria')}${porta1('espaco', 'espaco', 'Meu espaço', abertas.length ? (abertas.length === 1 ? '1 tarefa aberta' : `${abertas.length} tarefas abertas`) : 'Suas tarefas e notas', abertas.length)}</nav>`;
     } },
 
   calendario: {
-    topo: () => cab('Calendário', 'da escola', 'O selo mostra o que é oficial e o que foi enviado por aluno.', { bt: novo('evento', txtNovo('data')), filtros: h`${seletor('cat', 'Tipo', Object.entries(CAT), 'Todos')}${seletor('orig', 'Origem', opOrigem, 'Todas')}${seletor('disc', 'Disciplina', opDisc(), 'Todas')}${eu.turma ? caixa('minhas', 'Mostrar minhas tarefas') : seletor('turmaF', 'Turma', opTurma(), 'Todas')}${caixa('semCom', 'Ocultar datas comemorativas')}` }),
+    topo: () => cab('Calendário', 'da escola', 'Toque em um dia para ver o que tem nele.', { bt: novo('evento', txtNovo('data')) }),
     corpo() {
       const [a, m] = F.mes.split('-').map(Number), ini = new Date(a, m - 1, 1), de = somaDias(iso(ini), -ini.getDay());
-      const n = Math.ceil((ini.getDay() + new Date(a, m, 0).getDate()) / 7) * 7, ate = somaDias(de, n - 1);
-      const passa = r => !(F.semCom && r.categoria === 'comemorativa') && (!F.cat || r.categoria === F.cat) && (!F.orig || r.status === F.orig) && (!F.disc || r.disciplina === F.disc) && (!F.turmaF || !r.turma || r.turma === F.turmaF);
-      const evs = [...feriados(de, ate), ...eventos()].filter(passa);
-      if (F.minhas) lista('tarefa', t => t.prazo).forEach(t => evs.push({ ...t, data: t.prazo }));
-      const doDia = d => evs.filter(r => r.tipo === 'tarefa' ? r.data === d : noDia(r, d)).sort((a, b) => pesoEv(a) - pesoEv(b) || porData(a, b));
-      const cE = r => r.tipo === 'tarefa' ? CORCAT.tarefa : corEv(r);
-      const sel = doDia(F.dia);
-      return h`<div class="cal"><section class="bloco"><div class="cal-nav"><h2>${maius(ini.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }))}</h2>
+      const n = Math.ceil((ini.getDay() + new Date(a, m, 0).getDate()) / 7) * 7, ate = somaDias(de, n - 1), V = F.ver || 'tudo';
+      const semAula = r => publicado(r) && (SEM_AULA.includes(r.categoria) || r.aula === 'nao');
+      const grupo = r => r.tipo === 'tarefa' ? 'tarefa' : semAula(r) ? 'sem' : ['prova', 'trabalho', 'externa', 'recuperacao'].includes(r.categoria) ? 'prova' : r.categoria === 'comemorativa' ? 'com' : 'escola';
+      const evs = [...feriados(de, ate), ...eventos(), ...lista('tarefa', t => t.prazo && !t.feita).map(t => ({ ...t, data: t.prazo }))].filter(r => V === 'tudo' ? grupo(r) !== 'com' : grupo(r) === V);
+      const doDia = d => evs.filter(r => noDia(r, d)).sort((a, b) => pesoEv(a) - pesoEv(b) || porData(a, b));
+      const dias = Array.from({ length: n }, (_, i) => { const d = somaDias(de, i), x = doDia(d); return { d, x, fer: x.some(r => r.categoria === 'ferias' && semAula(r)), sem: x.some(r => grupo(r) === 'sem'), g: [...new Set(x.map(grupo))].filter(g => g !== 'sem') }; });
+      const doMes = dias.filter(y => y.d.slice(0, 7) === F.mes), tem = f => doMes.some(f), nomeMes = ini.toLocaleDateString('pt-BR', { month: 'long' });
+      const G = { prova: 'Prova ou entrega', escola: 'Evento da escola', tarefa: 'Minha tarefa', com: 'Data comemorativa' };
+      const fimMes = iso(new Date(a, m, 0)), itens = F.dia ? doDia(F.dia) : evs.filter(r => r.data <= fimMes && fimDe(r) >= F.mes + '-01').sort(porData);
+      const dd = s => +s.slice(8), data = r => { const x = r.data < F.mes + '-01' ? 1 : dd(r.data), y = fimDe(r) > fimMes ? dd(fimMes) : dd(fimDe(r)); return x === y ? `${x}` : `${x} a ${y}`; };
+      return h`<div class="abas">${[['tudo', 'Tudo'], ['prova', 'Provas e entregas'], ['sem', 'Dias sem aula'], ['escola', 'Escola'], ['com', 'Comemorativas']].map(([k, t]) => h`<button data-ac="verCal" data-k="${k}" aria-pressed="${k === V ? 'true' : 'false'}">${t}</button>`)}</div>
+        <div class="cal"><section class="bloco"><div class="cal-nav"><h2>${maius(nomeMes)} <span>${a}</span></h2>
         <button data-ac="mes" data-n="0">Hoje</button><button class="icone" data-ac="mes" data-n="-1" aria-label="Mês anterior">${ic('esq')}</button><button class="icone" data-ac="mes" data-n="1" aria-label="Próximo mês">${ic('dir')}</button></div>
-        <div class="mes">${['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(d => h`<span>${d}</span>`)}${Array.from({ length: n }, (_, i) => { const d = somaDias(de, i), x = doDia(d);
-          return h`<button data-ac="dia" data-d="${d}" id="dia-${d}" class="${d.slice(0, 7) !== F.mes ? 'fora' : ''} ${d === hoje() ? 'hj' : ''}" aria-pressed="${d === F.dia ? 'true' : 'false'}" aria-label="${dataLonga(d)}, ${x.length} ${x.length === 1 ? 'item' : 'itens'}"><i>${+d.slice(8)}</i>${x.slice(0, 3).map(r => h`<em style="--c:${cE(r)}">${r.titulo}</em>`)}${x.length > 3 && h`<em style="--c:#c9cfee">mais ${x.length - 3}</em>`}</button>`; })}</div></section>
-        <section class="bloco"><header><h2>${maius(dataLonga(F.dia))}</h2></header>${sel.length ? h`<ul class="lista">${sel.map(r => r.tipo === 'tarefa' ? linhaTarefa(r) : linhaEvento(r))}</ul>` : vazio('Nada marcado neste dia', 'Escolha outro dia ou acrescente uma data.', h`<button data-ac="novo" data-tipo="evento" data-data="${F.dia}">${txtNovo('nesta data')}</button>`)}</section></div>`;
+        <div class="mes">${['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(d => h`<span>${d}</span>`)}${dias.map(({ d, x, fer, sem, g }) => h`<button data-ac="dia" data-d="${d}" id="dia-${d}" class="${d.slice(0, 7) !== F.mes ? 'fora' : ''} ${d === hoje() ? 'hj' : ''} ${fer ? 'ferias' : sem ? 'semaula' : ''}" aria-pressed="${d === F.dia ? 'true' : 'false'}" aria-label="${dataLonga(d)}${fer ? ', férias' : sem ? ', sem aula' : ''}, ${x.length} ${x.length === 1 ? 'item' : 'itens'}"><i>${dd(d)}</i>${g.length > 0 && h`<u>${g.map(k => h`<em class="g-${k}"></em>`)}</u>`}</button>`)}</div>
+        <p class="legenda">${tem(y => y.fer) && h`<span><i class="ferias"></i>Férias</span>`}${tem(y => y.sem && !y.fer) && h`<span><i class="semaula"></i>Sem aula</span>`}${Object.keys(G).filter(k => tem(y => y.g.includes(k))).map(k => h`<span><em class="g-${k}"></em>${G[k]}</span>`)}</p></section>
+        <section class="bloco"><header><h2>${F.dia ? maius(dataLonga(F.dia)) : `Em ${nomeMes}`}</h2>${F.dia && h`<button class="limpo" data-ac="verMes">Ver o mês todo</button>`}</header>${itens.length ? h`<ul class="lista curta">${itens.map(r => h`<li>${!F.dia && h`<span class="qd">${data(r)}</span>`}<div class="txt">${r.tipo === 'tarefa' ? h`<button class="abre" data-ac="editar" data-id="${r.id}">${r.titulo}</button>` : abre(r)}<span class="meta">${r.tipo === 'tarefa' ? 'Minha tarefa' : semAula(r) ? 'Sem aula' : G[grupo(r)]}${r.tipo !== 'tarefa' && alerta(r)}</span></div></li>`)}</ul>` : vazio(F.dia ? 'Nada neste dia' : 'Nada neste mês', '', F.dia && h`<button data-ac="novo" data-tipo="evento" data-data="${F.dia}">${txtNovo('nesta data')}</button>`)}</section></div>`;
     } },
 
   horarios: {
-    topo: () => cab('Horários', 'das turmas', '', { busca: 'Disciplina ou professor', filtros: h`${seletor('serie', 'Série', [...new Set(lista('turma').map(t => t.serie).filter(Boolean))].sort().map(s => [s, s]), 'Todas')}${seletor('turno', 'Turno', TURNOS.map(t => [t, t]), 'Todos')}` }),
+    topo: () => cab('Horário', 'da semana', '', { busca: 'Matéria ou professor', filtros: !umaTurma() && h`${seletor('serie', 'Série', [...new Set(lista('turma').map(t => t.serie).filter(Boolean))].sort().map(s => [s, s]), 'Todas')}${seletor('turno', 'Turno', TURNOS.map(t => [t, t]), 'Todos')}` }),
     corpo() {
       const ts = lista('turma', t => (!F.serie || t.serie === F.serie) && (!F.turno || t.turno === F.turno)).sort((a, b) => a.nome.localeCompare(b.nome));
       if (!ts.length) return lista('turma').length ? vazio('Nenhuma turma com esses filtros', 'Mude a série ou o turno.') : vazio('Nenhuma turma cadastrada', 'Cadastre a turma com os horários de início das aulas e depois monte a semana.', Regras.administrar(eu) && novo('turma', 'Nova turma'));
-      const t = ts.find(x => x.id === (F.turma || eu.turma)) || ts[0], hs = inicios(t), w = new Date().getDay(), sel = +F.diaS || (w > 0 && w < 6 ? w : 1);
-      return h`<div class="abas">${ts.map(x => h`<button data-ac="turma" data-id="${x.id}" aria-pressed="${x === t ? 'true' : 'false'}">${x.nome}</button>`)}</div>
+      const t = ts.find(x => x.id === (F.turma || eu.turma)) || ts[0], hs = inicios(t), w = new Date().getDay(), sel = +F.diaS || (w > 0 && w < 6 ? w : 1), rec = recreio(t);
+      if (!Repo.tudo().some(r => r.tipo === 'horario' && r.turma === t.id) && !Regras.administrar(eu)) return h`${vazio('O horário ainda não saiu', 'Quando sair, as matérias de cada dia aparecem aqui.')}<section class="bloco" style="margin-top:16px"><h2>Horas das aulas</h2><ol class="aulas" style="margin-top:10px">${hs.flatMap((hr, k) => [rec && k > 0 && hs[k - 1] < rec[0] && hr >= rec[1] && h`<li><div><b>Recreio</b></div><time>${rec.join(' às ')}</time></li>`, h`<li><div><b>${k + 1}ª aula</b></div><time>${hr} às ${fimDaAula(t, k)}</time></li>`])}</ol></section>`;
+      return h`<div class="abas" ${umaTurma() && h`hidden`}>${ts.map(x => h`<button data-ac="turma" data-id="${x.id}" aria-pressed="${x === t ? 'true' : 'false'}">${x.nome}</button>`)}</div>
         <div class="abas dias-p">${['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].map((n, i) => h`<button data-ac="diaS" data-n="${i + 1}" aria-pressed="${i + 1 === sel ? 'true' : 'false'}">${n}</button>`)}</div>
         <div class="dias">${['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'].map((nm, i) => { const g = Repo.tudo().find(r => r.tipo === 'horario' && r.turma === t.id && r.dia === i + 1);
           return h`<section class="bloco ${i + 1 === sel ? 'sel' : ''} ${i + 1 === w ? 'eh-hoje' : ''}"><h3>${nm}</h3><ol class="aulas">${hs.map((hr, k) => { const d = g && Repo.get(g.aulas[k]); const fora = F.q && !normal(`${d?.nome} ${d?.professor}`).includes(normal(F.q));
-            return h`<li ${fora && h`style="opacity:.25"`}>${bola(d?.id)}<div><b>${d?.nome || 'A definir'}</b><small>${d?.professor || `até ${fimDaAula(t, k)}`}</small></div><time>${hr}</time></li>`; })}</ol>${Regras.administrar(eu) && h`<button class="limpo" data-ac="horario" data-turma="${t.id}" data-dia="${i + 1}">Editar ${nm.toLowerCase()}</button>`}</section>`; })}</div>${recreio(t) && h`<p class="dica" style="margin-top:14px">${t.curso && `${t.curso}. `}Recreio das ${recreio(t).join(' às ')}.</p>`}`;
+            return h`<li ${fora && h`style="opacity:.25"`}>${bola(d?.id)}<div><b>${d?.nome || 'A definir'}</b><small>${d?.professor || `até ${fimDaAula(t, k)}`}</small></div><time>${hr}</time></li>`; })}</ol>${Regras.administrar(eu) && h`<button class="limpo" data-ac="horario" data-turma="${t.id}" data-dia="${i + 1}">Editar ${nm.toLowerCase()}</button>`}</section>`; })}</div>${recreio(t) && h`<p class="dica" style="margin-top:14px">${t.nome}${t.curso && `, ${t.curso}`}. Recreio das ${recreio(t).join(' às ')}.</p>`}`;
     } },
 
   mural: {
-    topo: () => cab('Mural', 'de avisos', '', { bt: novo('aviso', txtNovo('aviso')), busca: 'Buscar no mural', filtros: h`${seletor('cat', 'Categoria', lista('categoria').map(c => [c.id, c.nome]), 'Todas')}${seletor('orig', 'Origem', opOrigem, 'Todas')}${caixa('velhos', 'Mostrar vencidos')}` }),
+    topo: () => cab('Avisos', 'da turma', '', { bt: novo('aviso', txtNovo('aviso')), busca: 'Buscar no mural', filtros: h`${seletor('cat', 'Categoria', lista('categoria').map(c => [c.id, c.nome]), 'Todas')}${seletor('orig', 'Origem', opOrigem, 'Todas')}${caixa('velhos', 'Mostrar vencidos')}` }),
     corpo() {
       const L = lista('aviso', r => (F.velhos || !r.validade || r.validade >= hoje()) && (!F.cat || r.categoria === F.cat) && (!F.orig || r.status === F.orig) && contem(r, r.corpo, r.fonte)).sort(recentes);
-      return L.length ? h`<div class="cartoes">${L.map(r => h`<article class="cartao"><div class="linha-ac" style="justify-content:space-between">${selo(r)}${btFav(r)}</div><h3>${abre(r)}</h3><p class="corpo">${r.corpo}</p><footer><span class="meta"><span>${nomeDe(r.categoria)}</span><span>${alcance(r)}</span><span>Fonte: ${r.fonte}</span></span><span class="meta"><span>Publicado ${distancia(r.criadoEm.slice(0, 10))}</span>${r.validade && h`<span class="${r.validade < hoje() ? 'atraso' : ''}">${r.validade < hoje() ? 'Venceu' : 'Vale até'} ${r.validade < hoje() ? distancia(r.validade) : dataCurta(r.validade)}</span>`}</span>${sinais(r.id).length > 0 && h`<span class="atraso">Erro sinalizado, em análise</span>`}</footer></article>`)}</div>` : (F.q || nFiltros() ? vazio('Nenhum aviso encontrado', 'Mude ou limpe os filtros.', h`<button data-ac="limpar">Limpar filtros</button>`) : vazio('O mural está vazio', 'Publique o primeiro aviso da escola ou da turma.', novo('aviso', txtNovo('aviso'))));
+      const { lider, vice } = Conta.equipe, reps = (lider || vice) && h`<p class="dica rep">${[lider && `Líder: ${lider.nome}`, vice && `Vice-líder: ${vice.nome}`].filter(Boolean).join('. ')}.</p>`;
+      return L.length ? h`<div class="cartoes">${L.map(r => h`<article class="cartao"><h3>${abre(r)}</h3><p class="corpo">${r.corpo}</p><footer><span class="meta"><span>${maius(distancia(r.criadoEm.slice(0, 10)))}</span>${r.validade && r.validade < hoje() && h`<span class="atraso">Venceu</span>`}${alerta(r)}</span></footer></article>`)}</div>${reps}` : (F.q || nFiltros() ? vazio('Nenhum aviso encontrado', 'Mude ou limpe os filtros.', h`<button data-ac="limpar">Limpar filtros</button>`) : vazio('O mural está vazio', 'Publique o primeiro aviso da escola ou da turma.', novo('aviso', txtNovo('aviso'))));
     } },
 
   materiais: {
-    topo: () => cab('Encontre o', 'material certo', '', { bt: novo('material', txtNovo('material')), busca: 'Buscar assunto, professor…', filtros: h`${seletor('disc', 'Disciplina', opDisc(), 'Todas')}${seletor('prof', 'Professor', [...new Set(lista('material').map(m => m.professor).filter(Boolean))].sort().map(p => [p, p]), 'Todos')}${seletor('fmt', 'Formato', [['link', 'Link'], ['arquivo', 'Arquivo'], ['texto', 'Texto']], 'Todos')}${caixa('favs', 'Só favoritos')}` }),
+    topo: () => cab('Materiais', 'por matéria', '', { bt: novo('material', txtNovo('material')), busca: 'Buscar em todas as matérias' }),
     corpo() {
-      const L = lista('material', r => (!F.disc || r.disciplina === F.disc) && (!F.prof || r.professor === F.prof) && (!F.fmt || r.formato === F.fmt) && (!F.favs || favorito(r.id)) && contem(r, r.assunto, r.descricao, r.professor, nomeDe(r.disciplina), r.conteudo)).sort((a, b) => a.titulo.localeCompare(b.titulo));
-      return L.length ? h`<div class="fotos">${L.map(r => h`<article class="foto"><div class="cena">${il(desenhoDe(r))}</div><div class="foto-c">${selo(r, { aluno: 'Por aluno', revisao: 'Em revisão' }[r.status])}${btFav(r)}</div><h3>${abre(r)}</h3><p>${nomeDe(r.disciplina)}, ${{ link: 'link', arquivo: 'arquivo', texto: 'texto' }[r.formato]}</p>${seta}</article>`)}</div>
-        <a class="faixa" href="#busca"><div><b>Procurando uma data?</b><span>Pergunte quando é a próxima prova</span></div><i>${['mat', 'por', 'bio'].filter(x => Repo.get(x)).map(bola)}</i>${seta}</a>` : (F.q || nFiltros() ? vazio('Nenhum material encontrado', F.favs ? 'Toque na estrela de um material para guardá-lo aqui.' : 'Mude ou limpe os filtros.', h`<button data-ac="limpar">Limpar filtros</button>`) : vazio('A biblioteca está vazia', 'Guarde links, arquivos, resumos e listas de exercícios.', novo('material', txtNovo('material'))));
+      const T = lista('material'), sem = T.filter(r => !r.disciplina || !Repo.get(r.disciplina));
+      const cartoes = L => h`<div class="fotos">${L.map(r => h`<article class="foto"><div class="cena">${il(desenhoDe(r))}</div><div class="foto-c">${r.status === 'oficial' ? h`<span></span>` : selo(r, { aluno: 'Da turma', revisao: 'Em revisão' }[r.status])}${btFav(r)}</div><h3>${abre(r)}</h3><p>${{ link: 'Link', arquivo: 'Arquivo', texto: 'Texto' }[r.formato]}</p>${seta}</article>`)}</div>`;
+      if (F.q) { const L = T.filter(r => contem(r, r.assunto, r.descricao, r.professor, nomeDe(r.disciplina), r.conteudo)); return L.length ? cartoes(L) : vazio('Nada encontrado', 'Tente outra palavra ou escolha uma matéria.', h`<button data-ac="limpar">Ver as matérias</button>`); }
+      if (F.disc) { const L = (F.disc === '-' ? sem : T.filter(r => r.disciplina === F.disc)).sort((a, b) => a.titulo.localeCompare(b.titulo)); return h`<div class="volta"><button class="limpo" data-ac="materia" data-id="">${ic('esq')}Todas as matérias</button><h2>${F.disc === '-' ? 'Outros' : nomeDe(F.disc)}</h2></div>${L.length ? cartoes(L) : vazio('Nada aqui ainda', 'Seja a primeira pessoa a mandar um link, resumo ou lista.', novo('material', txtNovo('material')))}`; }
+      const qt = n => n ? `${n} ${n === 1 ? 'material' : 'materiais'}` : 'Vazio';
+      return h`<ul class="materias">${lista('disciplina').sort((a, b) => a.nome.localeCompare(b.nome)).map(d => h`<li><button data-ac="materia" data-id="${d.id}">${bola(d.id)}<span><b>${d.nome}</b><small>${qt(T.filter(r => r.disciplina === d.id).length)}</small></span></button></li>`)}${sem.length > 0 && h`<li><button data-ac="materia" data-id="-"><span class="bola">${ic('materiais')}</span><span><b>Outros</b><small>${qt(sem.length)}</small></span></button></li>`}</ul>`;
     } },
 
   avaliacoes: {
-    topo: () => cab('Mapa de', 'avaliações', 'Provas e entregas por semana, para ver onde aperta.', { bt: novo('evento', txtNovo('avaliação')), filtros: h`${seletor('disc', 'Disciplina', opDisc(), 'Todas')}${seletor('cat', 'Tipo', [['prova', 'Provas'], ['trabalho', 'Trabalhos'], ['externa', 'Avaliações externas']], 'Todas')}${!eu.turma && seletor('turmaF', 'Turma', opTurma(), 'Todas')}` }),
+    topo: () => cab('Provas', 'e entregas', '', { bt: novo('evento', txtNovo('prova ou entrega')) }),
     corpo() {
-      const E = eventos(r => ['prova', 'trabalho', 'externa'].includes(r.categoria) && fimDe(r) >= hoje() && (!F.disc || r.disciplina === F.disc) && (!F.cat || r.categoria === F.cat) && (!F.turmaF || !r.turma || r.turma === F.turmaF));
-      if (!E.length) return vazio('Nenhuma avaliação marcada', 'Quando uma prova ou entrega entrar no calendário, ela aparece aqui por semana.');
-      const s0 = segunda(hoje()), sem = r => segunda(r.data < hoje() ? hoje() : r.data), ult = sem(E[E.length - 1]), S = [];
-      for (let s = s0; s <= ult && S.length < 60; s = somaDias(s, 7)) S.push({ s, L: E.filter(r => sem(r) === s) });
-      const nome = (s, i) => i === 0 ? 'Esta semana' : i === 1 ? 'Próxima semana' : `Semana de ${fmt(s, { day: '2-digit', month: '2-digit' })}`;
-      return h`<div class="carga bloco">${S.map((x, i) => (x.L.length || i < 2) && h`<div><span>${nome(x.s, i)}</span><u>${x.L.length ? x.L.map(r => h`<i style="--c:${corEv(r)}" title="${r.titulo}"></i>`) : h`<span class="dica">Livre</span>`}</u></div>`)}</div>
-        ${S.map((x, i) => x.L.length > 0 && h`<section class="bloco semana"><h2>${nome(x.s, i)}, ${x.L.length} ${x.L.length === 1 ? 'avaliação' : 'avaliações'}</h2><ul class="lista">${x.L.map(linhaEvento)}</ul></section>`)}`;
+      const E = eventos(r => fimDe(r) >= hoje()), T = E.filter(r => ['prova', 'trabalho'].includes(r.categoria)), X = E.filter(r => r.categoria === 'externa'), s1 = somaDias(segunda(hoje()), 7), s2 = somaDias(s1, 7);
+      const parte = (t, L) => L.length > 0 && h`<section class="bloco semana"><h2>${t}</h2><ul class="lista">${L.map(linhaEvento)}</ul></section>`;
+      return h`${T.length ? h`${parte('Esta semana', T.filter(r => r.data < s1))}${parte('Semana que vem', T.filter(r => r.data >= s1 && r.data < s2))}${parte('Mais para frente', T.filter(r => r.data >= s2))}` : vazio('Nenhuma prova ou entrega marcada', 'Quando marcarem, aparece aqui em ordem de data.')}
+        ${X.length > 0 && h`<details class="bloco abre-mais"><summary>Avaliações da SEDU <small>${X.length} no ano</small></summary><p class="dica">São provas da rede estadual, e não das matérias.</p><ul class="lista">${X.map(linhaEvento)}</ul></details>`}`;
     } },
 
   espaco: {
@@ -752,28 +890,62 @@ const Telas = {
     topo: () => cab('Fila de', 'revisão', 'Nada vira oficial sem passar por aqui. Confira a fonte antes de publicar.'),
     corpo() {
       const { rev, sin } = pendencias();
-      return h`<section class="sec bloco"><h2>Aguardando publicação (${rev.length})</h2>${rev.length ? h`<div class="cartoes">${rev.map(r => h`<article class="cartao"><span class="meta"><span>${maius(NOMES[r.tipo])}</span><span>${alcance(r)}</span><span>Enviado por ${nomePessoa(r.autor)}</span></span><h3>${abre(r)}</h3><p class="corpo">${r.corpo || r.descricao || r.conteudo || r.url}</p><footer><span class="meta">${r.data && h`<span>${dataCurta(r.data)}</span>`}<span>Fonte: ${r.fonte}</span></span><div class="linha-ac"><button class="pri" data-ac="aprovar" data-id="${r.id}">Publicar como de aluno</button><button data-ac="oficializar" data-id="${r.id}">Tornar oficial</button><button class="perigo" data-ac="recusar" data-id="${r.id}">Recusar</button></div></footer></article>`)}</div>` : vazio('Fila vazia', 'As sugestões dos alunos chegam aqui.')}</section>
+      return h`<section class="sec bloco"><h2>Aguardando publicação (${rev.length})</h2>${rev.length ? h`<div class="cartoes">${rev.map(r => h`<article class="cartao"><span class="meta"><span>${maius(NOMES[r.tipo])}</span><span>${alcance(r)}</span><span>Enviado por ${nomePessoa(r.autor)}</span></span><h3>${abre(r)}</h3><p class="corpo">${r.corpo || r.descricao || r.conteudo || r.url}</p><footer><span class="meta">${r.data && h`<span>${dataCurta(r.data)}</span>`}<span>Fonte: ${r.fonte}</span></span><div class="linha-ac"><button class="pri" data-ac="aprovar" data-id="${r.id}">Publicar como da turma</button><button data-ac="oficializar" data-id="${r.id}">Tornar oficial</button><button class="perigo" data-ac="recusar" data-id="${r.id}">Recusar</button></div></footer></article>`)}</div>` : vazio('Fila vazia', 'As sugestões dos alunos chegam aqui.')}</section>
         <section class="sec bloco"><h2>Erros sinalizados (${sin.length})</h2>${sin.length ? h`<ul class="lista">${sin.map(s => h`<li style="flex-wrap:wrap"><div class="txt" style="flex-basis:260px">${abre(Repo.get(s.ref))}<span><b>${s.motivo}.</b> ${s.texto}</span><span class="meta">Por ${nomePessoa(s.autor)}, ${distancia(s.criadoEm.slice(0, 10))}</span></div><div class="linha-ac"><button data-ac="editar" data-id="${s.ref}">Corrigir</button><button class="pri" data-ac="resolver" data-id="${s.id}">Marcar resolvido</button></div></li>`)}</ul>` : vazio('Nenhum erro sinalizado', 'Qualquer aluno pode avisar que algo está errado ou desatualizado.')}</section>`;
     } },
 
   cadastros: { admin: true,
-    topo: () => cab('Cadastros', 'da escola', 'Disciplinas, turmas e categorias usadas em todo o SchoolOS.'),
-    corpo: () => [['disciplina', 'Disciplinas', 'Nova disciplina', r => r.professor], ['turma', 'Turmas', 'Nova turma', r => [r.serie, r.curso, r.turno, `${inicios(r).length} aulas por dia`, `${inicios(r)[0]} às ${fimAula(inicios(r).at(-1), r.duracao)}`].filter(Boolean).join(', ')], ['categoria', 'Categorias do mural', 'Nova categoria', () => '']].map(([t, n, b, x]) =>
-      h`<section class="sec bloco"><div class="linha-ac" style="justify-content:space-between"><h2>${n}</h2><div class="linha-ac">${t === 'disciplina' && h`<button data-ac="comuns">Escolher as comuns</button>`}${novo(t, b)}</div></div>${!lista(t).length && h`<p class="dica">Nada cadastrado ainda.</p>`}<ul class="lista">${lista(t).sort((a, c) => a.nome.localeCompare(c.nome)).map(r => h`<li>${t === 'disciplina' && h`<span style="width:26px;height:26px;border-radius:7px;background:${cor(r.cor)}"></span>`}<div class="txt"><b>${r.nome}</b><span class="meta">${x(r)}</span></div><button data-ac="editar" data-id="${r.id}" aria-label="Editar ${r.nome}">Editar</button><button class="icone limpo" data-ac="apagar" data-id="${r.id}" aria-label="Apagar ${r.nome}">${ic('x')}</button></li>`)}</ul></section>`) },
+    topo: () => cab('Cadastros', 'da escola', 'Matérias, horários das aulas e categorias do mural.'),
+    corpo: () => [['disciplina', 'Disciplinas', 'Nova disciplina', r => r.professor], ['turma', 'Turma', 'Nova turma', r => [r.serie, r.curso, r.turno, `${inicios(r).length} aulas por dia`, `${inicios(r)[0]} às ${fimAula(inicios(r).at(-1), r.duracao)}`].filter(Boolean).join(', ')], ['categoria', 'Categorias do mural', 'Nova categoria', () => '']].map(([t, n, b, x]) =>
+      h`<section class="sec bloco"><div class="linha-ac" style="justify-content:space-between"><h2>${n}</h2><div class="linha-ac">${!(t === 'turma' && lista('turma').length) && novo(t, b)}</div></div>${!lista(t).length && h`<p class="dica">Nada cadastrado ainda.</p>`}<ul class="lista">${lista(t).sort((a, c) => a.nome.localeCompare(c.nome)).map(r => h`<li>${t === 'disciplina' && h`<span style="width:26px;height:26px;border-radius:7px;background:${cor(r.cor)}"></span>`}<div class="txt"><b>${r.nome}</b><span class="meta">${x(r)}</span></div><button data-ac="editar" data-id="${r.id}" aria-label="Editar ${r.nome}">Editar</button><button class="icone limpo" data-ac="apagar" data-id="${r.id}" aria-label="Apagar ${r.nome}">${ic('x')}</button></li>`)}</ul></section>`) },
+
+  equipe: { admin: true, dono: true,
+    topo: () => cab('Painel do', 'administrador', 'Só você vê esta página.'),
+    corpo() {
+      const C = Conta.contas, { lider, vice } = Conta.equipe, outros = C.filter(x => x.papel !== 'dono'), A = F.painel || 'contas', semConta = Conta.lista.filter(p => !C.some(x => x.pid === p.id));
+      const quandoF = s => s ? `${maius(distancia(s.slice(0, 10)))}, ${s.slice(11)}` : 'Nunca';
+      const FUN = x => x.papel === 'dono' ? 'Administrador principal' : [x.admin && 'Administrador', { lider: 'Líder', vice: 'Vice-líder' }[x.cargo]].filter(Boolean).join(' e ') || 'Aluno';
+      const bar = h`<div class="abas">${[['contas', `Contas (${C.length})`], ['acessos', 'Acessos'], ['funcoes', 'Funções'], ['lista', 'Lista da turma']].map(([k, n]) => h`<button data-ac="painel" data-k="${k}" aria-pressed="${k === A ? 'true' : 'false'}">${n}</button>`)}</div>`;
+      const ninguem = vazio('Ninguém da turma entrou ainda', 'Salve a lista da turma e mande o link do site. As contas aparecem aqui conforme as pessoas entram.', h`<button data-ac="painel" data-k="lista">Abrir a lista da turma</button>`);
+      if (A === 'acessos') { const E = Conta.log; return h`${bar}<section class="sec bloco"><h2>Últimos acessos</h2><p>Quem entrou, quando e em que tipo de aparelho. O painel guarda os 300 mais recentes e não mostra a senha de ninguém.</p>${E.length ? h`<ul class="lista">${E.map(x => h`<li><span class="avatar mini">${iniciais(x.nome)}</span><div class="txt"><b>${x.nome}</b><span class="meta"><span class="${/Errou/.test(x.fez) ? 'atraso' : ''}">${x.fez}</span><span>${quandoF(x.em)}</span><span>${x.ap}</span></span></div></li>`)}</ul><div><button class="perigo" data-ac="limparLog">Limpar o registro</button></div>` : vazio('Nenhum acesso registrado', 'Os próximos aparecem aqui.')}</section>`; }
+      if (A === 'funcoes') {
+        const esc1 = (k, n, x) => h`<form class="campo" data-cargo="${k}"><label for="cg-${k}">${n}</label><div class="rapida"><select id="cg-${k}" name="pessoa"><option value="">Ninguém</option>${outros.map(o => h`<option value="${o.id}" ${o.id === x?.id && h`selected`}>${o.nome}</option>`)}</select><button class="pri">Salvar</button></div><small>${x ? `Hoje: ${x.nome}` : 'Ninguém escolhido'}</small></form>`;
+        const adms = outros.filter(x => x.admin), podem = outros.filter(x => !x.admin);
+        return outros.length ? h`${bar}<section class="sec bloco"><h2>Líder e vice-líder</h2><p>Eles entram como representantes: publicam avisos, datas e materiais direto para a turma, sem mexer no que é oficial.</p><div class="par">${esc1('lider', 'Líder', lider)}${esc1('vice', 'Vice-líder', vice)}</div></section>
+          <section class="sec bloco"><h2>Administradores</h2><p>Podem mudar todo o conteúdo e revisar sugestões, como você. Só você escolhe quem é administrador e abre este painel.</p>
+          ${podem.length > 0 && h`<form class="campo" id="novo-adm"><label for="adm-id">Colocar um administrador</label><div class="rapida"><select id="adm-id" name="pessoa" required><option value="">Escolha um nome</option>${podem.map(o => h`<option value="${o.id}">${o.nome}</option>`)}</select><button class="pri">Colocar</button></div></form>`}
+          <ul class="lista"><li><span class="avatar mini">${iniciais(eu.nome)}</span><div class="txt"><b>${eu.nome}</b><span class="meta">Administrador principal</span></div></li>${adms.map(x => h`<li><span class="avatar mini">${iniciais(x.nome)}</span><div class="txt"><b>${x.nome}</b><span class="meta">Administrador</span></div><button class="perigo" data-ac="tirarAdm" data-id="${x.id}">Tirar</button></li>`)}</ul></section>` : h`${bar}${ninguem}`;
+      }
+      if (A === 'lista') return h`${bar}<section class="sec bloco"><h2>Lista da turma (${Conta.lista.length})</h2><p>Só quem está aqui consegue criar conta. Um nome por linha, com sobrenome quando houver nomes iguais. Se a pessoa puder escolher entre dois nomes, escreva “Nome ou Outro nome”: ela escolhe um ao criar a conta.</p><form id="lista-turma" class="campo"><label for="lt" class="so-leitor">Nomes da turma</label><textarea id="lt" rows="14" spellcheck="false">${Conta.lista.map(p => p.nome).join('\n')}</textarea><p class="erro" id="lt-erro" role="alert"></p><div><button class="pri">Salvar lista</button></div></form>${semConta.length > 0 && Conta.lista.length > 1 && h`<p class="dica"><b>Ainda não entraram (${semConta.length}):</b> ${semConta.map(p => p.nome).join(', ')}.</p>`}</section>`;
+      return outros.length ? h`${bar}<section class="sec bloco"><h2>Quem já entrou</h2><ul class="lista">${C.map(x => h`<li><span class="avatar mini">${iniciais(x.nome)}</span><div class="txt"><b>${x.nome}</b><span class="meta"><span>${FUN(x)}</span><span>${quandoF(x.ult)}</span></span></div>${x.papel !== 'dono' && h`<button data-ac="modificar" data-id="${x.id}" aria-label="Modificar ${x.nome}">Modificar</button>`}</li>`)}</ul></section>` : h`${bar}${ninguem}`;
+    } },
+
+  aparencia: {
+    topo: () => cab('Deixe do', 'seu jeito', 'Mude as cores do fundo, dos cabeçalhos e dos cartões. Fica salvo para você.'),
+    corpo() {
+      const T = tema(), igual = (a, b) => (a || '').toLowerCase() === (b || '').toLowerCase();
+      const bolinhas = (k, L, pad) => h`<div class="cores"><button class="cor-b padrao" data-ac="tema" data-k="${k}" data-v="" aria-pressed="${!T[k] ? 'true' : 'false'}"><i style="--c:${pad}"></i>Original</button>${L.map(([n, v]) => h`<button class="cor-b" data-ac="tema" data-k="${k}" data-v="${v}" aria-pressed="${igual(T[k], v) ? 'true' : 'false'}"><i style="--c:${v}"></i>${n}</button>`)}<label class="cor-b" for="cor-${k}"><input type="color" id="cor-${k}" data-tema="${k}" value="${hexOk(T[k]) ? T[k] : pad}">Outra cor</label></div>`;
+      return h`<section class="sec bloco"><h2>Combinações prontas</h2><div class="combos">${COMBOS.map(([n, cor, fundo, cartoes], i) => h`<button data-ac="combo" data-n="${i}" aria-pressed="${igual(T.cor, cor) && igual(T.fundo, fundo) && igual(T.cartoes, cartoes) ? 'true' : 'false'}"><span style="--a:${fundo || '#eef0f5'};--b:${cor || '#1c3f7a'};--d:${cartoes === 'escuro' ? '#262a3d' : '#fff'}"><i></i><i></i><i></i></span>${n}</button>`)}</div></section>
+        <section class="sec bloco"><h2>Cor do fundo</h2>${bolinhas('fundo', FUNDOS, '#eef0f5')}</section>
+        <section class="sec bloco"><h2>Cor principal</h2><p class="dica">Usada nos cabeçalhos, botões e ilustrações. Cores muito claras são escurecidas para o texto branco continuar legível.</p>${bolinhas('cor', CORES, '#1c3f7a')}</section>
+        <section class="sec bloco"><h2>Cartões</h2><div class="linha-ac">${[['', 'Seguir o aparelho'], ['claro', 'Claros'], ['escuro', 'Escuros']].map(([v, n]) => h`<button class="escolha" data-ac="tema" data-k="cartoes" data-v="${v}" aria-pressed="${igual(T.cartoes, v) ? 'true' : 'false'}">${n}</button>`)}</div></section>
+        <button data-ac="combo" data-n="0">Voltar às cores originais</button>`;
+    } },
 
   dados: {
     topo: () => cab('Seus', 'dados', 'Leve uma cópia, restaure um backup ou apague tudo.'),
-    corpo: () => h`<section class="sec bloco"><h2>Onde está salvo</h2><p>${{ conta: 'Suas mudanças ficam salvas na sua conta do Claude e aparecem em qualquer aparelho em que você abrir esta página.', local: 'Suas mudanças estão salvas somente neste aparelho e navegador. Exporte um backup para não depender dele.', memoria: 'Este navegador não permite salvar. As mudanças somem ao fechar a página, então exporte antes de sair.' }[Repo.modo]}</p></section>
+    corpo: () => h`<section class="sec bloco"><h2>Onde está salvo</h2><p>${{ site: 'Tudo fica guardado no servidor do site. Entre com seu nome e senha em qualquer aparelho e seus dados estarão lá.', conta: 'Suas mudanças ficam salvas na sua conta do Claude e aparecem em qualquer aparelho em que você abrir esta página.', local: 'Suas mudanças estão salvas somente neste aparelho e navegador. Exporte um backup para não depender dele.', memoria: 'Este navegador não permite salvar. As mudanças somem ao fechar a página, então exporte antes de sair.' }[Repo.modo]}</p></section>
       <section class="sec bloco"><h2>Exportar</h2><div class="linha-ac"><button class="pri" data-ac="exportar" data-f="json">Backup completo (.json)</button><button data-ac="exportar" data-f="csv">Tarefas em planilha (.csv)</button><button data-ac="exportar" data-f="ics">Calendário (.ics)</button></div><p class="dica">O backup leva o conteúdo da escola e a sua área pessoal. Arquivos anexados não vão junto, só a referência.</p></section>
       <section class="sec bloco"><h2>Restaurar backup</h2><p>Conteúdo da escola só é restaurado no modo administração.</p><div class="campo" style="max-width:420px"><label for="importar">Arquivo .json do SchoolOS</label><input type="file" id="importar" accept=".json,application/json"></div></section>
-      <section class="sec bloco"><h2>Apagar tudo</h2><p>Apaga tudo o que você cadastrou ou mudou. O calendário da SEDU e a turma da tarde voltam como vieram.</p><div><button class="perigo" data-ac="recomecar">Apagar tudo</button></div></section>
-      <section class="sec bloco"><h2>O que esta versão ainda não faz</h2><p>Só você vê o que cadastra. Quem mais abrir esta página começa com uma cópia própria, então os alunos ainda não compartilham o mesmo mural. Os modos aluno, representante e administração mostram como as permissões funcionam, mas não são segurança real. Não há ligação com os sistemas da escola nem uso de inteligência artificial. Não coloque notas, faltas ou contatos de outros estudantes.</p></section>`
+      <section class="sec bloco"><h2>${NA_WEB ? 'Apagar minha área pessoal' : 'Apagar tudo'}</h2><p>${NA_WEB ? 'Apaga suas tarefas, notas, lembretes, metas, favoritos e cores. O conteúdo da turma continua.' : 'Apaga tudo o que você cadastrou ou mudou. O calendário da SEDU e a turma da tarde voltam como vieram.'}</p><div><button class="perigo" data-ac="recomecar">Apagar tudo</button></div></section>
+      <section class="sec bloco">${NA_WEB ? h`<h2>Bom saber</h2><p>Este site foi feito pela turma e não é um canal oficial da escola nem da SEDU. Ele guarda seu nome e sua senha embaralhada, os horários em que você entrou e o tipo de aparelho, sem e-mail nem telefone. Quem esquecer a senha pede uma provisória ao administrador. Não coloque notas, faltas ou contatos de colegas.</p>` : h`<h2>O que esta versão ainda não faz</h2><p>Só você vê o que cadastra. Quem mais abrir esta página começa com uma cópia própria, então os alunos ainda não compartilham o mesmo mural. Os modos aluno, representante e administração mostram como as permissões funcionam, mas não são segurança real. Não há ligação com os sistemas da escola nem uso de inteligência artificial. Não coloque notas, faltas ou contatos de outros estudantes.</p>`}</section>`
   }
 };
 
 /* ---------- perguntas: regras simples sobre os dados cadastrados ---------- */
 function responder(q) {
-  const n = normal(q), D = lista('disciplina').find(d => n.includes(normal(d.nome))) || lista('disciplina').find(d => normal(d.nome).split(' ')[0].length > 4 && n.includes(normal(d.nome).slice(0, 5)));
+  const n = normal(q), PAL = x => normal(x).split(/\s+/).filter(p => p.length > 3 && p !== 'controle').map(p => p.slice(0, 7)),
+    D = /planejamento dos|formacao|conselho|feriado|ferias|trimestre|recesso|folga/.test(n) ? null : lista('disciplina').map(x => ({ x, p: PAL(x.nome).filter(k => n.includes(k)).length })).filter(y => y.p).sort((a, b) => b.p - a.p)[0]?.x;
   const caixaR = (t, d, id) => h`<section class="resp"><strong>${t}</strong><p>${d}</p>${id && h`<button data-ac="ver" data-id="${id}">Ver a origem</button>`}<p>Resposta montada por regras a partir do que está cadastrado, sem inteligência artificial.</p></section>`;
   if (/comec|volta|retorn|primeiro dia/.test(n) && /aula|letivo/.test(n)) {
     const E = eventos(r => r.volta && r.data >= hoje())[0];
@@ -795,26 +967,30 @@ function responder(q) {
 }
 
 /* ---------- desenhar ---------- */
-const MENU = [['inicio', 'Início'], ['calendario', 'Calendário'], ['horarios', 'Horários'], ['mural', 'Mural'], ['materiais', 'Materiais'], ['avaliacoes', 'Avaliações'], ['espaco', 'Meu espaço'], ['revisao', 'Revisão'], ['cadastros', 'Cadastros'], ['dados', 'Seus dados']];
-const menu = () => MENU.filter(([r]) => !(Telas[r].admin && !Regras.administrar(eu)));
+const MENU = [['inicio', 'Início'], ['calendario', 'Calendário'], ['horarios', 'Horário'], ['mural', 'Avisos'], ['avaliacoes', 'Provas e entregas'], ['materiais', 'Materiais'], ['espaco', 'Meu espaço'], ['equipe', 'Painel'], ['revisao', 'Revisão'], ['cadastros', 'Cadastros'], ['aparencia', 'Aparência'], ['dados', 'Seus dados']];
+const podeAbrir = r => !(Telas[r].admin && !Regras.administrar(eu)) && !(Telas[r].dono && !eu.dono);
+const GRUPOS = [['', ['inicio', 'calendario', 'horarios', 'mural']], ['Estudo', ['avaliacoes', 'materiais', 'espaco']], ['Administração', ['equipe', 'revisao', 'cadastros']], ['Ajustes', ['aparencia', 'dados']]];
+const emGrupos = f => GRUPOS.map(([t, R]) => [t, menu().filter(([r]) => R.includes(r))]).filter(([, L]) => L.length).map(([t, L]) => f(t, L));
+const menu = () => MENU.filter(([r]) => podeAbrir(r));
 const itemMenu = ([r, n], conta) => h`<a href="#${r}" ${r === rota && h`aria-current="page"`}>${ic(r)}<span>${n}</span>${conta && r === 'revisao' && (c => c > 0 && h`<span class="conta">${c}</span>`)(pendencias().rev.length + pendencias().sin.length)}</a>`;
 function moldura() {
-  por($('#papel-txt'), h`Modo <b>${eu.rotulo.toLowerCase()}</b> <button data-ac="papeis">Trocar modo</button>`);
-  por($('#lado'), h`<a class="marca" href="#inicio">${il('livros')}SchoolOS</a>${menu().map(m => itemMenu(m, true))}`);
-  const P = [['inicio', 'Início'], ['calendario', 'Calendário'], ['mural', 'Mural'], ['espaco', 'Espaço']], fora = !P.some(([r]) => r === rota);
-  por($('#baixo'), h`${P.map(([r, n]) => h`<a href="#${r}" aria-label="${n}" ${r === rota && h`aria-current="page"`}>${ic(r)}<span>${n}</span></a>`)}<button data-ac="mais" aria-label="Mais seções" ${fora && h`aria-current="page"`}>${ic('mais')}<span>${fora ? MENU.find(([r]) => r === rota)?.[1] || 'Busca' : 'Mais'}</span></button>`);
+  if (NA_WEB) por($('#papel-txt'), h`<b>${eu.nome}</b>, ${Conta.como ? 'testando como ' : ''}${eu.rotulo.toLowerCase()} ${Conta.como ? h`<button data-ac="verComo" data-p="">Voltar a administrador</button>` : h`${Conta.eu.testa && h`<button data-ac="papeis">Trocar função</button>`} <button data-ac="perfil">Minha conta</button>`}`), $('#papel').classList.toggle('teste', !!Conta.como), $('#papel').hidden = !Conta.como && !Conta.eu.testa;
+  else por($('#papel-txt'), h`Modo <b>${eu.rotulo.toLowerCase()}</b> <button data-ac="papeis">Trocar modo</button>`);
+  por($('#lado'), h`<a class="marca" href="#inicio">${il('livros')}SchoolOS</a>${emGrupos((t, L) => h`${t && h`<h2>${t}</h2>`}${L.map(m => itemMenu(m, true))}`)}`);
+  const P = [['inicio', 'Início'], ['calendario', 'Calendário'], ['mural', 'Avisos'], ['espaco', 'Meu espaço']], fora = !P.some(([r]) => r === rota);
+  por($('#baixo'), h`${P.map(([r, n]) => h`<a href="#${r}" aria-label="${n}" ${r === rota && h`aria-current="page"`}>${ic(r)}<span>${n}</span></a>`)}<button data-ac="mais" aria-label="Mais seções" ${fora && h`aria-current="page"`}>${ic('mais')}<span>${fora ? { avaliacoes: 'Provas', dados: 'Dados', busca: 'Busca' }[rota] || MENU.find(([r]) => r === rota)?.[1] : 'Mais'}</span></button>`);
 }
 const corpo = () => { const c = $('#corpo'); if (c) por(c, Telas[rota].corpo()); const n = $('#n-filtros'); if (n) n.textContent = nFiltros() || ''; };
 function desenha(foco) {
-  const ativo = document.activeElement?.id;
+  const A = document.activeElement, ativo = A?.id, botao = A?.dataset?.ac === 'tema' || A?.dataset?.ac === 'combo' ? `[data-ac="${A.dataset.ac}"]${A.dataset.k ? `[data-k="${A.dataset.k}"][data-v="${A.dataset.v}"]` : `[data-n="${A.dataset.n}"]`}` : '';
   moldura();
   por($('#conteudo'), h`${Telas[rota].topo?.()}<div id="corpo">${Telas[rota].corpo()}</div>`);
-  if (foco) { scrollTo(0, 0); $('#conteudo').focus({ preventScroll: true }); } else if (ativo) document.getElementById(ativo)?.focus({ preventScroll: true });
+  if (foco) { scrollTo(0, 0); $('#conteudo').focus({ preventScroll: true }); } else if (ativo) document.getElementById(ativo)?.focus({ preventScroll: true }); else if (botao) $(botao)?.focus({ preventScroll: true });
 }
 function irPara() {
   const r = location.hash.slice(1) || 'inicio';
-  if (r === 'conteudo') return;
-  const nova = Telas[r] && (!Telas[r].admin || Regras.administrar(eu)) ? r : 'inicio';
+  if (r === 'conteudo' || (NA_WEB && !Conta.dentro)) return;
+  const nova = Telas[r] && podeAbrir(r) ? r : 'inicio';
   if (nova !== rota) { const q = nova === 'busca' ? F.q : ''; zeraFiltros(); F.q = q; }
   if (nova !== r) history.replaceState(null, '', '#' + nova);
   rota = nova; if (jan.open && !form) jan.close();
@@ -856,13 +1032,13 @@ function detalhe(id) {
   jan.className = 'det';
   por(jan, h`<div class="det-topo cena"><button class="redondo" data-ac="fechar" aria-label="Fechar">${ic('esq')}</button>${il(desenhoDe(r))}</div>
     <div class="folha"><button class="redondo fav" data-ac="favoritar" data-id="${id}" aria-pressed="${favorito(id) ? 'true' : 'false'}" aria-label="Favoritar">${ic('estrela')}</button>
-    <h2 id="jan-titulo">${r.titulo}</h2><p class="sub">${r.tipo === 'evento' ? CAT[r.categoria] : r.tipo === 'aviso' ? 'Aviso' : r.descricao || r.assunto || 'Material'}</p><div>${selo(r)}</div>
+    <h2 id="jan-titulo">${r.titulo}</h2><p class="sub">${r.tipo === 'evento' ? CAT[r.categoria] : r.tipo === 'aviso' ? 'Aviso' : r.descricao || r.assunto || 'Material'}</p>${r.status !== 'oficial' && h`<div>${selo(r)}</div>`}
     ${r.status === 'recusado' && h`<p class="erro">Motivo: ${r.motivo || 'não informado'}. Edite para enviar de novo.</p>`}
     ${S.length > 0 && h`<p class="nota-prot"><b>Erro sinalizado, em análise.</b> ${S.map(s => s.motivo).join(', ')}. Confirme com a fonte antes de usar.</p>`}
     <ul class="quatro">${quatro.map(([i, t]) => h`<li>${ic(i)}${t}</li>`)}</ul>
     ${(r.corpo || (r.tipo === 'evento' && r.descricao)) && h`<div><h3>Detalhes</h3><p class="texto">${r.corpo || r.descricao}</p></div>`}${r.formato === 'texto' && h`<div class="texto nota-prot">${r.conteudo}</div>`}
-    <dl class="ficha">${linhas.map(([a, b]) => h`<dt>${a}</dt><dd>${b}</dd>`)}</dl>
-    ${r.historico?.length > 0 && h`<div><h3>Histórico</h3>${[...r.historico].reverse().map(x => h`<p class="meta"><span>${dataCurta(x.em.slice(0, 10))}</span><span>${nomePessoa(x.por)}</span><span>${x.oque}</span></p>`)}</div>`}
+    <details class="mais-op"><summary>Mais informações</summary><div><dl class="ficha">${linhas.map(([a, b]) => h`<dt>${a}</dt><dd>${b}</dd>`)}</dl>
+    ${r.historico?.length > 0 && h`<div><h3>Histórico</h3>${[...r.historico].reverse().map(x => h`<p class="meta"><span>${dataCurta(x.em.slice(0, 10))}</span><span>${nomePessoa(x.por)}</span><span>${x.oque}</span></p>`)}</div>`}</div></details>
     <div class="linha-ac">${(link || r.formato === 'arquivo') && h`<button ${virar}>Virar tarefa</button>`}${publicado(r) && h`<button data-ac="sinalizar" data-id="${id}">Sinalizar erro</button>`}${Regras.editar(eu, r) && h`<button data-ac="editar" data-id="${id}">Editar</button><button class="perigo" data-ac="apagar" data-id="${id}">Apagar</button>`}</div>
     <div class="cta-c">${link ? cta('Abrir link', new URL(r.url).hostname, ['a', h`href="${r.url}" target="_blank" rel="noopener noreferrer"`]) : r.formato === 'arquivo' && r.arquivo ? cta('Baixar arquivo', `${r.arquivo.nome}, ${Math.max(1, Math.round(r.arquivo.tam / 1024))} KB`, ['button', h`data-ac="arquivo" data-id="${id}"`]) : cta('Virar tarefa', 'Vai para Meu espaço', ['button', virar])}</div></div>`);
   if (!jan.open) jan.showModal();
@@ -871,13 +1047,15 @@ function detalhe(id) {
 /* ---------- formulários ---------- */
 const op = (a, vaz) => [...(vaz ? [['', vaz]] : []), ...a];
 const alc = () => eu.papel === 'admin' ? op(opTurma(), 'Escola toda') : !eu.turma ? [['', 'Escola toda']] : [[eu.turma, `Só a ${nomeDe(eu.turma)}`], ['', eu.papel === 'representante' ? 'Escola toda (passa por revisão)' : 'Escola toda']];
-const fonteC = { k: 'fonte', r: 'Fonte', o: 1, d: 'De onde veio a informação, por exemplo: professora em aula, secretaria.' };
-const sitC = () => eu.papel === 'admin' && { k: 'status', r: 'Situação', t: 'sel', op: [['oficial', 'Oficial, conferi com a fonte'], ['aluno', 'Não oficial, enviado por aluno']] };
+const fonteC = { k: 'fonte', r: 'Quem informou', m: 1, d: 'Por exemplo: professora em aula, secretaria.' };
+const fontePadrao = () => ({ admin: 'Administração', representante: 'Representante da turma' })[eu.papel] || 'Não informado';
+const tiposEv = () => eu.papel === 'admin' ? Object.entries(CAT) : ['prova', 'trabalho', 'evento', 'mudanca'].map(k => [k, CAT[k]]);
+const sitC = () => eu.papel === 'admin' && { k: 'status', r: 'Situação', m: 1, t: 'sel', op: [['oficial', 'Oficial, conferi com a fonte'], ['aluno', 'Não oficial, enviado pela turma']] };
 const Campos = {
-  aviso: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'corpo', r: 'Mensagem', t: 'area', o: 1 }, { k: 'categoria', r: 'Categoria', t: 'sel', op: lista('categoria').map(c => [c.id, c.nome]) }, { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, { k: 'validade', r: 'Válido até', t: 'date' }, fonteC, sitC()],
-  evento: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'categoria', r: 'Tipo', t: 'sel', op: Object.entries(CAT) }, { k: 'data', r: 'Data', t: 'date', o: 1 }, { k: 'fim', r: 'Até', t: 'date', d: 'Preencha só se durar mais de um dia, como férias.' }, { k: 'hora', r: 'Hora', t: 'time' }, { k: 'aula', r: 'Tem aula?', t: 'sel', op: [['', 'Segue o normal'], ['nao', 'Não tem aula']], d: 'Feriado, férias e folga já contam como dias sem aula.' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, { k: 'descricao', r: 'Detalhes', t: 'area' }, fonteC, sitC()],
-  material: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'formato', r: 'Formato', t: 'sel', op: [['link', 'Link'], ['texto', 'Texto'], ['arquivo', 'Arquivo']] }, { k: 'url', r: 'Endereço do link', t: 'url', se: 'link' }, { k: 'conteudo', r: 'Conteúdo', t: 'area', se: 'texto' }, { k: 'arquivoNovo', r: 'Arquivo', t: 'file', se: 'arquivo', d: arquivos ? 'PDF, imagem, texto ou CSV, até 10 MB.' : 'Nesta versão em arquivo, use link ou texto. O envio de arquivos só funciona na página do Claude.' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, { k: 'professor', r: 'Professor' }, { k: 'assunto', r: 'Assunto' }, { k: 'descricao', r: 'Descrição curta' }, { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, fonteC, sitC()],
-  tarefa: () => [{ k: 'titulo', r: 'Tarefa', o: 1 }, { k: 'prazo', r: 'Prazo', t: 'date' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, { k: 'detalhe', r: 'Detalhes', t: 'area' }],
+  aviso: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'corpo', r: 'Mensagem', t: 'area', o: 1 }, { m: 1, k: 'categoria', r: 'Categoria', t: 'sel', op: lista('categoria').map(c => [c.id, c.nome]) }, !umaTurma() && { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, { m: 1, k: 'validade', r: 'Válido até', t: 'date' }, fonteC, sitC()],
+  evento: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'categoria', r: 'Tipo', t: 'sel', op: tiposEv() }, { k: 'data', r: 'Data', t: 'date', o: 1 }, { m: 1, k: 'fim', r: 'Até', t: 'date', d: 'Preencha só se durar mais de um dia, como férias.' }, { m: 1, k: 'hora', r: 'Hora', t: 'time' }, { m: 1, k: 'aula', r: 'Tem aula?', t: 'sel', op: [['', 'Segue o normal'], ['nao', 'Não tem aula']], d: 'Feriado, férias e folga já contam como dias sem aula.' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, !umaTurma() && { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, { m: 1, k: 'descricao', r: 'Detalhes', t: 'area' }, fonteC, sitC()],
+  material: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'formato', r: 'Formato', t: 'sel', op: [['link', 'Link'], ['texto', 'Texto'], ['arquivo', 'Arquivo']] }, { k: 'url', r: 'Endereço do link', t: 'url', se: 'link' }, { k: 'conteudo', r: 'Conteúdo', t: 'area', se: 'texto' }, { k: 'arquivoNovo', r: 'Arquivo', t: 'file', se: 'arquivo', d: arquivos ? 'PDF, imagem, texto ou CSV, até 10 MB.' : 'Aqui, use link ou texto. Para um PDF, coloque no Google Drive e cole o link.' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, { m: 1, k: 'professor', r: 'Professor' }, { m: 1, k: 'assunto', r: 'Assunto' }, { m: 1, k: 'descricao', r: 'Descrição curta' }, !umaTurma() && { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, fonteC, sitC()],
+  tarefa: () => [{ k: 'titulo', r: 'Tarefa', o: 1 }, { k: 'prazo', r: 'Prazo', t: 'date' }, { m: 1, k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, { m: 1, k: 'detalhe', r: 'Detalhes', t: 'area' }],
   nota: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'texto', r: 'Nota', t: 'area' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }],
   lembrete: () => [{ k: 'titulo', r: 'Lembrar de', o: 1 }, { k: 'data', r: 'Data', t: 'date', o: 1 }, { k: 'hora', r: 'Hora', t: 'time' }],
   meta: () => [{ k: 'titulo', r: 'Meta', o: 1 }, { k: 'alvo', r: 'Quanto quero alcançar', t: 'number', o: 1 }, { k: 'unidade', r: 'Unidade', d: 'Por exemplo: exercícios, páginas, horas.' }],
@@ -885,7 +1063,7 @@ const Campos = {
   turma: () => [{ k: 'nome', r: 'Nome', o: 1 }, { k: 'serie', r: 'Série', o: 1 }, { k: 'curso', r: 'Curso' }, { k: 'turno', r: 'Turno', t: 'sel', op: TURNOS.map(t => [t, t]) }, { k: 'inicios', r: 'Início de cada aula', o: 1, d: 'Separe por vírgula, por exemplo: 07:00, 07:50, 08:40.' }, { k: 'recreio', r: 'Recreio', d: 'Início e fim, por exemplo: 15:30 às 16:00.' }, { k: 'duracao', r: 'Duração da aula, em minutos', t: 'number', o: 1 }],
   categoria: () => [{ k: 'nome', r: 'Nome', o: 1 }]
 };
-const PADRAO = { aviso: () => ({ turma: eu.turma, status: 'oficial', fonte: '' }), evento: () => ({ turma: eu.turma, status: 'oficial', categoria: rota === 'avaliacoes' ? 'prova' : F.cat || 'evento' }), material: () => ({ turma: eu.turma, status: 'oficial', formato: 'link' }), disciplina: () => ({ cor: '#a6dcf4' }), turma: () => ({ duracao: 50 }) };
+const PADRAO = { aviso: () => ({ turma: eu.turma, status: 'oficial', fonte: '' }), evento: () => ({ turma: eu.turma, status: 'oficial', categoria: rota === 'avaliacoes' ? 'prova' : F.cat || 'evento' }), material: () => ({ disciplina: rota === 'materiais' && F.disc !== '-' ? F.disc : '', turma: eu.turma, status: 'oficial', formato: 'link' }), disciplina: () => ({ cor: '#a6dcf4' }), turma: () => ({ duracao: 50 }) };
 
 function campoHtml(c, v) {
   const at = h`id="c-${c.k}" name="${c.k}" ${c.o && h`required`} ${c.d && h`aria-describedby="d-${c.k}"`}`;
@@ -898,20 +1076,20 @@ function editar(tipo, r, inicial) {
   if (!r && BASE_ESCOLA.includes(tipo) && !Regras.administrar(eu)) return;
   const v = { ...(r ? {} : PADRAO[tipo]?.()), ...r, ...inicial }, C = Campos[tipo]().filter(Boolean), pub = PUBLICAVEIS.includes(tipo);
   abrir(`${r ? 'Editar' : FEM.includes(tipo) ? 'Nova' : 'Novo'} ${NOMES[tipo]}`, h`<form class="jan" id="ficha" novalidate>
-    ${pub && eu.papel !== 'admin' && h`<p class="nota-prot">${eu.papel === 'aluno' ? 'Sua sugestão passa por revisão antes de aparecer para os outros.' : `Para ${eu.turma ? `a ${nomeDe(eu.turma)}` : 'a sua turma'}, publica na hora como “Enviado por aluno”. Para a escola toda, passa por revisão.`} Não inclua notas, faltas, telefones ou dados pessoais de ninguém.</p>`}
-    ${C.map(c => campoHtml(c, v[c.k]))}<p class="erro" id="erro" role="alert"></p><div class="linha-ac"><button class="pri">${pub && !r && eu.papel === 'aluno' ? 'Enviar para revisão' : 'Salvar'}</button><button type="button" data-ac="fechar">Cancelar</button></div></form>`);
+    ${pub && eu.papel !== 'admin' && h`<p class="nota-prot">${eu.papel === 'aluno' ? 'A turma só vê depois que a administração aprovar.' : `Para ${eu.turma ? `a ${nomeDe(eu.turma)}` : 'a sua turma'}, publica na hora, com o selo “Enviado pela turma”.`} Não inclua notas, faltas, telefones ou dados pessoais de ninguém.</p>`}
+    ${C.filter(c => !c.m).map(c => campoHtml(c, v[c.k]))}${C.some(c => c.m) && h`<details class="mais-op" ${r && h`open`}><summary>Mais opções</summary><div>${C.filter(c => c.m).map(c => campoHtml(c, v[c.k]))}</div></details>`}<p class="erro" id="erro" role="alert"></p><div class="linha-ac"><button class="pri">${pub && !r && eu.papel === 'aluno' ? 'Enviar para revisão' : 'Salvar'}</button><button type="button" data-ac="fechar">Cancelar</button></div></form>`);
   form = { tipo, id: r?.id, inicial }; mostraSe();
   $('#ficha').onchange = mostraSe;
   $('#ficha').onsubmit = async e => {
     e.preventDefault();
-    const bt = e.target.querySelector('.pri'), d = {}, erro = (t, k) => { $('#erro').textContent = t; if (k) $('#c-' + k).focus(); };
+    const bt = e.target.querySelector('.pri'), d = {}, erro = (t, k) => { $('#erro').textContent = t; if (k) { const D = $('#c-' + k).closest('details'); if (D) D.open = true; $('#c-' + k).focus(); } };
     if (bt.disabled) return;
     for (const c of C) { if (c.t === 'file') continue; d[c.k] = $('#c-' + c.k).value.trim(); if (c.o && !d[c.k]) return erro(`Preencha o campo “${c.r}”.`, c.k); }
     if (d.fim && d.fim < d.data) return erro('O fim precisa ser depois do início.', 'fim');
     if (tipo === 'turma') { const hs = inicios(d); if (!hs.length || hs.length !== d.inicios.split(/[\s,;]+/).filter(Boolean).length) return erro('Confira os horários. Use o formato 07:00, separados por vírgula.', 'inicios'); if (d.recreio && !recreio(d)) return erro('Escreva o recreio com início e fim, como 15:30 às 16:00.', 'recreio'); d.inicios = hs.join(', '); d.duracao = +d.duracao; if (!(d.duracao >= 10 && d.duracao <= 240)) return erro('A duração deve ficar entre 10 e 240 minutos.', 'duracao'); }
     if (tipo === 'meta') { d.alvo = +d.alvo; if (!(d.alvo >= 1)) return erro('Informe um número a partir de 1.', 'alvo'); d.feito = r?.feito || 0; }
     if (pub) {
-      d.turma = d.turma || null;
+      d.turma = d.turma || null; d.fonte = d.fonte || fontePadrao();
       const p = dadoPessoal([d.titulo, d.corpo, d.descricao, d.conteudo, d.fonte].join(' '), eu);
       if (p) return erro(`O texto parece ter ${p}. Tire esse dado antes de compartilhar.`);
       if (tipo === 'material') {
@@ -984,6 +1162,91 @@ async function importar(a) {
   });
 }
 
+/* ---------- entrada do site: criar conta ou entrar ---------- */
+let modoPorta = 'menu', pedeCodigo = false, opcoes = null;
+function porta() {
+  const criar = modoPorta === 'criar', E = Conta.estado, antes = Object.fromEntries(['nome', 'senha', 'codigo'].map(k => [k, $('#e-' + k)?.value || digitado[k] || '']));
+  document.body.classList.add('porta');
+  if (jan.open) jan.close();
+  por($('#conteudo'), h`<div class="porta-c"><section class="porta-t">${il('motor')}<h1>SchoolOS <span>3º ano de Eletrotécnica</span></h1><p>Calendário, horário, avisos e materiais da 3V1 ELE em um lugar só.</p></section>
+    <section class="porta-f">${E === 'abrindo' ? h`<p class="vazio">Abrindo…</p>` : E === 'banco' ? vazio('O site está quase pronto', 'Falta conectar o banco de dados na Vercel para liberar o login.', h`<button data-ac="tentar">Tentar de novo</button>`) : E === 'rede' ? vazio('Sem conexão com o servidor', 'Confira a internet e tente de novo.', h`<button data-ac="tentar">Tentar de novo</button>`) : opcoes ? telaOpcoes(criar) : modoPorta === 'menu' ? telaMenu() : modoPorta === 'duvidas' ? telaDuvidas() : h`
+      <div><button class="limpo" data-ac="modoPorta" data-m="menu">${ic('esq')}Voltar</button></div>
+      <form id="entrada" novalidate><h2>${criar ? 'Crie sua conta' : 'Que bom te ver de novo'}</h2><p class="dica">${criar ? 'Só na primeira vez. Depois, é só entrar com seu nome e senha.' : 'Use o nome e a senha que você criou.'}</p>
+        <div class="campo"><label for="e-nome">Seu nome</label><input id="e-nome" name="username" maxlength="60" autocomplete="username" autocapitalize="words" spellcheck="false" value="${antes.nome}"></div>
+        <div class="campo"><label for="e-senha">${criar ? 'Crie uma senha' : 'Senha'}</label><div class="senha"><input id="e-senha" name="password" type="password" maxlength="100" autocomplete="${criar ? 'new-password' : 'current-password'}" value="${antes.senha}"><button type="button" data-ac="verSenha" data-alvo="e-senha" aria-pressed="false">Mostrar</button></div>${criar && h`<small>Pelo menos 6 caracteres. Não use a senha de outros sites.</small>`}</div>
+        ${criar && pedeCodigo && h`<div class="campo"><label for="e-codigo">Código de administrador</label><input id="e-codigo" type="password" autocomplete="off" maxlength="100" value="${antes.codigo}"><small>É o CODIGO_ADMIN que você criou na Vercel.</small></div>`}
+        <p class="erro" id="e-erro" role="alert"></p><button class="pri">${criar ? 'Criar conta e entrar' : 'Entrar'}</button>${!criar && h`<p class="dica">Esqueceu a senha? Peça uma provisória ao administrador da turma.</p>`}</form>
+      <p class="troca-modo">${criar ? 'Já tem conta?' : 'Primeira vez aqui?'} <button class="limpo" data-ac="modoPorta" data-m="${criar ? 'entrar' : 'criar'}">${criar ? 'Entrar' : 'Criar conta'}</button></p>`}</section></div>`);
+}
+const telaMenu = () => h`<div class="menu-i"><h2 class="so-leitor">Menu inicial</h2>${Conta.eu && h`<button class="pri cont" data-ac="continuar"><span class="avatar mini">${iniciais(Conta.eu.nome)}</span><span>Continuar como<b>${Conta.eu.nome}</b></span>${ic('seta')}</button>`}
+  <button class="${Conta.eu ? '' : 'pri'}" data-ac="modoPorta" data-m="criar">Criar conta<small>Para quem entra pela primeira vez</small></button><button data-ac="modoPorta" data-m="entrar">Entrar<small>${Conta.eu ? 'Com outra conta' : 'Para quem já tem conta'}</small></button><button data-ac="modoPorta" data-m="duvidas">Dúvidas<small>Como funciona e o que fica guardado</small></button></div>`;
+const telaDuvidas = () => h`<div><button class="limpo" data-ac="modoPorta" data-m="menu">${ic('esq')}Voltar</button></div><div class="escolhe duvidas"><h2>Dúvidas</h2>${[
+  ['Como crio minha conta?', 'Toque em Criar conta, escreva seu nome e invente uma senha. O site procura você na lista da turma e pergunta se é você mesmo.'],
+  ['O site não achou meu nome. E agora?', 'Tente do jeito que está na chamada, com um sobrenome. Se não der, peça ao administrador para colocar você na lista.'],
+  ['Alguém já usou meu nome.', 'Avise o administrador. Ele exclui a conta errada e o nome fica livre para você.'],
+  ['Esqueci minha senha.', 'Peça uma senha provisória ao administrador. Ao entrar com ela, você cria outra.'],
+  ['Quem pode mudar as coisas?', 'Os administradores mudam tudo. O líder e o vice publicam para a turma. Os alunos mandam sugestões, que aparecem depois de aprovadas.'],
+  ['O que o administrador vê?', 'Seu nome, quando você entra e o tipo de aparelho. Ele não vê sua senha nem suas tarefas, notas, lembretes e metas.'],
+  ['Este site é da escola?', 'Não. Foi feito pela turma. Para notas, faltas e avisos oficiais, use os canais da escola e da SEDU.']
+].map(([p, r]) => h`<details><summary>${p}</summary><p>${r}</p></details>`)}</div>`;
+/* quem tem dois nomes na lista (nome e apelido) escolhe com qual quer aparecer */
+const abreNomes = A => A.flatMap(p => p.nomes.map(nome => ({ ...p, nome })));
+/* "Você é Fulano?": aparece quando o nome digitado não é idêntico ou serve para mais de uma pessoa */
+const digitado = {};
+const telaOpcoes = criar => { const L = opcoes.L, um = L.length === 1, mesma = !um && L.every(p => p.id === L[0].id); return h`<div id="escolha" class="escolhe"><h2 tabindex="-1">${um ? `Você é ${L[0].nome}?` : mesma ? 'Como você quer aparecer?' : 'Qual destes nomes é o seu?'}</h2><p class="dica">Você digitou “${digitado.nome}”.</p>
+  <div class="pessoas">${um ? h`<button class="pri" data-ac="souEu" data-n="0">Sim, sou eu</button>` : L.map((p, i) => h`<button data-ac="souEu" data-n="${i}"><span class="avatar mini">${iniciais(p.nome)}</span><span>${p.nome}${p.conta && h`<small>Já tem conta</small>`}</span></button>`)}</div>
+  <p class="erro" id="e-erro" role="alert"></p><div class="linha-ac">${!opcoes.todos && h`<button data-ac="outrosNomes">${um || mesma ? 'Não sou eu, ver outros nomes' : 'Nenhum destes'}</button>`}<button class="limpo" data-ac="voltarNome">Digitar de novo</button></div></div>`; };
+const erroPorta = (t, k) => { const e = $('#e-erro'); if (e) e.textContent = t; if (k) $('#e-' + k)?.focus(); };
+async function enviaEntrada() {
+  const bt = $('#entrada .pri'), criar = modoPorta === 'criar';
+  if (bt.disabled) return;
+  Object.assign(digitado, { nome: $('#e-nome').value.trim(), senha: $('#e-senha').value, codigo: $('#e-codigo')?.value.trim() || '' });
+  if (!digitado.nome) return erroPorta('Escreva seu nome.', 'nome');
+  if (criar ? digitado.senha.length < 6 : !digitado.senha) return erroPorta(criar ? 'A senha precisa ter pelo menos 6 caracteres.' : 'Digite sua senha.', 'senha');
+  bt.disabled = true; erroPorta('');
+  if (digitado.pessoa && digitado.confirmou === digitado.nome) return segue(digitado.pessoa);
+  try {
+    const r = await api('reconhecer', { nome: digitado.nome });
+    if (r.igual) return segue(r.achados[0].id, { ...r.achados[0], nome: r.achados[0].conta ? r.achados[0].nomes[0] : digitado.nome });
+    opcoes = { L: abreNomes(r.achados) }; porta(); $('#escolha h2').focus();
+  } catch (e) { bt.disabled = false; erroPorta(e.erro, 'nome'); }
+}
+/* sai do menu inicial e abre o site */
+function abrePorta() { Conta.dentro = true; modoPorta = 'menu'; document.body.classList.remove('porta'); quemSou(); zeraFiltros(); rota = ''; irPara(); }
+/* pessoa já reconhecida: cria a conta ou entra */
+async function segue(pessoa, p) {
+  digitado.pessoa = pessoa; digitado.confirmou = digitado.nome; if (p) digitado.mostrar = p.nome;
+  const muda = (modo, t, k) => { modoPorta = modo; opcoes = null; porta(); erroPorta(t, k); };
+  if (p && modoPorta === 'entrar' && !p.conta) return muda('criar', `${p.nome} ainda não tem conta. Confira a senha e toque em criar.`, 'senha');
+  if (p && modoPorta === 'criar' && p.conta && pessoa !== 'dono') { digitado.senha = ''; if ($('#e-senha')) $('#e-senha').value = ''; return muda('entrar', `${p.nome} já tem conta. Digite a senha que você criou. Se não foi você quem criou, avise o administrador.`, 'senha'); }
+  try {
+    await api(modoPorta, { pessoa, nome: digitado.nome, mostrar: digitado.mostrar, senha: digitado.senha, codigo: digitado.codigo });
+    pedeCodigo = false; opcoes = null;
+    for (const k of Object.keys(digitado)) delete digitado[k];
+    for (const k of ['nome', 'senha', 'codigo']) if ($('#e-' + k)) $('#e-' + k).value = '';
+    await Repo.puxar(true); if (!Conta.eu) throw { erro: 'Não foi possível abrir sua conta agora. Tente de novo.' };
+    history.replaceState(null, '', '#inicio'); abrePorta();
+    if (Conta.eu.trocar) { minhaConta(); recado('Você entrou com uma senha provisória. Crie a sua agora.'); }
+  } catch (e) {
+    if (e.cod === 'CODIGO') pedeCodigo = true;
+    if (e.cod === 'NOME') delete digitado.pessoa;
+    if (e.cod === 'EXISTE') return muda('entrar', e.erro, 'senha');
+    muda(modoPorta, e.erro, { CODIGO: 'codigo', SENHA: 'senha', NOME: 'nome' }[e.cod]);
+  }
+}
+const campoSenha = (id, n, ac) => h`<div class="campo"><label for="${id}">${n}</label><div class="senha"><input id="${id}" name="${id}" type="password" maxlength="100" autocomplete="${ac}"><button type="button" data-ac="verSenha" data-alvo="${id}" aria-pressed="false">Mostrar</button></div></div>`;
+function minhaConta() {
+  abrir('Minha conta', h`<div class="jan"><div class="lista"><div class="linha-ac"><span class="avatar mini">${iniciais(eu.nome)}</span><div><b>${eu.nome}</b><br><span class="dica">${eu.rotulo}, 3V1 ELE</span></div></div></div>
+    <form id="troca" class="sec" novalidate><h3>Trocar a senha</h3>${campoSenha('s-atual', 'Senha atual', 'current-password')}${campoSenha('s-nova', 'Nova senha', 'new-password')}<p class="erro" id="t-erro" role="alert"></p><div><button class="pri">Salvar nova senha</button></div></form>
+    <div class="linha-ac"><button data-ac="sair">Sair deste aparelho</button>${!eu.dono && h`<button class="perigo" data-ac="excluirConta">Excluir minha conta</button>`}</div></div>`);
+  $('#troca').onsubmit = async e => {
+    e.preventDefault(); const er = $('#t-erro'), bt = e.target.querySelector('.pri'); er.textContent = ''; bt.disabled = true;
+    try { await api('senha', { atual: $('#s-atual').value, nova: $('#s-nova').value }); jan.close(); await Repo.puxar(true); recado('Senha trocada.'); } catch (x) { bt.disabled = false; er.textContent = x.erro; }
+  };
+}
+/* pede algo ao servidor, atualiza a tela e conta o resultado */
+async function pede(acao, x, ok) { try { const r = await api(acao, x); await Repo.puxar(true); if (ok) recado(ok); return r; } catch (e) { recado(e.erro); if (e.cod === 'ENTRAR') Repo.saiu(); } }
+const contaDe = id => Conta.contas.find(x => x.id === id) || { nome: '' };
 /* ---------- ações dos botões ---------- */
 const revisar = (r, x, oque) => Repo.salvar({ ...r, ...x, atualizadoEm: agoraTxt(), historico: [...(r.historico || []), { em: agoraTxt(), por: eu.id, oque }] });
 const Acoes = {
@@ -1012,7 +1275,7 @@ const Acoes = {
       Repo.salvar({ id: Repo.novoId(), tipo: 'sinal', ref: d.id, motivo: x.motivo, texto: x.texto.trim(), autor: eu.id, estado: 'aberto', criadoEm: agoraTxt(), atualizadoEm: agoraTxt() }); recado('Obrigado. O erro foi sinalizado.');
     }, h`<div class="campo"><label for="s-m">O que há de errado?</label><select id="s-m" name="motivo">${['Informação errada', 'Desatualizado', 'Link não funciona', 'Conteúdo inadequado', 'Expõe dados de alguém'].map(m => h`<option>${m}</option>`)}</select></div><div class="campo"><label for="s-t">Detalhe</label><textarea id="s-t" name="texto" maxlength="500"></textarea></div>`);
   },
-  aprovar(d) { revisar(Repo.get(d.id), { status: 'aluno' }, 'Publicou como enviado por aluno'); recado('Publicado como enviado por aluno.'); },
+  aprovar(d) { revisar(Repo.get(d.id), { status: 'aluno' }, 'Publicou como enviado pela turma'); recado('Publicado como enviado pela turma.'); },
   oficializar(d) { const r = Repo.get(d.id); confirmar('Tornar oficial', `“${r.titulo}” vai aparecer com o selo Oficial para: ${alcance(r)}. Fonte informada: ${r.fonte}.`, 'Tornar oficial', () => { revisar(Repo.get(d.id), { status: 'oficial' }, 'Conferiu e tornou oficial'); recado('Agora é oficial.'); }, h`<label class="campo linha"><input type="checkbox" id="conf" required>Conferi com a fonte</label>`); },
   recusar(d) { confirmar('Recusar sugestão', 'Quem enviou vai ver o motivo e pode corrigir.', 'Recusar', x => { revisar(Repo.get(d.id), { status: 'recusado', motivo: x.motivo.trim() }, 'Recusou'); recado('Sugestão recusada.'); }, h`<div class="campo"><label for="r-m">Motivo</label><input id="r-m" name="motivo" required maxlength="200"></div>`); },
   resolver(d) { Repo.salvar({ ...Repo.get(d.id), estado: 'resolvido', atualizadoEm: agoraTxt() }); recado('Marcado como resolvido.'); },
@@ -1023,30 +1286,51 @@ const Acoes = {
     confirmar(`${['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'][d.dia]}, ${t.nome}`, 'Escolha a disciplina de cada aula.', 'Salvar', x => { const em = agoraTxt(); Repo.salvar({ id: g?.id || `hor-${t.id}-${d.dia}`, tipo: 'horario', turma: t.id, dia: +d.dia, criadoEm: em, ...g, atualizadoEm: em, aulas: inicios(t).map((_, i) => x['a' + i]) }); recado('Horário salvo.'); },
       inicios(t).map((hr, i) => h`<div class="campo"><label for="a${i}">${hr}</label><select id="a${i}" name="a${i}">${op(opDisc(), 'Sem aula').map(([v, n]) => h`<option value="${v}" ${g?.aulas[i] === v && h`selected`}>${n}</option>`)}</select></div>`));
   },
-  mes(d) { if (+d.n) { const [a, m] = F.mes.split('-').map(Number); F.mes = iso(new Date(a, m - 1 + +d.n, 1)).slice(0, 7); } else { F.mes = hoje().slice(0, 7); F.dia = hoje(); } corpo(); },
-  dia(d) { F.dia = d.d; F.mes = d.d.slice(0, 7); corpo(); $('#dia-' + d.d)?.focus({ preventScroll: true }); },
+  mes(d) { if (+d.n) { const [a, m] = F.mes.split('-').map(Number); F.mes = iso(new Date(a, m - 1 + +d.n, 1)).slice(0, 7); F.dia = ''; } else { F.mes = hoje().slice(0, 7); F.dia = hoje(); } corpo(); },
+  materia(d) { F.disc = d.id; corpo(); scrollTo(0, 0); }, verCal(d) { F.ver = d.k; F.dia = ''; corpo(); }, verMes() { F.dia = ''; corpo(); },
+  dia(d) { F.dia = F.dia === d.d ? '' : d.d; F.mes = d.d.slice(0, 7); corpo(); $('#dia-' + d.d)?.focus({ preventScroll: true }); },
   turma(d) { F.turma = d.id; corpo(); }, diaS(d) { F.diaS = +d.n; corpo(); },
   filtros() { F.aberto = !F.aberto; $('#filtros').hidden = !F.aberto; $('.filtro').setAttribute('aria-expanded', F.aberto); if (F.aberto) $('#filtros select')?.focus(); }, aba(d) { F.aba = d.k; corpo(); },
   limpar() { zeraFiltros(); desenha(); }, perguntar(d) { F.q = d.q; desenha(); },
-  papeis() { abrir('Ver no modo', h`<div class="jan"><p>Troque para ver o app como cada pessoa veria. Seus dados são os mesmos em todos os modos.</p><div class="pessoas">${PAPEIS.map(p => h`<button data-ac="papel" data-id="${p.id}" aria-pressed="${p.id === eu.papel ? 'true' : 'false'}"><span>${p.rotulo}<small>${p.faz}</small></span></button>`)}</div></div>`); },
+  papeis() {
+    if (NA_WEB) return abrir('Testar como', h`<div class="jan"><p>Veja o site como a turma vê. As regras valem de verdade: como aluno, o que você enviar vai para a revisão.</p><div class="pessoas">${[['', 'Administrador', 'Sua função de verdade.'], ['representante', 'Representante', 'Como o líder e o vice-líder.'], ['aluno', 'Aluno', 'Como o resto da turma.']].map(([p, n, f]) => h`<button data-ac="verComo" data-p="${p}" aria-pressed="${p === Conta.como ? 'true' : 'false'}"><span>${n}<small>${f}</small></span></button>`)}</div></div>`);
+    abrir('Ver no modo', h`<div class="jan"><p>Troque para ver o app como cada pessoa veria. Seus dados são os mesmos em todos os modos.</p><div class="pessoas">${PAPEIS.map(p => h`<button data-ac="papel" data-id="${p.id}" aria-pressed="${p.id === eu.papel ? 'true' : 'false'}"><span>${p.rotulo}<small>${p.faz}</small></span></button>`)}</div></div>`); },
+  async verComo(d) { if (jan.open) jan.close(); if (Repo.pendentes) return recado('Espere terminar de salvar e tente de novo.'); Conta.como = d.p; await Repo.puxar(true); zeraFiltros(); if (rota === 'inicio' || !podeAbrir(rota)) { rota = 'inicio'; history.replaceState(null, '', '#inicio'); } desenha(true); recado(d.p ? `Você está testando como ${d.p}.` : 'De volta à administração.'); },
   papel(d) { pref.papel = d.id; guardaPref(); quemSou(); jan.close(); zeraFiltros(); if (Telas[rota].admin && !Regras.administrar(eu)) { rota = 'inicio'; location.hash = 'inicio'; } desenha(true); },
   ir(d) { location.hash = d.tipo; },
+  souEu(d) { const p = opcoes.L[+d.n]; document.querySelectorAll('#escolha button').forEach(b => { b.disabled = true; }); segue(p.id, p); },
+  async outrosNomes() { try { const r = await api('reconhecer', { nome: digitado.nome, todos: 1 }); const L = abreNomes(r.achados.filter(x => !opcoes.L.some(y => y.id === x.id))); if (!L.length) return erroPorta('Não há outro nome parecido na lista. Digite de novo ou fale com o administrador.'); opcoes = { L, todos: 1 }; porta(); $('#escolha h2').focus(); } catch (e) { erroPorta(e.erro); } },
+  voltarNome() { opcoes = null; delete digitado.pessoa; porta(); $('#e-nome').select(); },
+  modoPorta(d) { modoPorta = d.m; opcoes = null; pedeCodigo = false; if (d.m === 'menu') for (const k of Object.keys(digitado)) delete digitado[k]; porta(); ($('#e-nome') || $('.porta-f button'))?.focus(); },
+  async continuar() { const b = $('.cont'); if (b) b.disabled = true; try { await api('continuar'); } catch (e) { if (e.cod === 'ENTRAR') { modoPorta = 'entrar'; Repo.saiu(); return recado('Sua conexão expirou. Entre de novo.'); } if (b) b.disabled = false; return recado(e.erro); } abrePorta(); },
+  verSenha(d) { const i = document.getElementById(d.alvo), b = i.nextElementSibling, v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Ocultar' : 'Mostrar'; b.setAttribute('aria-pressed', v); },
+  tentar() { Conta.estado = 'abrindo'; porta(); Repo.puxar(true); },
+  async sair() { try { await api('sair'); } catch { return recado('Sem conexão. Não foi possível sair agora.'); } modoPorta = 'menu'; Repo.saiu(); },
+  excluirConta() { confirmar('Excluir minha conta', 'Seu nome, sua senha e sua área pessoal serão apagados de vez. O que você publicou para a turma continua, sem o seu nome.', 'Excluir de vez', async x => { try { await api('excluir', { senha: x['s-ex'] }); modoPorta = 'menu'; Repo.saiu(); recado('Conta excluída.'); } catch (e) { recado(e.erro); } }, campoSenha('s-ex', 'Digite sua senha para confirmar', 'current-password')); },
+  painel(d) { const k = d.k; if (rota !== 'equipe') { zeraFiltros(); rota = 'equipe'; history.pushState(null, '', '#equipe'); F.painel = k; desenha(true); } else { F.painel = k; corpo(); } },
+  modificar(d) {
+    const x = contaDe(d.id), f = x.admin ? 'admin' : x.cargo || 'aluno';
+    confirmar(`Modificar ${x.nome}`, `Último acesso: ${x.ult ? `${dataCurta(x.ult.slice(0, 10))}, ${x.ult.slice(11)}` : 'nunca'}. Entrou ${x.vezes} ${x.vezes === 1 ? 'vez' : 'vezes'}.`, 'Salvar', y => pede('modificar', { id: d.id, nome: y.nome, funcao: y.funcao }, 'Conta atualizada.'),
+      h`<div class="campo"><label for="m-n">Nome</label><input id="m-n" name="nome" required maxlength="80" value="${x.nome}" autocomplete="off"></div><div class="campo"><label for="m-f">Função</label><select id="m-f" name="funcao">${[['aluno', 'Aluno'], ['lider', 'Líder da turma'], ['vice', 'Vice-líder da turma'], ['admin', 'Administrador']].map(([v, n]) => h`<option value="${v}" ${v === f && h`selected`}>${n}</option>`)}</select></div>
+        <div class="linha-ac"><button type="button" data-ac="provisoria" data-id="${d.id}">Gerar nova senha</button><button type="button" data-ac="desconectar" data-id="${d.id}">Desconectar dos aparelhos</button><button type="button" class="perigo" data-ac="removerConta" data-id="${d.id}">Excluir conta</button></div>`);
+  },
+  desconectar(d) { const x = contaDe(d.id); confirmar('Desconectar', `${x.nome} terá que digitar a senha de novo em todos os aparelhos.`, 'Desconectar', () => pede('desconectar', { id: d.id }, `Pronto. ${x.nome} terá que entrar de novo.`)); },
+  limparLog() { confirmar('Limpar o registro', 'A lista de acessos será apagada de vez. As contas continuam.', 'Limpar', () => pede('limparLog', {}, 'Registro limpo.')); },
+  tirarAdm(d) { const x = contaDe(d.id); confirmar('Tirar administrador', `${x.nome} deixa de poder mudar o conteúdo. A conta continua.`, 'Tirar', () => pede('admin', { id: d.id, on: false }, `${x.nome} não é mais administrador.`)); },
+  provisoria(d) { const x = contaDe(d.id); confirmar('Nova senha provisória', `A senha atual de ${x.nome} para de funcionar. Você recebe uma provisória para passar à pessoa, que cria outra ao entrar.`, 'Gerar', async () => { const r = await pede('provisoria', { id: d.id }); if (r) abrir('Senha provisória', h`<div class="jan"><p>Passe para <b>${x.nome}</b>. Ela só aparece agora.</p><p class="provis">${r.senha}</p><div><button data-ac="fechar">Pronto</button></div></div>`); }); },
+  removerConta(d) { const x = contaDe(d.id); confirmar('Excluir conta', `A conta de ${x.nome} e a área pessoal dela serão apagadas de vez. Não dá para desfazer. O nome continua na lista da turma e pode criar outra conta.`, 'Excluir', () => pede('remover', { id: d.id }, 'Conta excluída.')); },
+  tema(d) { guardaTema({ [d.k]: d.v }); },
+  combo(d) { const [, cor, fundo, cartoes] = COMBOS[+d.n]; guardaTema({ cor, fundo, cartoes }); },
   perfil() {
+    if (NA_WEB) return minhaConta();
     const p = Repo.get('perfil');
     confirmar('Seu perfil', 'O nome aparece na tela inicial. A turma define as aulas do seu dia.', 'Salvar', x => { const em = agoraTxt(); Repo.salvar({ criadoEm: em, ...p, id: 'perfil', tipo: 'perfil', dono: 'eu', nome: x.nome.trim(), turma: x.turma, atualizadoEm: em }); recado('Perfil salvo.'); },
       h`<div class="campo"><label for="p-n">Seu nome</label><input id="p-n" name="nome" maxlength="60" required value="${p?.nome}" autocomplete="off"></div><div class="campo"><label for="p-t">Sua turma</label><select id="p-t" name="turma">${op(opTurma(), lista('turma').length ? 'Nenhuma' : 'Nenhuma cadastrada ainda').map(([v, n]) => h`<option value="${v}" ${v === (eu.turma || '') && h`selected`}>${n}</option>`)}</select></div>`);
   },
-  comuns() {
-    if (!Regras.administrar(eu)) return;
-    const C = COMUNS.filter(([id, n]) => !Repo.get(id) && !lista('disciplina').some(x => normal(x.nome) === normal(n)));
-    if (!C.length) return recado('Todas as disciplinas comuns já estão cadastradas.');
-    confirmar('Escolher disciplinas', 'Marque as que você tem. O professor pode ser preenchido depois.', 'Adicionar', x => { const em = agoraTxt(), L = C.filter(([id]) => x[id]); L.forEach(([id, nome, c]) => Repo.salvar({ id, tipo: 'disciplina', nome, professor: '', cor: c, criadoEm: em, atualizadoEm: em })); if (L.length) recado(`${L.length} ${L.length === 1 ? 'disciplina adicionada' : 'disciplinas adicionadas'}.`); },
-      h`<div class="marcas">${C.map(([id, n]) => h`<label class="campo linha"><input type="checkbox" name="${id}" id="m-${id}">${n}</label>`)}</div>`);
-  },
-  mais() { abrir('Mais', h`<div class="jan"><div class="pessoas">${menu().filter(([r]) => !['inicio', 'calendario', 'mural', 'espaco'].includes(r)).map(([r, n]) => h`<a class="bt" style="justify-content:flex-start" href="#${r}" data-ac="fechar">${ic(r)}${n}</a>`)}</div></div>`); },
+  mais() { abrir('Mais', h`<div class="jan mais">${emGrupos((t, L) => { const X = L.filter(([r]) => !['inicio', 'calendario', 'mural', 'espaco'].includes(r)); return X.length > 0 && h`<div><h3>${t || 'Aulas'}</h3><div class="pessoas">${X.map(([r, n]) => h`<a class="bt" href="#${r}" data-ac="fechar">${ic(r)}${n}</a>`)}${t === 'Ajustes' && NA_WEB && h`<button data-ac="perfil">${ic('turma')}Minha conta</button>`}</div></div>`; })}</div>`); },
   exportar: d => exportar(d.f),
   async copiar() { const c = $('#copia'); try { await navigator.clipboard.writeText(c.value); recado('Copiado.'); } catch { c.select(); recado('Selecionado. Use copiar no seu teclado.'); } },
-  recomecar() { confirmar('Apagar tudo', 'Tudo o que você cadastrou será apagado de vez, inclusive sua área pessoal. Não dá para desfazer. Se quiser guardar, exporte um backup antes.', 'Apagar tudo', async () => { try { const L = await Repo.recomecar(); if (arquivos) L.forEach(r => r.arquivo && arquivos.delete(r.arquivo.id).catch(() => {})); recado('Tudo apagado.'); } catch { recado('Nem tudo foi apagado da sua conta. Tente de novo.'); } }); },
+  recomecar() { confirmar(NA_WEB ? 'Apagar minha área pessoal' : 'Apagar tudo', NA_WEB ? 'Suas tarefas, notas, lembretes, metas, favoritos e cores serão apagados de vez. Não dá para desfazer. Se quiser guardar, exporte um backup antes.' : 'Tudo o que você cadastrou será apagado de vez, inclusive sua área pessoal. Não dá para desfazer. Se quiser guardar, exporte um backup antes.', 'Apagar', async () => { try { const L = await Repo.recomecar(); if (arquivos) L.forEach(r => r.arquivo && arquivos.delete(r.arquivo.id).catch(() => {})); recado('Apagado.'); } catch { recado('Nem tudo foi apagado da sua conta. Tente de novo.'); } }); },
   async arquivo(d) {
     const r = Repo.get(d.id);
     try { const p = await fetch('/_blob/' + encodeURIComponent(r.arquivo.id)); if (!p.ok) throw 0; const b = await p.blob(); if (!baixar) throw 0; await baixar.save({ filename: r.arquivo.nome, data: b }); recado('Arquivo salvo.'); }
@@ -1055,11 +1339,16 @@ const Acoes = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-ac]'); if (b && b.dataset.ac !== 'feita') Acoes[b.dataset.ac]?.({ ...b.dataset }); });
 document.addEventListener('change', e => {
+  if (e.target.dataset.tema) return guardaTema({ [e.target.dataset.tema]: e.target.value });
   if (e.target.dataset.ac === 'feita') return Acoes.feita(e.target.dataset);
   if (e.target.id === 'importar' && e.target.files[0]) { importar(e.target.files[0]); e.target.value = ''; }
 });
-document.addEventListener('input', e => { const f = e.target.dataset.f; if (!f || e.target.tagName === 'BUTTON') return; F[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; corpo(); });
+document.addEventListener('input', e => { if (e.target.dataset.tema) return aplicaTema({ ...tema(), [e.target.dataset.tema]: e.target.value }); const f = e.target.dataset.f; if (!f || e.target.tagName === 'BUTTON') return; F[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; corpo(); });
 document.addEventListener('submit', e => {
+  if (e.target.id === 'entrada') { e.preventDefault(); enviaEntrada(); }
+  if (e.target.id === 'lista-turma') { e.preventDefault(); const bt = e.target.querySelector('.pri'); bt.disabled = true; api('lista', { texto: $('#lt').value }).then(async r => { $('#lt').blur(); await Repo.puxar(true); desenha(); recado(`Lista salva com ${r.total} nomes.`); }).catch(x => { bt.disabled = false; $('#lt-erro').textContent = x.erro; }); }
+  if (e.target.id === 'novo-adm') { e.preventDefault(); const id = $('#adm-id').value, x = contaDe(id); if (id) confirmar('Colocar administrador', `${x.nome} vai poder mudar todo o conteúdo e revisar sugestões.`, 'Colocar', () => pede('admin', { id, on: true }, `${x.nome} agora é administrador.`)); else recado('Escolha um nome.'); }
+  if (e.target.dataset.cargo) { e.preventDefault(); const cargo = e.target.dataset.cargo, id = e.target.elements.pessoa.value; pede('cargo', { cargo, id }, id ? `${contaDe(id).nome} agora é ${cargo === 'lider' ? 'líder' : 'vice-líder'}.` : 'Cargo liberado.'); }
   if (e.target.id === 'busca-topo') { e.preventDefault(); F.q = $('#q-topo').value; $('#q-topo').value = ''; if (rota === 'busca') desenha(); else location.hash = 'busca'; }
   if (e.target.id === 'rapida') { e.preventDefault(); const t = $('#rapida-t').value.trim(); if (!t) return; $('#rapida-t').value = ''; const em = agoraTxt(); Repo.salvar({ id: Repo.novoId(), tipo: 'tarefa', dono: eu.id, titulo: t, feita: false, prazo: '', criadoEm: em, atualizadoEm: em }); $('#rapida-t').focus(); }
 });
@@ -1067,12 +1356,14 @@ addEventListener('hashchange', irPara);
 
 /* ---------- partida ---------- */
 /* Se chegar dado novo enquanto alguém digita, só o resultado é redesenhado */
-Repo.ouvir(() => { quemSou(); const a = document.activeElement; if (a?.id === 'rapida-t' && a.value) return moldura(); if (a?.dataset?.f) { moldura(); corpo(); } else desenha(); });
+Repo.aoErro(t => recado(t));
+Repo.ouvir(() => { if (NA_WEB && !Conta.dentro) { aplicaTema({}); return porta(); } quemSou(); if (!podeAbrir(rota)) return irPara(); if (document.activeElement?.id === 'lt') return moldura(); const a = document.activeElement; if (a?.id === 'rapida-t' && a.value) return moldura(); if (a?.dataset?.f) { moldura(); corpo(); } else desenha(); });
 setInterval(() => { if (rota === 'inicio' && !jan.open && !document.hidden && !$('#corpo')?.contains(document.activeElement)) corpo(); }, 60000);
 
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ rota, F, form: form && { ...form, v: Object.fromEntries([...$('#ficha').elements].filter(x => x.name && x.type !== 'file').map(x => [x.name, x.value])) } }));
 function comecar(s) {
+  if (NA_WEB) { porta(); Repo.conectar(); setInterval(() => { if (Conta.dentro && !document.hidden) Repo.puxar(); }, 60000); document.addEventListener('visibilitychange', () => { if (Conta.dentro && !document.hidden) Repo.puxar(); }); return; }
   irPara();
   if (s?.F && s.rota === rota) { F = { ...F, ...s.F }; desenha(); }
   if (s?.form) editar(s.form.tipo, s.form.id ? Repo.get(s.form.id) : null, { ...s.form.inicial, ...s.form.v });
