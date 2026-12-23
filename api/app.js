@@ -9,14 +9,18 @@ const DIAS = 60;               // tempo que a pessoa fica conectada no aparelho
 const URL_BANCO = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const CHAVE_BANCO = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
-const PESSOAIS = ['tarefa', 'nota', 'lembrete', 'meta', 'favorito', 'perfil'];
+const PESSOAIS = ['tarefa', 'nota', 'lembrete', 'meta', 'favorito', 'perfil', 'estudo'];
 const DA_ESCOLA = ['disciplina', 'turma', 'categoria', 'horario'];
 const CAMPOS = { // o que aluno e representante podem preencher
-  aviso: ['titulo', 'corpo', 'categoria', 'validade', 'fonte'],
-  evento: ['titulo', 'categoria', 'data', 'fim', 'hora', 'aula', 'disciplina', 'descricao', 'fonte'],
+  aviso: ['titulo', 'corpo', 'categoria', 'validade', 'fonte', 'foto', 'fotoTexto'],
+  enquete: ['titulo', 'opcoes', 'validade', 'fonte'],
+  evento: ['titulo', 'categoria', 'data', 'fim', 'hora', 'aula', 'disciplina', 'descricao', 'fonte', 'estudar'],
   material: ['titulo', 'formato', 'url', 'conteudo', 'disciplina', 'professor', 'assunto', 'descricao', 'fonte']
 };
 const MOTIVOS = ['Informação errada', 'Desatualizado', 'Link não funciona', 'Conteúdo inadequado', 'Expõe dados de alguém'];
+
+const MAX = { corpo: 6000, conteudo: 6000, estudar: 2000, opcoes: 800 }; // limite de letras; o resto fica em 600
+const opcoesDe = r => String(r?.opcoes || '').split('\n').map(x => x.trim()).filter(Boolean);
 
 class Falha extends Error { constructor(status, erro, cod) { super(erro); this.status = status; this.cod = cod; } }
 
@@ -119,6 +123,7 @@ const finge = (u, como) => ehAdmin(u) && ['representante', 'aluno'].includes(com
 const dataOk = s => /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s || '');
 const agora = s => /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(s || '') ? s : new Date(Date.now() - 108e5).toISOString().slice(0, 16);
 
+const FOTO = /^f[0-9a-f]{24}$/;
 function conferido(r) { // evita que um registro torto quebre a tela dos outros
   const vazioOuData = k => r[k] == null || r[k] === '' || dataOk(r[k]);
   if (['evento', 'lembrete'].includes(r.tipo) && !dataOk(r.data)) throw new Falha(400, 'Data inválida.');
@@ -128,6 +133,9 @@ function conferido(r) { // evita que um registro torto quebre a tela dos outros
   if (r.tipo === 'horario' && !Array.isArray(r.aulas)) throw new Falha(400, 'Horário inválido.');
   if (r.tipo === 'material' && r.formato === 'link' && !/^https:\/\//.test(r.url || '')) throw new Falha(400, 'O link precisa começar com https://');
   if (CAMPOS[r.tipo] && !['oficial', 'aluno', 'revisao', 'recusado'].includes(r.status)) throw new Falha(400, 'Situação inválida.');
+  if (r.tipo === 'enquete') { const L = opcoesDe(r); if (L.length < 2 || L.length > 8 || L.some(o => o.length > 90) || new Set(L.map(chaveDe)).size < L.length) throw new Falha(400, 'A enquete precisa de 2 a 8 opções diferentes, uma por linha.'); r.opcoes = L.join('\n'); }
+  if (r.foto && !FOTO.test(r.foto)) throw new Falha(400, 'Foto inválida.');
+  if (r.tipo === 'aviso') r.fixado = r.fixado ? '1' : '';
   r.criadoEm = agora(r.criadoEm); r.atualizadoEm = agora(r.atualizadoEm); r.ts = Date.now();
   return r;
 }
@@ -158,7 +166,7 @@ async function salvar(u, r) {
       else {
         await freio('pub:' + u.id, 40, 3600);
         novo = { id: r.id, tipo: r.tipo, turma: null, autor: u.id, status: rep ? 'aluno' : 'revisao', motivo: '' };
-        for (const c of CAMPOS[r.tipo]) novo[c] = String(r[c] ?? '').slice(0, c === 'conteudo' || c === 'corpo' ? 6000 : 600);
+        for (const c of CAMPOS[r.tipo]) novo[c] = String(r[c] ?? '').slice(0, MAX[c] || 600);
         novo.historico = [...(antes?.historico || []), { em: agora(r.atualizadoEm), por: u.id, oque: String((r.historico || []).at(-1)?.oque || 'Salvou').slice(0, 120) }].slice(-30);
       }
     } else throw new Falha(403, 'Só a administração pode mudar isto.');
@@ -171,16 +179,32 @@ async function salvar(u, r) {
   }
   if (!novo) novo = { id: r.id, tipo: r.tipo, apagado: true, autor: antes?.autor, ts: Date.now() };
   else novo = conferido({ ...novo, criadoEm: antes?.criadoEm || r.criadoEm, atualizadoEm: r.atualizadoEm });
-  await banco(['HSET', 'so:escola', novo.id, JSON.stringify(novo)], ['INCR', 'so:v']);
+  const extra = [];
+  /* foto: só entra a que a própria pessoa enviou; a trocada some depois de um dia */
+  if (novo.foto && novo.foto !== antes?.foto) {
+    const [f] = await banco(['GET', 'so:foto:' + novo.foto]);
+    if (ler(f)?.por !== u.id && !adm) throw new Falha(400, 'A foto não chegou. Escolha de novo.');
+    if (!f) throw new Falha(400, 'A foto não chegou. Escolha de novo.');
+  }
+  if (novo.foto) extra.push(['PERSIST', 'so:foto:' + novo.foto]);
+  if (antes?.foto && antes.foto !== novo.foto) extra.push(['EXPIRE', 'so:foto:' + antes.foto, 86400]);
+  if (antes?.tipo === 'enquete' && !antes.apagado && !novo.apagado && antes.opcoes !== novo.opcoes && (await votos())[novo.id]?.length) throw new Falha(400, 'Já tem voto nesta enquete. Para mudar as opções, crie outra.');
+  /* só uma notícia fixada por vez */
+  if (novo.fixado && !antes?.fixado) for (const o of Object.values(mapa((await banco(['HGETALL', 'so:escola']))[0]))) if (o?.fixado && o.id !== novo.id) extra.push(['HSET', 'so:escola', o.id, JSON.stringify({ ...o, fixado: '', ts: Date.now() })]);
+  await banco(['HSET', 'so:escola', novo.id, JSON.stringify(novo)], ...extra, ['INCR', 'so:v']);
   return novo;
 }
 
+/* votos: { enquete: [[pessoa, opção], ...] }. A tela só recebe os totais e o voto de quem pergunta */
+async function votos() { const [l] = await banco(['HGETALL', 'so:votos']), V = {}; for (let i = 0; i < (l || []).length; i += 2) { const [e, p] = l[i].split(':'); (V[e] ??= []).push([p, +l[i + 1]]); } return V; }
+const visivel = r => r && !r.apagado && ['oficial', 'aluno'].includes(r.status);
+
 async function dados(real, v, como) {
   const u = finge(real, como);
-  const [g, p] = await banco(['GET', 'so:v'], ['GET', 'so:pv:' + u.id]), atual = `${g || 0}.${p || 0}`;
+  const publica = papelDe(u) !== 'aluno', [g, p, w] = await banco(['GET', 'so:v'], ['GET', 'so:pv:' + u.id], ['GET', 'so:vv']), atual = `${g || 0}.${p || 0}${publica ? '.' + (w || 0) : ''}`;
   if (v === atual) return { v, igual: true };
   const L = papelDe(u) === 'dono' ? await turma() : null, lg = L ? (await banco(['LRANGE', 'so:log', 0, 299]))[0] : [];
-  const [e, m, us] = await banco(['HGETALL', 'so:escola'], ['HGETALL', 'so:p:' + u.id], ['HGETALL', 'so:usuarios']);
+  const [e, m, us, vi] = await banco(['HGETALL', 'so:escola'], ['HGETALL', 'so:p:' + u.id], ['HGETALL', 'so:usuarios'], ['HGETALL', 'so:vistos']), V = await votos(), VI = mapa(vi);
   const adm = ehAdmin(u), U = Object.values(mapa(us)).filter(Boolean), escola = [];
   for (const r of Object.values(mapa(e))) {
     if (!r) continue;
@@ -191,7 +215,14 @@ async function dados(real, v, como) {
   const pessoas = {};
   for (const x of U) if (adm || papelDe(x) !== 'aluno' || x.id === u.id) pessoas[x.id] = x.nome;
   const cargo = c => { const x = U.find(x => x.cargo === c); return x ? { id: x.id, nome: x.nome } : null; };
+  const enquetes = {}, viram = {};
+  for (const r of escola) if (r.tipo === 'enquete' && !r.apagado) {
+    const L = V[r.id] || [], meu = L.find(([q]) => q === u.id)?.[1] ?? null, fim = r.validade && r.validade < agora().slice(0, 10);
+    enquetes[r.id] = { total: L.length, meu, n: meu !== null || fim || adm || r.autor === u.id ? opcoesDe(r).map((_, i) => L.filter(([, o]) => o === i).length) : null };
+  }
+  if (publica) for (const r of escola) if (['aviso', 'enquete'].includes(r.tipo) && visivel(r) && (adm || r.autor === u.id)) viram[r.id] = U.filter(x => x.id !== r.autor && (VI[x.id] || []).includes(r.id)).length;
   return {
+    enquetes, viram, pessoasTotal: U.length, vistos: VI[u.id] || [],
     v: atual, escola, pessoal: Object.values(mapa(m)).filter(Boolean), pessoas,
     eu: { id: u.id, nome: u.nome, papel: papelDe(u), cargo: u.cargo || '', trocar: !!u.trocar, testa: ehAdmin(real) },
     equipe: { lider: cargo('lider'), vice: cargo('vice') },
@@ -261,7 +292,89 @@ const SemConta = {
     return { ok: true };
   }
 };
+/* ---------- notificações no celular ----------
+   Padrão Web Push, sem biblioteca: a mensagem vai cifrada para cada aparelho (RFC 8291) e assinada com a chave do site (RFC 8292).
+   O servidor cria a própria chave na primeira vez e guarda no banco. */
+const b64 = b => Buffer.from(b).toString('base64url');
+const CARTEIROS = /^(fcm\.googleapis\.com|web\.push\.apple\.com|[\w-]+\.push\.apple\.com|updates\.push\.services\.mozilla\.com|[\w.-]+\.notify\.windows\.com)$/;
+async function chaveSite() {
+  let [j] = await banco(['GET', 'so:vapid']);
+  if (!j) { const { privateKey } = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' }); [, j] = await banco(['SET', 'so:vapid', JSON.stringify(privateKey.export({ format: 'jwk' })), 'NX'], ['GET', 'so:vapid']); }
+  const k = ler(j); return { jwk: k, pub: b64(Buffer.concat([Buffer.from([4]), Buffer.from(k.x, 'base64url'), Buffer.from(k.y, 'base64url')])) };
+}
+function cifra(texto, sub) {
+  const eles = Buffer.from(sub.p256dh, 'base64url'), eu = crypto.createECDH('prime256v1'), meu = eu.generateKeys(), sal = crypto.randomBytes(16);
+  const hk = (seg, sal, info, n) => Buffer.from(crypto.hkdfSync('sha256', seg, sal, info, n));
+  const ikm = hk(eu.computeSecret(eles), Buffer.from(sub.auth, 'base64url'), Buffer.concat([Buffer.from('WebPush: info\0'), eles, meu]), 32);
+  const c = crypto.createCipheriv('aes-128-gcm', hk(ikm, sal, 'Content-Encoding: aes128gcm\0', 16), hk(ikm, sal, 'Content-Encoding: nonce\0', 12));
+  return Buffer.concat([sal, Buffer.from([0, 0, 16, 0, meu.length]), meu, c.update(Buffer.concat([Buffer.from(texto), Buffer.from([2])])), c.final(), c.getAuthTag()]);
+}
+async function notifica(req, filtro, msg) { // devolve quantos aparelhos receberam
+  const [l] = await banco(['HGETALL', 'so:push']), T = Object.entries(mapa(l)).filter(([, s]) => s && filtro(s));
+  if (!T.length) return 0;
+  const { jwk, pub } = await chaveSite(), chave = crypto.createPrivateKey({ key: jwk, format: 'jwk' }), site = 'https://' + (req.headers['x-forwarded-host'] || req.headers.host), mortos = [];
+  const texto = JSON.stringify(msg), R = await Promise.all(T.map(async ([k, s]) => {
+    try {
+      const corpo = `${b64('{"typ":"JWT","alg":"ES256"}')}.${b64(JSON.stringify({ aud: new URL(s.endpoint).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: site }))}`;
+      const jwt = `${corpo}.${b64(crypto.sign('sha256', Buffer.from(corpo), { key: chave, dsaEncoding: 'ieee-p1363' }))}`;
+      const r = await fetch(s.endpoint, { method: 'POST', headers: { TTL: '86400', Urgency: 'high', 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', Authorization: `vapid t=${jwt}, k=${pub}` }, body: cifra(texto, s), signal: AbortSignal.timeout(7000) });
+      if (r.status === 404 || r.status === 410) mortos.push(k); else if (!r.ok) console.error('push', r.status, (await r.text()).slice(0, 200));
+      return r.ok;
+    } catch (e) { console.error('push', e.message); return false; }
+  }));
+  if (mortos.length) await banco(['HDEL', 'so:push', ...mortos]);
+  return R.filter(Boolean).length;
+}
+const corta = (t, n) => { t = limpa(t); return t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t; };
+
 const ComConta = {
+  /* foto de uma notícia: já chega diminuída do aparelho; some em um dia se ninguém publicar */
+  async foto(u, x) {
+    const d = String(x.dados || '');
+    if (!/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(d) || d.length > 480000) throw new Falha(400, 'Não foi possível usar esta foto. Tente outra.');
+    await freio('foto:' + u.id, 20, 3600);
+    const id = 'f' + crypto.randomBytes(12).toString('hex');
+    await banco(['SET', 'so:foto:' + id, JSON.stringify({ por: u.id, d }), 'EX', 86400]);
+    return { id };
+  },
+  async visto(u, x) {
+    const ids = (Array.isArray(x.ids) ? x.ids : []).filter(i => typeof i === 'string' && /^[\w-]{1,90}$/.test(i)).slice(0, 60);
+    const [j] = await banco(['HGET', 'so:vistos', u.id]), L = ler(j) || [], novos = ids.filter(i => !L.includes(i));
+    if (novos.length) await banco(['HSET', 'so:vistos', u.id, JSON.stringify([...L, ...new Set(novos)].slice(-400))], ['INCR', 'so:vv']);
+    return { ok: true };
+  },
+  async votar(u, x) {
+    const [j] = await banco(['HGET', 'so:escola', String(x.id || '')]), r = ler(j);
+    if (!visivel(r) || r.tipo !== 'enquete') throw new Falha(404, 'Esta enquete não está mais disponível.');
+    if (r.validade && r.validade < agora().slice(0, 10)) throw new Falha(403, 'A votação já terminou.');
+    if (!Number.isInteger(x.op) || x.op < 0 || x.op >= opcoesDe(r).length) throw new Falha(400, 'Escolha uma das opções.');
+    await freio('voto:' + u.id, 60, 3600);
+    await banco(['HSET', 'so:votos', r.id + ':' + u.id, x.op], ['INCR', 'so:v']);
+    return { ok: true };
+  },
+  chavePush: async () => ({ chave: (await chaveSite()).pub }),
+  async ligarPush(u, x, res, req) {
+    const s = x.sub || {}, k = s.keys || {}; let h = '';
+    try { const e = new URL(s.endpoint); if (e.protocol === 'https:' && !e.port) h = e.hostname; } catch { /* endereço torto */ }
+    if (!CARTEIROS.test(h) || String(s.endpoint).length > 1000 || !/^[\w-]{86,88}$/.test(k.p256dh || '') || !/^[\w-]{21,24}$/.test(k.auth || '')) throw new Falha(400, 'Este navegador não aceita notificações.');
+    await freio('push:' + u.id, 20, 3600);
+    const id = sha(s.endpoint).slice(0, 32), [l] = await banco(['HGETALL', 'so:push']), meus = Object.entries(mapa(l)).filter(([i, o]) => o?.uid === u.id && i !== id).sort((a, b) => a[1].em < b[1].em ? -1 : 1);
+    await banco(['HSET', 'so:push', id, JSON.stringify({ uid: u.id, endpoint: s.endpoint, p256dh: k.p256dh, auth: k.auth, em: agora() })], ...(meus.length > 4 ? [['HDEL', 'so:push', ...meus.slice(0, meus.length - 4).map(([i]) => i)]] : []));
+    return { n: await notifica(req, o => o.endpoint === s.endpoint, { t: 'Notificações ligadas', b: 'Os avisos da turma vão chegar aqui.', id: '' }) };
+  },
+  async desligarPush(u, x) { await banco(['HDEL', 'so:push', sha(String(x.endpoint || '')).slice(0, 32)]); return { ok: true }; },
+  /* avisa os celulares da turma, uma vez só por publicação */
+  async avisar(u, x, res, req) {
+    const q = finge(u, x.como), [j] = await banco(['HGET', 'so:escola', String(x.id || '')]), r = ler(j);
+    if (!visivel(r) || !['aviso', 'enquete', 'evento', 'material'].includes(r.tipo) || !(ehAdmin(q) || (papelDe(q) === 'representante' && r.autor === u.id))) return { n: 0 };
+    await freio('avisar:' + u.id, 15, 3600);
+    const [novo] = await banco(['HSETNX', 'so:avisados', r.id, agora()]);
+    if (!novo) return { n: 0 };
+    const dia = r.data && r.data.split('-').reverse().slice(0, 2).join('/');
+    const m = r.tipo === 'aviso' ? { t: corta(r.titulo, 80), b: corta(r.corpo, 140) } : r.tipo === 'enquete' ? { t: 'Enquete: ' + corta(r.titulo, 70), b: 'Toque para votar.' }
+      : r.tipo === 'evento' ? { t: ({ prova: 'Prova marcada: ', trabalho: 'Entrega marcada: ' }[r.categoria] || 'Nova data: ') + corta(r.titulo, 60), b: `Dia ${dia}${r.hora ? ', às ' + r.hora : ''}.${opcoesDe({ opcoes: r.estudar }).length ? ' Veja o que estudar.' : ''}` } : { t: 'Novo material', b: corta(r.titulo, 120) };
+    return { n: await notifica(req, () => true, { ...m, id: r.id }) };
+  },
   salvar: async (u, x) => ({ r: await salvar(finge(u, x.como), x.r) }),
   async continuar(u, x, res, req) { await visita(req, u, 'Continuou conectado'); return { ok: true }; },
   async senha(u, x, res) {
@@ -280,7 +393,13 @@ const ComConta = {
     return { ok: true };
   }
 };
-const some = u => banco(['HDEL', 'so:usuarios', u.id], ['HDEL', 'so:nomes', u.pid], ['DEL', 'so:p:' + u.id, 'so:pv:' + u.id], ['INCR', 'so:v']);
+async function some(u) { // apaga a conta e tudo o que era só dela
+  const [vt, ps] = await banco(['HGETALL', 'so:votos'], ['HGETALL', 'so:push']), cmds = [];
+  const meus = (vt || []).filter((k, i) => i % 2 === 0 && k.endsWith(':' + u.id)), ap = Object.entries(mapa(ps)).filter(([, s]) => s?.uid === u.id).map(([k]) => k);
+  if (meus.length) cmds.push(['HDEL', 'so:votos', ...meus]);
+  if (ap.length) cmds.push(['HDEL', 'so:push', ...ap]);
+  await banco(['HDEL', 'so:usuarios', u.id], ['HDEL', 'so:nomes', u.pid], ['HDEL', 'so:vistos', u.id], ...cmds, ['DEL', 'so:p:' + u.id, 'so:pv:' + u.id], ['INCR', 'so:v'], ['INCR', 'so:vv']);
+}
 const alvo = async id => { const [j] = await banco(['HGET', 'so:usuarios', String(id || '')]), u = ler(j); if (!u) throw new Falha(404, 'Essa conta não existe mais.'); if (u.pid === DONO) throw new Falha(403, 'A conta principal não pode ser mudada aqui.'); return u; };
 const SoDono = {
   /* recebe um nome por linha; "Nome ou Apelido" aceita os dois */
@@ -353,7 +472,14 @@ module.exports = async (req, res) => {
     if (req.method === 'GET') {
       const u = await quem(req);
       if (!u) throw new Falha(401, 'Entre para continuar.', 'ENTRAR');
-      const q = new URL(req.url, 'http://x').searchParams; return manda(200, await dados(u, q.get('v'), q.get('como')));
+      const q = new URL(req.url, 'http://x').searchParams, f = q.get('foto');
+      if (f !== null) {
+        const [j] = FOTO.test(f) ? await banco(['GET', 'so:foto:' + f]) : [null], o = ler(j);
+        if (!o) throw new Falha(404, 'Foto não encontrada.');
+        res.statusCode = 200; res.setHeader('Content-Type', 'image/jpeg'); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
+        return res.end(Buffer.from(o.d, 'base64'));
+      }
+      return manda(200, await dados(u, q.get('v'), q.get('como')));
     }
     if (req.method !== 'POST') throw new Falha(405, 'Método não aceito.');
     const o = req.headers.origin;

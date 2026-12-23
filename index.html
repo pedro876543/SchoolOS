@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="apple-mobile-web-app-title" content="SchoolOS">
-<meta name="theme-color" content="#0b1b3b">
+<meta name="theme-color" content="#1b1e26">
 <meta name="claude:search" content="Portal escolar em português para uma turma do 3º ano de Eletrotécnica. Mostra aulas do dia, calendário, horários por turma, mural de avisos, biblioteca de materiais, mapa de avaliações e uma área pessoal com tarefas, notas, lembretes e metas. Dá para ver nos modos aluno, representante e administração. Visual de aplicativo de celular em azul-marinho e azul-claro, com cartões arredondados e ilustrados e menu em pílula, com cores que a pessoa pode trocar. Agenda escolar, school portal, student planner.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,7 +37,7 @@ button,.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px
 button:hover,.bt:hover{border-color:var(--azul-txt)}
 .pri{background:var(--ativo);border-color:var(--ativo);color:var(--ativo-t)}
 .perigo{color:var(--verm)}.limpo{border-color:transparent;background:none;padding-inline:10px;color:var(--azul-txt)}
-.icone{width:44px;padding:0}
+.icone{width:44px;padding:0}button:disabled{opacity:.4;cursor:default}button:disabled:hover{border-color:var(--linha)}
 .redondo{position:relative;display:grid;place-items:center;width:46px;height:46px;min-height:0;flex:none;padding:0;border:0;border-radius:50%;background:var(--cartao);color:var(--ink);box-shadow:var(--sombra)}
 input,select,textarea{width:100%;min-height:46px;padding:10px 16px;border:1px solid light-dark(#8b97b3,#54668f);border-radius:16px;background:var(--cartao);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.4}
 textarea{min-height:120px;resize:vertical}input[type=color]{padding:5px}
@@ -105,6 +105,21 @@ main{padding:18px var(--lat) 60px}
 .volta{display:grid;justify-items:start;gap:4px;margin-bottom:16px}.volta h2{font-size:22px}.volta .limpo{margin-left:-10px}.rep{margin-top:18px}
 .mais-op,.abre-mais{border-radius:20px}.mais-op{background:var(--suave)}.mais-op summary,.abre-mais summary{min-height:48px;padding:13px 18px;font-weight:600;font-size:15px;cursor:pointer}.mais-op>div{display:grid;gap:16px;padding:4px 18px 18px}.abre-mais{margin-top:18px}.abre-mais summary{padding:0;min-height:0;font-size:18px}.abre-mais small{color:var(--fraco);font-weight:400;font-size:14px}
 .mais h3{margin-bottom:8px;color:var(--fraco);font-size:14px}.mais .bt{justify-content:flex-start}#lado h2{padding:14px 16px 4px;font-size:13px;font-weight:600;color:var(--fraco)}
+
+/* notícia em destaque, novidades e fotos */
+.manchete{position:relative;display:grid;margin-bottom:18px;border-radius:28px;overflow:hidden;background:var(--cartao);box-shadow:var(--sombra)}.manchete>div{display:grid;gap:7px;align-content:center;padding:20px 22px}.manchete h2{font-size:22px;line-height:1.25}.manchete .abre{font-size:inherit;font-weight:600}.manchete .abre::after{content:"";position:absolute;inset:0}.manchete p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.manchete-f,.cartao-f{display:block;width:100%;object-fit:cover;background:var(--suave)}.manchete-f{height:100%;min-height:200px;max-height:300px}.cartao-f{height:170px;border-radius:18px}.det-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.det-topo:has(.det-f){position:relative}.det-topo .redondo{z-index:1}
+.novo{padding:1px 10px;border-radius:12px;background:#ffd257;color:#1b1e26;font-size:13px;font-weight:700}
+.convite{margin-bottom:18px;align-items:flex-start}.convite .linha-ac{display:flex;margin-top:8px}.convite div{gap:3px}
+#previa img{display:block;max-width:100%;max-height:220px;border-radius:18px;margin-bottom:8px}.caixa{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:11px 14px;border-radius:18px;background:var(--suave);cursor:pointer}.caixa input{margin-top:1px}.caixa small{display:block;font-weight:400}
+.passo-a{margin:0;padding-left:22px;display:grid;gap:8px}
+/* enquetes */
+.largos{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}.voto{display:grid;gap:8px}.voto>button{justify-content:flex-start;text-align:left;border-radius:18px;min-height:48px}.voto>button[aria-pressed=true]{border-color:var(--azul-txt);box-shadow:inset 0 0 0 1.5px var(--azul-txt)}
+.res{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:9px 16px;border-radius:18px;overflow:hidden;background:var(--suave);isolation:isolate}.res i{position:absolute;inset:0 auto 0 0;z-index:-1;background:color-mix(in oklab,var(--azul-txt) 24%,var(--suave))}.res span{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}.res.meu{font-weight:600}.res.meu::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--azul-txt)}.voto .meta{min-height:44px}.bloco .cartao .res,.bloco .cartao .voto>button{background:var(--cartao)}
+.abas .conta{margin-left:0}
+/* o que estudar */
+.estudar{display:grid;gap:12px;padding:18px;border-radius:22px;background:var(--suave)}.estudar h3{margin:0}.estudar ul{list-style:none;margin:0;padding:0}.estudar .lista>li{padding:9px 0}.estudar label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;font-weight:400;font-size:16px;cursor:pointer}.estudar input:checked+span{color:var(--fraco);text-decoration:line-through}.meta.estudo-l{flex-wrap:nowrap;gap:7px;align-items:flex-start}.estudo-l .ic{width:16px;height:16px;margin-top:3px}
+.escolhe-foto{position:relative;width:fit-content}.escolhe-foto input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}.escolhe-foto:focus-within{outline:3px solid light-dark(#3b7bf0,#fff);outline-offset:2px}
 
 /* listas */
 .lista{list-style:none;margin:0;padding:0}.lista>li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--linha)}.lista>li:last-child{border:0}
@@ -176,7 +191,7 @@ dialog.det{width:min(470px,calc(100vw - 24px))}
 .folha{position:relative;display:grid;gap:15px;margin-top:-30px;padding:24px 22px 0;border-radius:30px 30px 0 0;background:var(--cartao)}.folha h2{font-size:23px;padding-right:62px;overflow-wrap:anywhere}.folha>.fav{position:absolute;right:20px;top:20px;background:var(--suave)}.folha .sub{color:var(--fraco);margin-top:-11px}
 .folha h3{margin-bottom:5px}.quatro{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:0;padding:6px 0}.quatro li{display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;font-size:13px;font-weight:500;line-height:1.3;overflow-wrap:break-word}.quatro .ic{width:24px;height:24px;color:var(--azul-txt)}
 .cta-c{position:sticky;bottom:0;padding:8px 0 18px;background:var(--cartao)}.cta{display:flex;width:100%;justify-content:space-between;min-height:66px;padding:12px 14px 12px 22px;border:0;border-radius:24px;background:var(--g-marinho);color:#fff;text-align:left;text-decoration:none;align-items:center}.cta b,.cta small{display:block}.cta b{font-size:16px}.cta small{font-size:14px;font-weight:400;color:#d4e0f8;margin-top:3px;overflow-wrap:anywhere}
-#recado{position:fixed;z-index:60;left:50%;bottom:24px;translate:-50% 0;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);width:max-content;min-height:54px;padding:7px 8px 7px 20px;border-radius:27px;background:#0b1b3b;color:#fff;border:1px solid #38508a}#recado:empty{display:none}#recado button{background:#fff;border:0;color:#0b1b3b}
+#recado{position:fixed;z-index:60;left:50%;bottom:24px;translate:-50% 0;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);width:max-content;min-height:54px;padding:7px 8px 7px 20px;border-radius:27px;background:color-mix(in oklab,var(--p,#2f3440) 65%,#000);color:#fff;border:1px solid rgb(255 255 255/.22)}#recado:empty{display:none}#recado button{background:#fff;border:0;color:#0b1b3b}
 
 /* entrada e equipe */
 .menu-i{display:grid;gap:12px}.menu-i button{flex-direction:column;align-items:flex-start;gap:2px;min-height:72px;padding:13px 24px;border-radius:26px;font-size:17px;font-weight:600;text-align:left;box-shadow:var(--sombra)}.menu-i small{font-size:14px;font-weight:400;opacity:.85}
@@ -202,7 +217,7 @@ body.porta #papel,body.porta #lado,body.porta #baixo{display:none!important}body
   --g-marinho:linear-gradient(120deg,color-mix(in oklab,var(--p) 52%,#000) 10%,var(--p));--ceu:color-mix(in oklab,var(--p) 26%,#fff);
   --azul-txt:light-dark(var(--p),color-mix(in oklab,var(--p) 30%,#fff));--ativo:light-dark(color-mix(in oklab,var(--p) 72%,#000),color-mix(in oklab,var(--p) 26%,#fff))}
 :root.cor .avatar{background:linear-gradient(140deg,color-mix(in oklab,var(--p) 18%,#fff),color-mix(in oklab,var(--p) 45%,#fff))}
-:root.cor .cena,:root.cor .il{filter:var(--filtro)}:root.cor .cena .il{filter:none}
+:root.cor .cena,:root.cor .il{filter:var(--filtro)}:root.cor .cena .il{filter:none}:root.cor .cena:has(.det-f){filter:none}
 :root.fundo{--bg:var(--f)}
 :root.fundo .oi-t span,:root.fundo .oi h1,:root.fundo #corpo>.dica{color:var(--sobre)}
 .combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.combos button{flex-direction:column;padding:8px 8px 10px;border-radius:20px}
@@ -219,7 +234,9 @@ body.porta #papel,body.porta #lado,body.porta #baixo{display:none!important}body
   .rapido{gap:2px}.rapido a,.rapido button{font-size:13px}.rapido .bola{width:54px;height:54px}
   #recado{bottom:94px}.cal{grid-template-columns:minmax(0,1fr)}
 }
+@media(min-width:700px){.manchete:has(img){grid-template-columns:1.1fr 1fr}}
 @media(max-width:699px){
+  .manchete-f{height:auto;aspect-ratio:16/9;min-height:0;max-height:none}.manchete>div{padding:16px 18px 18px}.manchete h2{font-size:20px}
   .portas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.portas a{padding:16px}
   .par{grid-template-columns:minmax(0,1fr)}.b-equipe{order:3}
   .porta-c{display:block}.porta-t{padding:26px 24px 62px}.porta-t .il{width:128px;height:102px;margin-bottom:10px}.porta-f{position:relative;margin-top:-34px;padding:0 16px 32px;justify-content:start}.porta-c:has(.porta-f>div>[data-m=menu]) .porta-t{padding-bottom:26px}.porta-c:has(.porta-f>div>[data-m=menu]) .porta-f{margin-top:0;padding-top:12px;gap:10px}
@@ -343,7 +360,8 @@ const diaLetivo = s => {
 /* ---------- conta: no site publicado, vem do servidor (api/app.js) ---------- */
 const SITE = true; // o arquivo do site é montado com true
 const NA_WEB = SITE && /^https?:$/.test(location.protocol);
-const Conta = { eu: null, dentro: false, como: '', log: [], equipe: {}, contas: [], lista: [], pessoas: {}, estado: 'abrindo' };
+const Conta = { eu: null, dentro: false, como: '', log: [], equipe: {}, contas: [], lista: [], pessoas: {}, vistos: new Set(), viram: {}, total: 0, enquetes: {}, estado: 'abrindo' };
+const fotoUrl = id => '/api/app?foto=' + id;
 async function api(acao, x) {
   let r, j;
   try {
@@ -363,8 +381,8 @@ const PAPEIS = [
 const nomePessoa = id => NA_WEB ? (id === Conta.eu?.id ? Conta.eu.nome : Conta.pessoas[id] || (id === 'eu' ? 'Administração' : 'Alguém da turma')) : Repo.get('perfil')?.nome || 'Você';
 
 /* ---------- tipos de registro ---------- */
-const PRIVADOS = ['tarefa', 'nota', 'lembrete', 'meta', 'favorito', 'perfil'];
-const PUBLICAVEIS = ['aviso', 'evento', 'material'];
+const PRIVADOS = ['tarefa', 'nota', 'lembrete', 'meta', 'favorito', 'perfil', 'estudo'];
+const PUBLICAVEIS = ['aviso', 'enquete', 'evento', 'material'];
 const BASE_ESCOLA = ['disciplina', 'turma', 'categoria', 'horario'];
 const TODOS_TIPOS = [...PRIVADOS, ...PUBLICAVEIS, ...BASE_ESCOLA, 'sinal'];
 const ehPrivado = r => PRIVADOS.includes(r.tipo);
@@ -550,7 +568,7 @@ const Repo = (() => {
   }
 
   /* site: busca no servidor o que mudou e envia uma alteração por vez */
-  let versao = '', puxando = null, aviso = () => {};
+  let versao = '', puxando = null, aviso = () => {}; const tocar = new Set();
   function puxar(forcar) {
     if (puxando) return forcar ? puxando.then(() => puxar(true)) : puxando;
     return puxando = (async () => {
@@ -558,7 +576,7 @@ const Repo = (() => {
         const x = await api('', forcar ? '' : versao);
         Conta.estado = 'ok';
         if (x.igual) return;
-        versao = x.v; Conta.eu = x.eu; Conta.equipe = x.equipe; Conta.contas = x.contas || []; Conta.lista = x.lista || []; Conta.log = x.log || []; Conta.pessoas = x.pessoas;
+        versao = x.v; Conta.eu = x.eu; Conta.equipe = x.equipe; Conta.contas = x.contas || []; Conta.lista = x.lista || []; Conta.log = x.log || []; Conta.pessoas = x.pessoas; Conta.vistos = new Set([...Conta.vistos, ...x.vistos]); Conta.viram = x.viram; Conta.total = x.pessoasTotal; Conta.enquetes = x.enquetes;
         const n = new Map([...x.escola, ...x.pessoal].map(r => [r.id, r]));
         for (const id of pend) n.set(id, mudou.get(id));
         mudou = n; modo = 'site'; avisa();
@@ -567,17 +585,19 @@ const Repo = (() => {
       }
     })().finally(() => { puxando = null; });
   }
-  function saiu() { versao = ''; mudou = new Map(); pend = new Set(); Conta.eu = null; Conta.dentro = false; Conta.como = ''; Conta.contas = []; Conta.log = []; Conta.estado = 'porta'; avisa(); }
+  function saiu() { versao = ''; mudou = new Map(); pend = new Set(); Conta.eu = null; Conta.vistos = new Set(); Conta.enquetes = {}; Conta.dentro = false; Conta.como = ''; Conta.contas = []; Conta.log = []; Conta.estado = 'porta'; avisa(); }
   async function enviarSite() {
     if (enviando || !Conta.eu) return;
     enviando = true;
     while (pend.size && Conta.eu) {
       const id = [...pend][0], r = mudou.get(id);
-      try { const x = await api('salvar', { r, como: Conta.como }); if (mudou.get(id) === r) { mudou.set(id, x.r); pend.delete(id); } }
+      try { const x = await api('salvar', { r, como: Conta.como }); if (mudou.get(id) === r) { mudou.set(id, x.r); pend.delete(id); }
+        if (r.tipo === 'enquete' || x.r.fixado) puxar(true);
+        if (tocar.delete(id)) api('avisar', { id, como: Conta.como }).then(y => { if (y.n) aviso(`Notificação enviada para ${y.n} ${y.n === 1 ? 'aparelho' : 'aparelhos'}.`); }).catch(() => {}); }
       catch (e) {
         if (e.cod === 'ENTRAR') { saiu(); break; }
         if (!e.status || e.status >= 500) { aviso('Sem conexão. Vou tentar salvar de novo em instantes.'); setTimeout(enviarSite, 6000); break; }
-        pend.delete(id); aviso(e.erro); await puxar(true); // recusado: volta ao que está no servidor
+        pend.delete(id); tocar.delete(id); aviso(e.erro); await puxar(true); // recusado: volta ao que está no servidor
       }
     }
     enviando = false;
@@ -611,6 +631,7 @@ const Repo = (() => {
       return s;
     },
     salvar: poe,
+    avisarCelular: id => { if (NA_WEB) tocar.add(id); },
     apagar(id) { const r = this.get(id); if (r) poe({ id, tipo: r.tipo, apagado: true }); return r; },
     novoId: () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
     puxar, saiu, aoErro: f => { aviso = f; },
@@ -658,9 +679,11 @@ const pref = (() => { try { return JSON.parse(localStorage.getItem('schoolos.tel
 const guardaPref = () => { try { localStorage.setItem('schoolos.tela', JSON.stringify(pref)); } catch { /* sem armazenamento */ } };
 let eu;
 /* ---------- aparência: fundo, cor principal e cartões, guardados no perfil ---------- */
-const COMBOS = [['Azul', '', '', ''], ['Rosa', '#9d2463', '#fdeaf2', 'claro'], ['Roxo', '#5b2a9d', '#efe8fd', 'claro'], ['Verde', '#17603f', '#e6f4ec', 'claro'], ['Turquesa', '#0f5c66', '#e2f3f4', 'claro'], ['Vinho', '#7a1f35', '#f8eaec', 'claro'], ['Laranja', '#9a3d10', '#fdeee0', 'claro'], ['Grafite', '#2f3440', '#e9ebef', 'claro'], ['Noite', '#1c3f7a', '#050b1a', 'escuro'], ['Uva', '#5b2a9d', '#12081f', 'escuro']];
+/* sem escolha da pessoa, o site é grafite */
+const COR_PADRAO = '#2f3440', FUNDO_PADRAO = '#e9ebef';
+const COMBOS = [['Grafite', '', '', ''], ['Azul', '#1c3f7a', '', ''], ['Rosa', '#9d2463', '#fdeaf2', 'claro'], ['Roxo', '#5b2a9d', '#efe8fd', 'claro'], ['Verde', '#17603f', '#e6f4ec', 'claro'], ['Turquesa', '#0f5c66', '#e2f3f4', 'claro'], ['Vinho', '#7a1f35', '#f8eaec', 'claro'], ['Laranja', '#9a3d10', '#fdeee0', 'claro'], ['Noite', '#1c3f7a', '#050b1a', 'escuro'], ['Uva', '#5b2a9d', '#12081f', 'escuro']];
 const FUNDOS = [['Branco', '#ffffff'], ['Gelo', '#e4ecfb'], ['Rosa', '#fbd9e6'], ['Lilás', '#e2d6fa'], ['Menta', '#cfeedd'], ['Amarelo', '#fdf0bf'], ['Pêssego', '#fddcc6'], ['Céu', '#a9d4f5'], ['Roxo', '#4b2a80'], ['Azul', '#173a78'], ['Verde', '#14503a'], ['Preto', '#0b0c10']];
-const CORES = [['Azul', '#1c3f7a'], ['Rosa', '#9d2463'], ['Roxo', '#5b2a9d'], ['Verde', '#17603f'], ['Turquesa', '#0f5c66'], ['Vinho', '#7a1f35'], ['Laranja', '#9a3d10'], ['Grafite', '#2f3440']];
+const CORES = [['Azul', '#1c3f7a'], ['Rosa', '#9d2463'], ['Roxo', '#5b2a9d'], ['Verde', '#17603f'], ['Turquesa', '#0f5c66'], ['Vinho', '#7a1f35'], ['Laranja', '#9a3d10']];
 const hexOk = x => /^#[0-9a-f]{6}$/i.test(x || '');
 const rgb = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
 const luz = x => rgb(x).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
@@ -669,10 +692,10 @@ const paraBranco = x => { let v = rgb(x), y = x; while (1.05 / (luz(y) + .05) < 
 const matiz = x => { const [r, g, b] = rgb(x), a = Math.max(r, g, b), d = a - Math.min(r, g, b); return { h: d ? ((a === r ? (g - b) / d + 6 : a === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60) % 360 : 0, s: a ? d / a : 0 }; };
 const tema = () => Repo.get('perfil')?.tema || {};
 function aplicaTema(t = tema()) {
-  const e = document.documentElement, st = e.style, temCor = hexOk(t.cor), temFundo = hexOk(t.fundo);
-  e.classList.toggle('cor', temCor); e.classList.toggle('fundo', temFundo);
+  const e = document.documentElement, st = e.style, cor = hexOk(t.cor) ? t.cor : COR_PADRAO, temFundo = hexOk(t.fundo);
+  e.classList.add('cor'); e.classList.toggle('fundo', temFundo);
   e.classList.toggle('claro', t.cartoes === 'claro'); e.classList.toggle('escuro', t.cartoes === 'escuro');
-  if (temCor) { const p = paraBranco(t.cor), m = matiz(p); st.setProperty('--p', p); st.setProperty('--filtro', m.s < .3 ? 'grayscale(.8)' : `hue-rotate(${Math.round(m.h - 218)}deg)`); }
+  { const p = paraBranco(cor), m = matiz(p); st.setProperty('--p', p); st.setProperty('--filtro', m.s < .3 ? 'grayscale(.8)' : `hue-rotate(${Math.round(m.h - 218)}deg)`); }
   if (temFundo) { st.setProperty('--f', t.fundo); st.setProperty('--sobre', luz(t.fundo) > .18 ? '#0b1020' : '#ffffff'); }
 }
 function guardaTema(x) { const em = agoraTxt(), p = Repo.get('perfil'); Repo.salvar({ criadoEm: em, nome: '', ...p, id: 'perfil', tipo: 'perfil', dono: eu?.id || 'eu', tema: { ...tema(), ...x }, atualizadoEm: em }); }
@@ -680,7 +703,10 @@ const ROTULO = u => ({ dono: 'Administrador principal', admin: 'Administrador', 
 const quemSou = () => { aplicaTema(); if (NA_WEB) { const u = Conta.eu || {}; eu = { id: u.id || '-', nome: u.nome || '', turma: TURMA_BASE.id, papel: u.papel === 'dono' ? 'admin' : u.papel || 'aluno', dono: u.papel === 'dono', rotulo: ROTULO(u) || '' }; return; } const p = Repo.get('perfil'), papel = PAPEIS.find(x => x.id === pref.papel) || PAPEIS[0]; eu = { id: 'eu', nome: p?.nome || '', turma: p?.turma && Repo.get(p.turma) ? p.turma : !p?.turma && p?.turma !== '' && (T => T.length === 1 ? T[0].id : null)(Repo.tudo().filter(r => r.tipo === 'turma')) || null, papel: papel.id, rotulo: papel.rotulo }; };
 quemSou();
 let rota = 'inicio', F = {}, form = null, arquivos = null, baixar = null;
-const zeraFiltros = () => F = { mes: hoje().slice(0, 7), dia: '', aba: 'tarefa', turma: eu.turma || '', diaS: (w => w > 0 && w < 6 ? w : 1)(new Date().getDay()), q: '' };
+/* o calendário é de um ano letivo só: de janeiro a dezembro */
+const ANO = 2027, INI_ANO = `${ANO}-01-01`, FIM_ANO = `${ANO}-12-31`;
+const noAno = m => m < INI_ANO.slice(0, 7) ? INI_ANO.slice(0, 7) : m > FIM_ANO.slice(0, 7) ? FIM_ANO.slice(0, 7) : m;
+const zeraFiltros = () => F = { mes: noAno(hoje().slice(0, 7)), dia: '', aba: 'tarefa', turma: eu.turma || '', diaS: (w => w > 0 && w < 6 ? w : 1)(new Date().getDay()), q: '' };
 zeraFiltros();
 
 /* ---------- consultas ---------- */
@@ -691,13 +717,19 @@ const porData = (a, b) => (a.data + (a.hora || '99')).localeCompare(b.data + (b.
 const eventos = f => lista('evento', f).sort(porData);
 const avisosAtivos = () => lista('aviso', r => !r.validade || r.validade >= hoje());
 const recentes = (a, b) => b.atualizadoEm.localeCompare(a.atualizadoEm);
+/* novidade: publicada nos últimos 30 dias por outra pessoa e ainda não vista */
+const ehNovo = r => NA_WEB && publicado(r) && r.autor !== eu.id && !Conta.vistos.has(r.id) && r.criadoEm.slice(0, 10) >= somaDias(hoje(), -30);
+const linhasDe = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+const aberta = r => !r.validade || r.validade >= hoje();
+const votosDe = r => Conta.enquetes[r.id] || { total: 0, meu: null, n: null };
+const paraVotar = () => lista('enquete', r => publicado(r) && aberta(r) && votosDe(r).meu === null);
 const favorito = ref => Repo.get(`fav-${eu.id}-${ref}`);
 const sinais = ref => Repo.tudo().filter(r => r.tipo === 'sinal' && r.ref === ref && r.estado === 'aberto');
 const pendencias = () => ({ rev: Repo.tudo().filter(r => PUBLICAVEIS.includes(r.tipo) && r.status === 'revisao'), sin: Repo.tudo().filter(r => r.tipo === 'sinal' && r.estado === 'aberto' && Repo.get(r.ref)) });
 const CAT = { prova: 'Prova', trabalho: 'Trabalho', evento: 'Evento', reuniao: 'Reunião', mudanca: 'Mudança de horário', feriado: 'Feriado', ferias: 'Férias', folga: 'Folga ou recesso', conselho: 'Conselho', planejamento: 'Professores', recuperacao: 'Recuperação', externa: 'Avaliação externa', comemorativa: 'Data comemorativa', trimestre: 'Trimestre', letivo: 'Sábado letivo' };
 const CORCAT = { evento: '#a9c7ff', reuniao: '#dcc4f7', mudanca: '#f6d5ab', feriado: '#cfd6e4', ferias: '#7fcbe9', folga: '#b4dfd3', conselho: '#cbc3ff', planejamento: '#e2d8f3', recuperacao: '#f6d5ab', externa: '#8fb8ff', comemorativa: '#dfe6f2', trimestre: '#f7c3c9', letivo: '#e6d3bd', tarefa: '#d6e4a9' };
-const NOMES = { aviso: 'aviso', evento: 'data', material: 'material', tarefa: 'tarefa', nota: 'nota', lembrete: 'lembrete', meta: 'meta', disciplina: 'disciplina', turma: 'turma', categoria: 'categoria' };
-const FEM = ['evento', 'tarefa', 'nota', 'meta', 'disciplina', 'turma', 'categoria'];
+const NOMES = { aviso: 'aviso', enquete: 'enquete', evento: 'data', material: 'material', tarefa: 'tarefa', nota: 'nota', lembrete: 'lembrete', meta: 'meta', disciplina: 'disciplina', turma: 'turma', categoria: 'categoria' };
+const FEM = ['evento', 'enquete', 'tarefa', 'nota', 'meta', 'disciplina', 'turma', 'categoria'];
 const corEv = r => cor(r.disciplina ? Repo.get(r.disciplina)?.cor : CORCAT[r.categoria]);
 const noDia = (r, d) => r.data <= d && fimDe(r) >= d;
 const feriados = (de, ate) => { const s = []; for (let d = de; d <= ate; d = somaDias(d, 1)) if (feriado(d) && !lista('evento', r => r.categoria === 'feriado' && noDia(r, d)).length) s.push({ id: '', tipo: 'evento', titulo: feriado(d), categoria: 'feriado', data: d, status: 'oficial', nacional: true }); return s; };
@@ -727,7 +759,7 @@ const icDisc = id => ic(ICD.includes(id) ? 'd-' + id : 'materiais');
 const bola = id => h`<span class="bola" style="--c:${cor(Repo.get(id)?.cor)}">${icDisc(id)}</span>`;
 const DESENHO = { mat: 'mat', fis: 'lab', bio: 'lab', qui: 'lab', geo: 'globo', his: 'livros', por: 'texto', ing: 'texto', art: 'arte', edf: 'bola', aut: 'eletro', epo: 'eletro', sep: 'eletro', maq: 'motor', pcm: 'motor', pei: 'mat', emp: 'lamp' };
 const il = n => h`<svg class="il" viewBox="0 0 200 160" aria-hidden="true"><use href="#il-${n}"/></svg>`;
-const desenhoDe = r => r.tipo === 'aviso' ? 'mega' : r.tipo === 'evento' ? (r.categoria === 'prova' ? 'prova' : DESENHO[r.disciplina] || 'cal') : DESENHO[r.disciplina] || 'livros';
+const desenhoDe = r => ['aviso', 'enquete'].includes(r.tipo) ? 'mega' : r.tipo === 'evento' ? (r.categoria === 'prova' ? 'prova' : DESENHO[r.disciplina] || 'cal') : DESENHO[r.disciplina] || 'livros';
 const seta = h`<span class="seta">${ic('seta')}</span>`;
 const vazio = (t, d, bt) => h`<div class="vazio"><b>${t}</b>${d}${bt && h`<br>${bt}`}</div>`;
 const novo = (tipo, txt) => h`<button class="pri" data-ac="novo" data-tipo="${tipo}">${txt}</button>`;
@@ -735,6 +767,20 @@ const txtNovo = t => eu.papel === 'aluno' ? 'Sugerir ' + t : 'Publicar ' + t;
 const pesoEv = r => SEM_AULA.includes(r.categoria) || r.aula === 'nao' ? 0 : r.categoria === 'comemorativa' ? 2 : 1;
 const quando = r => r.fim && r.fim !== r.data ? `de ${curta(r.data)} a ${dataCurta(r.fim)}${noDia(r, hoje()) ? ', em andamento' : ''}` : `${distancia(r.data)}${r.hora ? `, ${r.hora}` : ''}`;
 const linhaEvento = r => h`<li>${blocoData(r.data, corEv(r))}<div class="txt">${abre(r)}<span class="meta"><span>${maius(quando(r))}</span>${alerta(r)}</span></div></li>`;
+const fotoDe = (r, classe) => r.foto && h`<img class="${classe}" src="${fotoUrl(r.foto)}" alt="${r.fotoTexto}" loading="lazy">`;
+const viramDe = r => Conta.viram[r.id] !== undefined && h`<span>Visto por ${Conta.viram[r.id]} de ${Math.max(0, Conta.total - 1)}</span>`;
+/* cartão de votação: antes de votar, botões; depois, resultado */
+function votacao(r) {
+  const L = linhasDe(r.opcoes), v = votosDe(r), pode = publicado(r) && aberta(r), escolhe = pode && (v.meu === null || F.trocar === r.id), soma = Math.max(1, v.total);
+  return h`<div class="voto">${escolhe ? L.map((o, i) => h`<button data-ac="votar" data-id="${r.id}" data-n="${i}" aria-pressed="${v.meu === i ? 'true' : 'false'}">${o}</button>`)
+    : L.map((o, i) => { const n = v.n?.[i] || 0, p = Math.round(n / soma * 100); return h`<div class="res ${v.meu === i ? 'meu' : ''}"><i style="width:${p}%"></i><span>${v.meu === i && ic('ok')}${o}</span><b>${p}%</b></div>`; })}
+    <p class="meta"><span>${v.total === 1 ? '1 voto' : `${v.total} votos`}</span>${r.validade && h`<span>${aberta(r) ? `Termina ${distancia(r.validade)}` : 'Encerrada'}</span>`}${pode && v.meu !== null && h`<button class="limpo" data-ac="trocarVoto" data-id="${r.id}">${escolhe ? 'Manter meu voto' : 'Trocar meu voto'}</button>`}</p></div>`;
+}
+/* o que estudar: assuntos da prova, com marcação que só a pessoa vê, e os materiais da matéria */
+const temEstudo = r => r.tipo === 'evento' && ['prova', 'trabalho', 'recuperacao'].includes(r.categoria) && (r.estudar || r.disciplina);
+const estudados = r => { const f = Repo.get(`est-${eu.id}-${r.id}`)?.feitos || []; return linhasDe(r.estudar).filter(x => f.includes(x)); };
+const materiaisDe = r => r.disciplina ? lista('material', m => m.disciplina === r.disciplina && publicado(m)).sort(recentes) : [];
+const linhaProva = r => { const n = linhasDe(r.estudar).length, m = materiaisDe(r).length; return h`<li>${blocoData(r.data, corEv(r))}<div class="txt">${abre(r)}<span class="meta"><span>${maius(quando(r))}</span>${disc(r.disciplina)}${alerta(r)}</span>${(n > 0 || m > 0) && h`<span class="meta estudo-l">${ic('materiais')}<span>${[n && `${estudados(r).length} de ${n} ${n === 1 ? 'assunto estudado' : 'assuntos estudados'}`, m && `${m} ${m === 1 ? 'material' : 'materiais'}`].filter(Boolean).join(', ')}</span></span>`}</div></li>`; };
 const linhaTarefa = t => h`<li class="${t.feita ? 'feita' : ''}"><input type="checkbox" data-ac="feita" data-id="${t.id}" id="c-${t.id}" ${t.feita && h`checked`} aria-label="Concluir: ${t.titulo}"><div class="txt"><button class="abre" data-ac="editar" data-id="${t.id}">${t.titulo}</button><span class="meta">${t.prazo && h`<span class="${!t.feita && t.prazo < hoje() ? 'atraso' : ''}">${!t.feita && t.prazo < hoje() ? 'Atrasada, prazo ' : 'Prazo '}${distancia(t.prazo)}</span>`}${disc(t.disciplina)}</span></div><button class="icone limpo" data-ac="apagar" data-id="${t.id}" aria-label="Apagar: ${t.titulo}">${ic('x')}</button></li>`;
 const seletor = (id, rot, ops, todas) => h`<label for="f-${id}">${rot}<select id="f-${id}" data-f="${id}">${todas && h`<option value="">${todas}</option>`}${ops.map(([v, t]) => h`<option value="${v}" ${String(F[id] || '') === String(v) && h`selected`}>${t}</option>`)}</select></label>`;
 const campoBusca = rot => h`<label for="f-q">${rot}<input id="f-q" type="search" data-f="q" value="${F.q}" autocomplete="off"></label>`;
@@ -760,11 +806,11 @@ const cab = (t1, t2, d, { bt, busca, filtros } = {}) => h`<header class="cab"><d
 const Telas = {
   inicio: {
     topo() {
-      const hr = new Date().getHours(), n = Regras.administrar(eu) ? pendencias().rev.length + pendencias().sin.length : 0;
+      const hr = new Date().getHours(), pen = Regras.administrar(eu) ? pendencias().rev.length + pendencias().sin.length : 0, n = pen || avisosAtivos().filter(ehNovo).length + paraVotar().length;
       return h`<div class="oi"><button class="avatar" data-ac="perfil" aria-label="Editar seu perfil">${eu.nome ? iniciais(eu.nome) : ic('turma')}</button>
         <div class="oi-t"><span>${hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite'}${eu.nome && ','}</span><h1>${eu.nome || 'SchoolOS'}</h1></div>
         <form id="busca-topo" class="procura" role="search">${ic('busca')}<label class="so-leitor" for="q-topo">Buscar no SchoolOS</label><input id="q-topo" type="search" placeholder="Buscar aviso, prova, material…" autocomplete="off"></form>
-        <a class="redondo lupa" href="#busca" aria-label="Buscar">${ic('busca')}</a><a class="redondo" href="${n ? '#revisao' : '#mural'}" aria-label="${n ? `Revisão, ${n} pendentes` : 'Avisos'}">${ic('sino')}${n > 0 && h`<b class="ponto">${n}</b>`}</a></div>`;
+        <a class="redondo lupa" href="#busca" aria-label="Buscar">${ic('busca')}</a><a class="redondo" href="${pen ? '#revisao' : '#mural'}" aria-label="${pen ? `Revisão, ${n} pendentes` : n ? `Avisos, ${n} novidades` : 'Avisos'}">${ic('sino')}${n > 0 && h`<b class="ponto">${n}</b>`}</a></div>`;
     },
     corpo() {
       const agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
@@ -778,15 +824,17 @@ const Telas = {
       const E = evs[0];
       const { lider, vice } = Conta.equipe;
       const passos = Regras.administrar(eu) ? [...(eu.dono ? [['Coloque a lista da turma', Conta.lista.length > 1, 'painel', 'lista', 'Só quem está nela consegue criar conta.']] : []), ['Monte o horário da semana', lista('horario').length > 0, 'ir', 'horarios', 'Assim a tela inicial mostra a próxima aula.'], ...(eu.dono ? [['Escolha o líder e o vice-líder', !!(lider && vice), 'painel', 'funcoes', 'Eles ajudam a publicar para a turma.']] : [])] : [];
-      const passo = passos.find(p => !p[1]), novos = avisosAtivos().filter(r => publicado(r) && r.criadoEm.slice(0, 10) >= somaDias(hoje(), -3)).length, provas = sete('prova') + sete('trabalho');
+      const passo = passos.find(p => !p[1]), novos = avisosAtivos().filter(ehNovo).length, votar = paraVotar().length, provas = sete('prova') + sete('trabalho');
       const heroi = prox ? { h: '#horarios', t: ja ? 'Aula de agora' : 'Sua próxima aula', n: prox.ini, p: maius(dataLonga(dia)), b: `${D.nome}${D.professor ? `, ${D.professor}` : ''}`, i: 'livros' }
         : E ? { h: '#calendario', t: noDia(E, hoje()) ? 'Acontecendo agora' : 'Próxima data', n: fmt(E.data, { day: 'numeric', month: 'short' }).replace(' de ', ' ').replace('.', ''), p: maius(quando(E)), b: E.titulo, i: desenhoDe(E) }
         : { h: '#calendario', t: 'Tudo pronto para começar', n: 'Em branco', p: 'Coloque a primeira data no calendário.', b: '', i: 'livros' };
       const porta1 = (href, i, t, d, n) => h`<a href="#${href}"><span class="bola">${ic(i)}</span><b>${t}</b><small>${d}</small>${n > 0 && h`<span class="conta">${n}</span>`}</a>`;
-      return h`<a class="heroi" href="${heroi.h}"><div><span>${heroi.t}</span><strong>${heroi.n}</strong><p>${heroi.p}</p><p><b>${heroi.b}</b></p></div>${il(heroi.i)}</a>
+      const fixa = avisosAtivos().filter(r => publicado(r) && r.fixado).sort((a, b) => b.ts - a.ts)[0];
+      return h`${fixa && h`<article class="manchete">${fotoDe(fixa, 'manchete-f')}<div><span class="meta"><b>Em destaque</b>${ehNovo(fixa) && h`<span class="novo">Novo</span>`}</span><h2>${abre(fixa)}</h2><p>${fixa.corpo}</p></div></article>`}
+        ${convitePush()}<a class="heroi" href="${heroi.h}"><div><span>${heroi.t}</span><strong>${heroi.n}</strong><p>${heroi.p}</p><p><b>${heroi.b}</b></p></div>${il(heroi.i)}</a>
         ${passo && h`<section class="passos proximo"><span class="bola">${ic('seta')}</span><div><small>Próximo passo</small><button class="abre" data-ac="${passo[2]}" data-tipo="${passo[3]}" data-k="${passo[3]}">${passo[0]}</button><p>${passo[4]}</p></div></section>`}
         <h2 class="pergunta">O que você quer ver?</h2>
-        <nav class="portas" aria-label="Atalhos">${porta1('calendario', 'calendario', 'Calendário', 'Férias, feriados e datas')}${porta1('horarios', 'horarios', 'Horário', 'As aulas da semana')}${porta1('mural', 'mural', 'Avisos', novos ? (novos === 1 ? '1 aviso novo' : `${novos} avisos novos`) : 'Recados da turma', novos)}${porta1('avaliacoes', 'avaliacoes', 'Provas e entregas', provas ? 'Nos próximos 7 dias' : 'Nada nos próximos 7 dias', provas)}${porta1('materiais', 'materiais', 'Materiais', 'Separados por matéria')}${porta1('espaco', 'espaco', 'Meu espaço', abertas.length ? (abertas.length === 1 ? '1 tarefa aberta' : `${abertas.length} tarefas abertas`) : 'Suas tarefas e notas', abertas.length)}</nav>`;
+        <nav class="portas" aria-label="Atalhos">${porta1('calendario', 'calendario', 'Calendário', 'Férias, feriados e datas')}${porta1('horarios', 'horarios', 'Horário', 'As aulas da semana')}${porta1('mural', 'mural', 'Avisos', [novos && (novos === 1 ? '1 novo' : `${novos} novos`), votar && (votar === 1 ? '1 enquete para votar' : `${votar} enquetes para votar`)].filter(Boolean).join(', ') || 'Recados da turma', novos + votar)}${porta1('avaliacoes', 'avaliacoes', 'Provas e entregas', provas ? 'Nos próximos 7 dias' : 'Nada nos próximos 7 dias', provas)}${porta1('materiais', 'materiais', 'Materiais', 'Separados por matéria')}${porta1('espaco', 'espaco', 'Meu espaço', abertas.length ? (abertas.length === 1 ? '1 tarefa aberta' : `${abertas.length} tarefas abertas`) : 'Suas tarefas e notas', abertas.length)}</nav>`;
     } },
 
   calendario: {
@@ -805,8 +853,8 @@ const Telas = {
       const dd = s => +s.slice(8), data = r => { const x = r.data < F.mes + '-01' ? 1 : dd(r.data), y = fimDe(r) > fimMes ? dd(fimMes) : dd(fimDe(r)); return x === y ? `${x}` : `${x} a ${y}`; };
       return h`<div class="abas">${[['tudo', 'Tudo'], ['prova', 'Provas e entregas'], ['sem', 'Dias sem aula'], ['escola', 'Escola'], ['com', 'Comemorativas']].map(([k, t]) => h`<button data-ac="verCal" data-k="${k}" aria-pressed="${k === V ? 'true' : 'false'}">${t}</button>`)}</div>
         <div class="cal"><section class="bloco"><div class="cal-nav"><h2>${maius(nomeMes)} <span>${a}</span></h2>
-        <button data-ac="mes" data-n="0">Hoje</button><button class="icone" data-ac="mes" data-n="-1" aria-label="Mês anterior">${ic('esq')}</button><button class="icone" data-ac="mes" data-n="1" aria-label="Próximo mês">${ic('dir')}</button></div>
-        <div class="mes">${['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(d => h`<span>${d}</span>`)}${dias.map(({ d, x, fer, sem, g }) => h`<button data-ac="dia" data-d="${d}" id="dia-${d}" class="${d.slice(0, 7) !== F.mes ? 'fora' : ''} ${d === hoje() ? 'hj' : ''} ${fer ? 'ferias' : sem ? 'semaula' : ''}" aria-pressed="${d === F.dia ? 'true' : 'false'}" aria-label="${dataLonga(d)}${fer ? ', férias' : sem ? ', sem aula' : ''}, ${x.length} ${x.length === 1 ? 'item' : 'itens'}"><i>${dd(d)}</i>${g.length > 0 && h`<u>${g.map(k => h`<em class="g-${k}"></em>`)}</u>`}</button>`)}</div>
+        ${hoje().startsWith(`${ANO}-`) && h`<button data-ac="mes" data-n="0">Hoje</button>`}<button class="icone" data-ac="mes" data-n="-1" aria-label="Mês anterior" ${m === 1 && h`disabled`}>${ic('esq')}</button><button class="icone" data-ac="mes" data-n="1" aria-label="Próximo mês" ${m === 12 && h`disabled`}>${ic('dir')}</button></div>
+        <div class="mes">${['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(d => h`<span>${d}</span>`)}${dias.map(({ d, x, fer, sem, g }) => d < INI_ANO || d > FIM_ANO ? h`<div></div>` : h`<button data-ac="dia" data-d="${d}" id="dia-${d}" class="${d.slice(0, 7) !== F.mes ? 'fora' : ''} ${d === hoje() ? 'hj' : ''} ${fer ? 'ferias' : sem ? 'semaula' : ''}" aria-pressed="${d === F.dia ? 'true' : 'false'}" aria-label="${dataLonga(d)}${fer ? ', férias' : sem ? ', sem aula' : ''}, ${x.length} ${x.length === 1 ? 'item' : 'itens'}"><i>${dd(d)}</i>${g.length > 0 && h`<u>${g.map(k => h`<em class="g-${k}"></em>`)}</u>`}</button>`)}</div>
         <p class="legenda">${tem(y => y.fer) && h`<span><i class="ferias"></i>Férias</span>`}${tem(y => y.sem && !y.fer) && h`<span><i class="semaula"></i>Sem aula</span>`}${Object.keys(G).filter(k => tem(y => y.g.includes(k))).map(k => h`<span><em class="g-${k}"></em>${G[k]}</span>`)}</p></section>
         <section class="bloco"><header><h2>${F.dia ? maius(dataLonga(F.dia)) : `Em ${nomeMes}`}</h2>${F.dia && h`<button class="limpo" data-ac="verMes">Ver o mês todo</button>`}</header>${itens.length ? h`<ul class="lista curta">${itens.map(r => h`<li>${!F.dia && h`<span class="qd">${data(r)}</span>`}<div class="txt">${r.tipo === 'tarefa' ? h`<button class="abre" data-ac="editar" data-id="${r.id}">${r.titulo}</button>` : abre(r)}<span class="meta">${r.tipo === 'tarefa' ? 'Minha tarefa' : semAula(r) ? 'Sem aula' : G[grupo(r)]}${r.tipo !== 'tarefa' && alerta(r)}</span></div></li>`)}</ul>` : vazio(F.dia ? 'Nada neste dia' : 'Nada neste mês', '', F.dia && h`<button data-ac="novo" data-tipo="evento" data-data="${F.dia}">${txtNovo('nesta data')}</button>`)}</section></div>`;
     } },
@@ -826,11 +874,16 @@ const Telas = {
     } },
 
   mural: {
-    topo: () => cab('Avisos', 'da turma', '', { bt: novo('aviso', txtNovo('aviso')), busca: 'Buscar no mural', filtros: h`${seletor('cat', 'Categoria', lista('categoria').map(c => [c.id, c.nome]), 'Todas')}${seletor('orig', 'Origem', opOrigem, 'Todas')}${caixa('velhos', 'Mostrar vencidos')}` }),
+    topo: () => cab('Avisos', 'da turma', '', { bt: F.mural === 'enquete' ? novo('enquete', eu.papel === 'aluno' ? 'Sugerir enquete' : 'Criar enquete') : novo('aviso', txtNovo('aviso')), busca: F.mural === 'enquete' ? 'Buscar enquete' : 'Buscar aviso', filtros: F.mural !== 'enquete' && h`${seletor('cat', 'Categoria', lista('categoria').map(c => [c.id, c.nome]), 'Todas')}${seletor('orig', 'Origem', opOrigem, 'Todas')}${caixa('velhos', 'Mostrar vencidos')}` }),
     corpo() {
-      const L = lista('aviso', r => (F.velhos || !r.validade || r.validade >= hoje()) && (!F.cat || r.categoria === F.cat) && (!F.orig || r.status === F.orig) && contem(r, r.corpo, r.fonte)).sort(recentes);
+      const L = lista('aviso', r => (F.velhos || !r.validade || r.validade >= hoje()) && (!F.cat || r.categoria === F.cat) && (!F.orig || r.status === F.orig) && contem(r, r.corpo, r.fonte)).sort((a, b) => !!b.fixado - !!a.fixado || recentes(a, b));
+      const nv = paraVotar().length, abas = h`<div class="abas">${[['', 'Avisos', 0], ['enquete', 'Enquetes', nv]].map(([k, n, q]) => h`<button data-ac="verMural" data-k="${k}" aria-pressed="${k === (F.mural || '') ? 'true' : 'false'}">${n}${q > 0 && h`<span class="conta">${q}</span>`}</button>`)}</div>`;
+      if (F.mural === 'enquete') {
+        const Q = lista('enquete', r => contem(r, r.opcoes)).sort((a, b) => aberta(b) - aberta(a) || recentes(a, b));
+        return h`${abas}${Q.length ? h`<div class="cartoes largos">${Q.map(r => h`<article class="cartao" data-visto="${r.id}"><span class="meta">${ehNovo(r) && h`<span class="novo">Novo</span>`}<span>${maius(distancia(r.criadoEm.slice(0, 10)))}</span>${alerta(r)}</span><h3>${abre(r)}</h3>${votacao(r)}<footer><span class="meta">${viramDe(r)}</span></footer></article>`)}</div>` : F.q ? vazio('Nenhuma enquete encontrada', '') : vazio('Nenhuma enquete ainda', 'Serve para decidir em turma: data, camisa, passeio, tema de trabalho.')}`;
+      }
       const { lider, vice } = Conta.equipe, reps = (lider || vice) && h`<p class="dica rep">${[lider && `Líder: ${lider.nome}`, vice && `Vice-líder: ${vice.nome}`].filter(Boolean).join('. ')}.</p>`;
-      return L.length ? h`<div class="cartoes">${L.map(r => h`<article class="cartao"><h3>${abre(r)}</h3><p class="corpo">${r.corpo}</p><footer><span class="meta"><span>${maius(distancia(r.criadoEm.slice(0, 10)))}</span>${r.validade && r.validade < hoje() && h`<span class="atraso">Venceu</span>`}${alerta(r)}</span></footer></article>`)}</div>${reps}` : (F.q || nFiltros() ? vazio('Nenhum aviso encontrado', 'Mude ou limpe os filtros.', h`<button data-ac="limpar">Limpar filtros</button>`) : vazio('O mural está vazio', 'Publique o primeiro aviso da escola ou da turma.', novo('aviso', txtNovo('aviso'))));
+      return h`${abas}${L.length ? h`<div class="cartoes">${L.map(r => h`<article class="cartao" data-visto="${r.id}">${fotoDe(r, 'cartao-f')}${(r.fixado || ehNovo(r)) && h`<span class="meta">${ehNovo(r) && h`<span class="novo">Novo</span>`}${r.fixado && h`<b>Em destaque</b>`}</span>`}<h3>${abre(r)}</h3><p class="corpo">${r.corpo}</p><footer><span class="meta"><span>${maius(distancia(r.criadoEm.slice(0, 10)))}</span>${viramDe(r)}${r.validade && r.validade < hoje() && h`<span class="atraso">Venceu</span>`}${alerta(r)}</span></footer></article>`)}</div>${reps}` : (F.q || nFiltros() ? vazio('Nenhum aviso encontrado', 'Mude ou limpe os filtros.', h`<button data-ac="limpar">Limpar filtros</button>`) : vazio('O mural está vazio', 'Os recados da escola e da turma aparecem aqui.'))}`;
     } },
 
   materiais: {
@@ -848,7 +901,7 @@ const Telas = {
     topo: () => cab('Provas', 'e entregas', '', { bt: novo('evento', txtNovo('prova ou entrega')) }),
     corpo() {
       const E = eventos(r => fimDe(r) >= hoje()), T = E.filter(r => ['prova', 'trabalho'].includes(r.categoria)), X = E.filter(r => r.categoria === 'externa'), s1 = somaDias(segunda(hoje()), 7), s2 = somaDias(s1, 7);
-      const parte = (t, L) => L.length > 0 && h`<section class="bloco semana"><h2>${t}</h2><ul class="lista">${L.map(linhaEvento)}</ul></section>`;
+      const parte = (t, L) => L.length > 0 && h`<section class="bloco semana"><h2>${t}</h2><ul class="lista">${L.map(linhaProva)}</ul></section>`;
       return h`${T.length ? h`${parte('Esta semana', T.filter(r => r.data < s1))}${parte('Semana que vem', T.filter(r => r.data >= s1 && r.data < s2))}${parte('Mais para frente', T.filter(r => r.data >= s2))}` : vazio('Nenhuma prova ou entrega marcada', 'Quando marcarem, aparece aqui em ordem de data.')}
         ${X.length > 0 && h`<details class="bloco abre-mais"><summary>Avaliações da SEDU <small>${X.length} no ano</small></summary><p class="dica">São provas da rede estadual, e não das matérias.</p><ul class="lista">${X.map(linhaEvento)}</ul></details>`}`;
     } },
@@ -868,7 +921,7 @@ const Telas = {
         c = h`<p style="margin-bottom:14px">${novo('nota', 'Nova nota')}</p>${N.length ? h`<div class="cartoes">${N.map(n => h`<article class="cartao"><h3>${n.titulo}</h3><p class="corpo">${n.texto}</p><footer><span class="meta">${disc(n.disciplina)}</span>${ac(n)}</footer></article>`)}</div>` : vazio('Nenhuma nota ainda', 'Guarde dúvidas, ideias e resumos só seus.')}`;
       } else if (A === 'lembrete') {
         const N = lista('lembrete').sort(porData);
-        c = h`<p style="margin-bottom:14px">${novo('lembrete', 'Novo lembrete')}</p><p class="dica" style="margin-bottom:12px">Os lembretes aparecem no início quando faltam até 7 dias. O app ainda não envia notificação.</p>${N.length ? h`<ul class="lista">${N.map(l => h`<li>${blocoData(l.data, CORCAT.tarefa)}<div class="txt"><button class="abre" data-ac="editar" data-id="${l.id}">${l.titulo}</button><span class="meta">${distancia(l.data)}${l.hora && `, ${l.hora}`}</span></div><button class="icone limpo" data-ac="apagar" data-id="${l.id}" aria-label="Apagar: ${l.titulo}">${ic('x')}</button></li>`)}</ul>` : vazio('Nenhum lembrete', 'Crie um para não esquecer material, prazo ou reunião.')}`;
+        c = h`<p style="margin-bottom:14px">${novo('lembrete', 'Novo lembrete')}</p><p class="dica" style="margin-bottom:12px">Só você vê seus lembretes. Eles ficam aqui, em ordem de data.</p>${N.length ? h`<ul class="lista">${N.map(l => h`<li>${blocoData(l.data, CORCAT.tarefa)}<div class="txt"><button class="abre" data-ac="editar" data-id="${l.id}">${l.titulo}</button><span class="meta">${distancia(l.data)}${l.hora && `, ${l.hora}`}</span></div><button class="icone limpo" data-ac="apagar" data-id="${l.id}" aria-label="Apagar: ${l.titulo}">${ic('x')}</button></li>`)}</ul>` : vazio('Nenhum lembrete', 'Crie um para não esquecer material, prazo ou reunião.')}`;
       } else if (A === 'meta') {
         const N = lista('meta');
         c = h`<p style="margin-bottom:14px">${novo('meta', 'Nova meta')}</p>${N.length ? h`<div class="cartoes">${N.map(m => h`<article class="cartao"><h3>${m.titulo}</h3><p>${m.feito} de ${m.alvo} ${m.unidade}</p><div class="barra"><i style="width:${Math.min(100, m.feito / m.alvo * 100)}%"></i></div><div class="linha-ac"><button data-ac="passo" data-n="-1" data-id="${m.id}" aria-label="Tirar 1 de ${m.titulo}">−1</button><button class="pri" data-ac="passo" data-n="1" data-id="${m.id}" aria-label="Somar 1 em ${m.titulo}">+1</button></div><footer>${ac(m)}</footer></article>`)}</div>` : vazio('Nenhuma meta', 'Defina um número para alcançar, como 20 exercícios.')}`;
@@ -885,7 +938,7 @@ const Telas = {
       if (!F.q.trim()) return h`<div class="linha-ac">${['Quando começam as aulas?', 'Próximo feriado', 'Próximo conselho de classe', 'Que aulas tenho amanhã?', 'Quando é a próxima prova?'].map(q => h`<button data-ac="perguntar" data-q="${q}">${q}</button>`)}</div>`;
       const R = responder(F.q), ps = normal(F.q).split(/\s+/).filter(p => p.length > 1);
       const L = Repo.tudo().filter(r => [...PUBLICAVEIS, 'tarefa', 'nota', 'lembrete', 'meta', 'disciplina'].includes(r.tipo) && Regras.ver(eu, r)).map(r => {
-        const t = normal(r.titulo || r.nome), x = normal([t, r.corpo, r.descricao, r.conteudo, r.texto, r.detalhe, r.assunto, r.professor, r.fonte, nomeDe(r.disciplina), CAT[r.categoria]].join(' '));
+        const t = normal(r.titulo || r.nome), x = normal([t, r.corpo, r.descricao, r.conteudo, r.texto, r.detalhe, r.assunto, r.professor, r.fonte, nomeDe(r.disciplina), CAT[r.categoria], r.opcoes, r.estudar].join(' '));
         return { r, n: ps.length && ps.every(p => x.includes(p)) ? 1 + ps.filter(p => t.includes(p)).length : 0 };
       }).filter(x => x.n).sort((a, b) => b.n - a.n).map(x => x.r);
       return h`${R}${L.length ? h`<section class="bloco"><header><h2>${L.length} ${L.length === 1 ? 'resultado' : 'resultados'}</h2></header><ul class="lista">${L.map(r => h`<li><div class="txt">${r.tipo === 'disciplina' ? h`<b>${r.nome}</b>` : PRIVADOS.includes(r.tipo) ? h`<button class="abre" data-ac="editar" data-id="${r.id}">${r.titulo}</button>` : abre(r)}<span class="meta"><span>${maius(NOMES[r.tipo])}${PRIVADOS.includes(r.tipo) ? ', só seu' : ''}</span>${(r.data || r.prazo) && h`<span>${dataCurta(r.data || r.prazo)}</span>`}${r.professor && h`<span>${r.professor}</span>`}${r.status && selo(r)}</span></div></li>`)}</ul></section>` : !R && vazio('Nada encontrado', 'Tente uma palavra só, como o nome da disciplina.')}`;
@@ -895,7 +948,7 @@ const Telas = {
     topo: () => cab('Fila de', 'revisão', 'Nada vira oficial sem passar por aqui. Confira a fonte antes de publicar.'),
     corpo() {
       const { rev, sin } = pendencias();
-      return h`<section class="sec bloco"><h2>Aguardando publicação (${rev.length})</h2>${rev.length ? h`<div class="cartoes">${rev.map(r => h`<article class="cartao"><span class="meta"><span>${maius(NOMES[r.tipo])}</span><span>${alcance(r)}</span><span>Enviado por ${nomePessoa(r.autor)}</span></span><h3>${abre(r)}</h3><p class="corpo">${r.corpo || r.descricao || r.conteudo || r.url}</p><footer><span class="meta">${r.data && h`<span>${dataCurta(r.data)}</span>`}<span>Fonte: ${r.fonte}</span></span><div class="linha-ac"><button class="pri" data-ac="aprovar" data-id="${r.id}">Publicar como da turma</button><button data-ac="oficializar" data-id="${r.id}">Tornar oficial</button><button class="perigo" data-ac="recusar" data-id="${r.id}">Recusar</button></div></footer></article>`)}</div>` : vazio('Fila vazia', 'As sugestões dos alunos chegam aqui.')}</section>
+      return h`<section class="sec bloco"><h2>Aguardando publicação (${rev.length})</h2>${rev.length ? h`<div class="cartoes">${rev.map(r => h`<article class="cartao"><span class="meta"><span>${maius(NOMES[r.tipo])}</span><span>${alcance(r)}</span><span>Enviado por ${nomePessoa(r.autor)}</span></span><h3>${abre(r)}</h3><p class="corpo">${r.corpo || r.opcoes || r.estudar || r.descricao || r.conteudo || r.url}</p>${r.foto && fotoDe(r, 'cartao-f')}<footer><span class="meta">${r.data && h`<span>${dataCurta(r.data)}</span>`}<span>Fonte: ${r.fonte}</span></span><div class="linha-ac"><button class="pri" data-ac="aprovar" data-id="${r.id}">Publicar como da turma</button><button data-ac="oficializar" data-id="${r.id}">Tornar oficial</button><button class="perigo" data-ac="recusar" data-id="${r.id}">Recusar</button></div></footer></article>`)}</div>` : vazio('Fila vazia', 'As sugestões dos alunos chegam aqui.')}</section>
         <section class="sec bloco"><h2>Erros sinalizados (${sin.length})</h2>${sin.length ? h`<ul class="lista">${sin.map(s => h`<li style="flex-wrap:wrap"><div class="txt" style="flex-basis:260px">${abre(Repo.get(s.ref))}<span><b>${s.motivo}.</b> ${s.texto}</span><span class="meta">Por ${nomePessoa(s.autor)}, ${distancia(s.criadoEm.slice(0, 10))}</span></div><div class="linha-ac"><button data-ac="editar" data-id="${s.ref}">Corrigir</button><button class="pri" data-ac="resolver" data-id="${s.id}">Marcar resolvido</button></div></li>`)}</ul>` : vazio('Nenhum erro sinalizado', 'Qualquer aluno pode avisar que algo está errado ou desatualizado.')}</section>`;
     } },
 
@@ -930,9 +983,9 @@ const Telas = {
     corpo() {
       const T = tema(), igual = (a, b) => (a || '').toLowerCase() === (b || '').toLowerCase();
       const bolinhas = (k, L, pad) => h`<div class="cores"><button class="cor-b padrao" data-ac="tema" data-k="${k}" data-v="" aria-pressed="${!T[k] ? 'true' : 'false'}"><i style="--c:${pad}"></i>Original</button>${L.map(([n, v]) => h`<button class="cor-b" data-ac="tema" data-k="${k}" data-v="${v}" aria-pressed="${igual(T[k], v) ? 'true' : 'false'}"><i style="--c:${v}"></i>${n}</button>`)}<label class="cor-b" for="cor-${k}"><input type="color" id="cor-${k}" data-tema="${k}" value="${hexOk(T[k]) ? T[k] : pad}">Outra cor</label></div>`;
-      return h`<section class="sec bloco"><h2>Combinações prontas</h2><div class="combos">${COMBOS.map(([n, cor, fundo, cartoes], i) => h`<button data-ac="combo" data-n="${i}" aria-pressed="${igual(T.cor, cor) && igual(T.fundo, fundo) && igual(T.cartoes, cartoes) ? 'true' : 'false'}"><span style="--a:${fundo || '#eef0f5'};--b:${cor || '#1c3f7a'};--d:${cartoes === 'escuro' ? '#262a3d' : '#fff'}"><i></i><i></i><i></i></span>${n}</button>`)}</div></section>
-        <section class="sec bloco"><h2>Cor do fundo</h2>${bolinhas('fundo', FUNDOS, '#eef0f5')}</section>
-        <section class="sec bloco"><h2>Cor principal</h2><p class="dica">Usada nos cabeçalhos, botões e ilustrações. Cores muito claras são escurecidas para o texto branco continuar legível.</p>${bolinhas('cor', CORES, '#1c3f7a')}</section>
+      return h`<section class="sec bloco"><h2>Combinações prontas</h2><div class="combos">${COMBOS.map(([n, cor, fundo, cartoes], i) => h`<button data-ac="combo" data-n="${i}" aria-pressed="${igual(T.cor, cor) && igual(T.fundo, fundo) && igual(T.cartoes, cartoes) ? 'true' : 'false'}"><span style="--a:${fundo || FUNDO_PADRAO};--b:${cor || COR_PADRAO};--d:${cartoes === 'escuro' ? '#262a3d' : '#fff'}"><i></i><i></i><i></i></span>${n}</button>`)}</div></section>
+        <section class="sec bloco"><h2>Cor do fundo</h2>${bolinhas('fundo', FUNDOS, FUNDO_PADRAO)}</section>
+        <section class="sec bloco"><h2>Cor principal</h2><p class="dica">Usada nos cabeçalhos, botões e ilustrações. Cores muito claras são escurecidas para o texto branco continuar legível.</p>${bolinhas('cor', CORES, COR_PADRAO)}</section>
         <section class="sec bloco"><h2>Cartões</h2><div class="linha-ac">${[['', 'Seguir o aparelho'], ['claro', 'Claros'], ['escuro', 'Escuros']].map(([v, n]) => h`<button class="escolha" data-ac="tema" data-k="cartoes" data-v="${v}" aria-pressed="${igual(T.cartoes, v) ? 'true' : 'false'}">${n}</button>`)}</div></section>
         <button data-ac="combo" data-n="0">Voltar às cores originais</button>`;
     } },
@@ -985,21 +1038,27 @@ function moldura() {
   const P = [['inicio', 'Início'], ['calendario', 'Calendário'], ['mural', 'Avisos'], ['espaco', 'Meu espaço']], fora = !P.some(([r]) => r === rota);
   por($('#baixo'), h`${P.map(([r, n]) => h`<a href="#${r}" aria-label="${n}" ${r === rota && h`aria-current="page"`}>${ic(r)}<span>${n}</span></a>`)}<button data-ac="mais" aria-label="Mais seções" ${fora && h`aria-current="page"`}>${ic('mais')}<span>${fora ? { avaliacoes: 'Provas', dados: 'Dados', busca: 'Busca' }[rota] || MENU.find(([r]) => r === rota)?.[1] : 'Mais'}</span></button>`);
 }
-const corpo = () => { const c = $('#corpo'); if (c) por(c, Telas[rota].corpo()); const n = $('#n-filtros'); if (n) n.textContent = nFiltros() || ''; };
+const corpo = () => { const c = $('#corpo'); if (c) por(c, Telas[rota].corpo()); const n = $('#n-filtros'); if (n) n.textContent = nFiltros() || ''; vigia(); };
 function desenha(foco) {
   const A = document.activeElement, ativo = A?.id, botao = A?.dataset?.ac === 'tema' || A?.dataset?.ac === 'combo' ? `[data-ac="${A.dataset.ac}"]${A.dataset.k ? `[data-k="${A.dataset.k}"][data-v="${A.dataset.v}"]` : `[data-n="${A.dataset.n}"]`}` : '';
   moldura();
   por($('#conteudo'), h`${Telas[rota].topo?.()}<div id="corpo">${Telas[rota].corpo()}</div>`);
+  vigia();
   if (foco) { scrollTo(0, 0); $('#conteudo').focus({ preventScroll: true }); } else if (ativo) document.getElementById(ativo)?.focus({ preventScroll: true }); else if (botao) $(botao)?.focus({ preventScroll: true });
 }
 function irPara() {
-  const r = location.hash.slice(1) || 'inicio';
+  let r = location.hash.slice(1) || 'inicio';
+  /* endereço que vem da notificação: abre a tela certa e o item */
+  const verId = /^ver-([\w-]{1,90})$/.exec(r)?.[1], item = verId && Repo.get(verId);
+  if (verId) r = item?.tipo === 'evento' ? (['prova', 'trabalho'].includes(item.categoria) ? 'avaliacoes' : 'calendario') : item?.tipo === 'material' ? 'materiais' : 'mural';
   if (r === 'conteudo' || (NA_WEB && !Conta.dentro)) return;
   const nova = Telas[r] && podeAbrir(r) ? r : 'inicio';
   if (nova !== rota) { const q = nova === 'busca' ? F.q : ''; zeraFiltros(); F.q = q; }
-  if (nova !== r) history.replaceState(null, '', '#' + nova);
+  if (nova !== r || verId) history.replaceState(null, '', '#' + nova);
+  if (item?.tipo === 'enquete') F.mural = 'enquete';
   rota = nova; if (jan.open && !form) jan.close();
   desenha(true);
+  if (verId && !form) detalhe(verId);
 }
 
 /* ---------- janela e recados ---------- */
@@ -1029,23 +1088,27 @@ function detalhe(id) {
   const r = Repo.get(id);
   if (!r || !Regras.ver(eu, r)) return recado('Este item não está mais disponível.');
   if (ehPrivado(r)) return editar(r.tipo, r);
+  marcaVisto([id]);
+  const topicos = linhasDe(r.estudar), prontos = topicos.length ? estudados(r) : [], M = temEstudo(r) ? materiaisDe(r) : [];
   const S = sinais(id), link = r.formato === 'link' && /^https:\/\//.test(r.url || ''), F4 = { link: 'Link', arquivo: 'Arquivo', texto: 'Texto' };
-  const quatro = (r.tipo === 'evento' ? [['calendario', fmt(r.data, { day: 'numeric', month: 'short' }).replace('.', '')], ['horarios', r.hora || maius(distancia(r.data))]] : r.tipo === 'aviso' ? [['mural', nomeDe(r.categoria)], ['calendario', r.validade ? 'Até ' + fmt(r.validade, { day: '2-digit', month: '2-digit' }) : 'Sem prazo']] : [['materiais', F4[r.formato]]]).concat(r.disciplina ? [[ICD.includes(r.disciplina) ? 'd-' + r.disciplina : 'materiais', nomeDe(r.disciplina)]] : [], [['turma', alcance(r)]], r.tipo === 'evento' ? [] : [['horarios', maius(distancia(r.atualizadoEm.slice(0, 10)))]]).slice(0, 4);
+  const quatro = (r.tipo === 'evento' ? [['calendario', fmt(r.data, { day: 'numeric', month: 'short' }).replace('.', '')], ['horarios', r.hora || maius(distancia(r.data))]] : r.tipo === 'aviso' ? [...(nomeDe(r.categoria) ? [['mural', nomeDe(r.categoria)]] : []), ['calendario', r.validade ? 'Até ' + fmt(r.validade, { day: '2-digit', month: '2-digit' }) : 'Sem prazo']] : r.tipo === 'enquete' ? [['calendario', r.validade ? 'Até ' + curta(r.validade) : 'Sem prazo']] : [['materiais', F4[r.formato]]]).concat(r.disciplina ? [[ICD.includes(r.disciplina) ? 'd-' + r.disciplina : 'materiais', nomeDe(r.disciplina)]] : [], [['turma', alcance(r)]], r.tipo === 'evento' ? [] : [['horarios', maius(distancia(r.atualizadoEm.slice(0, 10)))]]).slice(0, 4);
   const linhas = [['Quando', r.data && `${maius(dataLonga(r.data))}${r.fim && r.fim !== r.data ? ` até ${dataLonga(r.fim)}` : ''}${r.hora ? `, às ${r.hora}` : ''}`], ['Professor', r.professor], ['Assunto', r.assunto], ['Válido até', r.validade && dataCurta(r.validade)], ['Fonte', r.fonte], ['Enviado por', nomePessoa(r.autor)], ['Atualizado', `${dataCurta(r.atualizadoEm.slice(0, 10))}, ${distancia(r.atualizadoEm.slice(0, 10))}`]].filter(x => x[1]);
   const cta = (t, d, at) => h`<${new Html(at[0])} class="cta" ${at[1]}><span><b>${t}</b><small>${d}</small></span>${seta}</${new Html(at[0])}>`;
   const virar = h`data-ac="virar" data-id="${id}"`;
   jan.className = 'det';
-  por(jan, h`<div class="det-topo cena"><button class="redondo" data-ac="fechar" aria-label="Fechar">${ic('esq')}</button>${il(desenhoDe(r))}</div>
+  por(jan, h`<div class="det-topo cena"><button class="redondo" data-ac="fechar" aria-label="Fechar">${ic('esq')}</button>${r.foto ? fotoDe(r, 'det-f') : il(desenhoDe(r))}</div>
     <div class="folha"><button class="redondo fav" data-ac="favoritar" data-id="${id}" aria-pressed="${favorito(id) ? 'true' : 'false'}" aria-label="Favoritar">${ic('estrela')}</button>
-    <h2 id="jan-titulo">${r.titulo}</h2><p class="sub">${r.tipo === 'evento' ? CAT[r.categoria] : r.tipo === 'aviso' ? 'Aviso' : r.descricao || r.assunto || 'Material'}</p>${r.status !== 'oficial' && h`<div>${selo(r)}</div>`}
+    <h2 id="jan-titulo">${r.titulo}</h2><p class="sub">${r.tipo === 'evento' ? CAT[r.categoria] : r.tipo === 'aviso' ? (r.fixado ? 'Aviso em destaque' : 'Aviso') : r.tipo === 'enquete' ? 'Enquete. O site não mostra quem votou em quê.' : r.descricao || r.assunto || 'Material'}</p>${r.status !== 'oficial' && h`<div>${selo(r)}</div>`}
     ${r.status === 'recusado' && h`<p class="erro">Motivo: ${r.motivo || 'não informado'}. Edite para enviar de novo.</p>`}
     ${S.length > 0 && h`<p class="nota-prot"><b>Erro sinalizado, em análise.</b> ${S.map(s => s.motivo).join(', ')}. Confirme com a fonte antes de usar.</p>`}
-    <ul class="quatro">${quatro.map(([i, t]) => h`<li>${ic(i)}${t}</li>`)}</ul>
+    ${r.tipo === 'enquete' && votacao(r)}<ul class="quatro">${quatro.map(([i, t]) => h`<li>${ic(i)}${t}</li>`)}</ul>
     ${(r.corpo || (r.tipo === 'evento' && r.descricao)) && h`<div><h3>Detalhes</h3><p class="texto">${r.corpo || r.descricao}</p></div>`}${r.formato === 'texto' && h`<div class="texto nota-prot">${r.conteudo}</div>`}
+    ${temEstudo(r) && h`<section class="estudar"><h3>O que estudar</h3>${topicos.length > 0 ? h`<div class="barra" role="img" aria-label="${prontos.length} de ${topicos.length} assuntos estudados"><i style="width:${prontos.length / topicos.length * 100}%"></i></div><ul>${topicos.map((x, i) => h`<li><label for="est-${i}"><input type="checkbox" id="est-${i}" data-ac="estudei" data-id="${id}" data-n="${i}" ${prontos.includes(x) && h`checked`}><span>${x}</span></label></li>`)}</ul><p class="dica">Marque o que já estudou. Só você vê.</p>` : h`<p class="dica">Os assuntos ainda não foram colocados.</p>`}
+      ${r.disciplina && h`<h3>Materiais de ${nomeDe(r.disciplina)}</h3>${M.length ? h`<ul class="lista">${M.slice(0, 5).map(m => h`<li><div class="txt">${abre(m)}<span class="meta">${m.assunto || F4[m.formato]}</span></div></li>`)}</ul>${M.length > 5 && h`<button class="limpo" data-ac="irMateria" data-id="${r.disciplina}">Ver os ${M.length} materiais</button>`}` : h`<p class="dica">Nenhum material desta matéria ainda.</p>`}<div><button data-ac="novo" data-tipo="material" data-disc="${r.disciplina}">${txtNovo('material')}</button></div>`}</section>`}
     <details class="mais-op"><summary>Mais informações</summary><div><dl class="ficha">${linhas.map(([a, b]) => h`<dt>${a}</dt><dd>${b}</dd>`)}</dl>
     ${r.historico?.length > 0 && h`<div><h3>Histórico</h3>${[...r.historico].reverse().map(x => h`<p class="meta"><span>${dataCurta(x.em.slice(0, 10))}</span><span>${nomePessoa(x.por)}</span><span>${x.oque}</span></p>`)}</div>`}</div></details>
-    <div class="linha-ac">${(link || r.formato === 'arquivo') && h`<button ${virar}>Virar tarefa</button>`}${publicado(r) && h`<button data-ac="sinalizar" data-id="${id}">Sinalizar erro</button>`}${Regras.editar(eu, r) && h`<button data-ac="editar" data-id="${id}">Editar</button><button class="perigo" data-ac="apagar" data-id="${id}">Apagar</button>`}</div>
-    <div class="cta-c">${link ? cta('Abrir link', new URL(r.url).hostname, ['a', h`href="${r.url}" target="_blank" rel="noopener noreferrer"`]) : r.formato === 'arquivo' && r.arquivo ? cta('Baixar arquivo', `${r.arquivo.nome}, ${Math.max(1, Math.round(r.arquivo.tam / 1024))} KB`, ['button', h`data-ac="arquivo" data-id="${id}"`]) : cta('Virar tarefa', 'Vai para Meu espaço', ['button', virar])}</div></div>`);
+    <div class="linha-ac">${(link || r.formato === 'arquivo') && h`<button ${virar}>Virar tarefa</button>`}${publicado(r) && h`<button data-ac="sinalizar" data-id="${id}">Sinalizar erro</button>`}${r.tipo === 'aviso' && Regras.administrar(eu) && publicado(r) && h`<button data-ac="fixar" data-id="${id}">${r.fixado ? 'Tirar do destaque' : 'Pôr em destaque'}</button>`}${Regras.editar(eu, r) && h`<button data-ac="editar" data-id="${id}">Editar</button><button class="perigo" data-ac="apagar" data-id="${id}">Apagar</button>`}</div>
+    <div class="cta-c">${link ? cta('Abrir link', new URL(r.url).hostname, ['a', h`href="${r.url}" target="_blank" rel="noopener noreferrer"`]) : r.formato === 'arquivo' && r.arquivo ? cta('Baixar arquivo', `${r.arquivo.nome}, ${Math.max(1, Math.round(r.arquivo.tam / 1024))} KB`, ['button', h`data-ac="arquivo" data-id="${id}"`]) : r.tipo !== 'enquete' && cta('Virar tarefa', 'Vai para Meu espaço', ['button', virar])}</div></div>`);
   if (!jan.open) jan.showModal();
 }
 
@@ -1056,9 +1119,11 @@ const fonteC = { k: 'fonte', r: 'Quem informou', m: 1, d: 'Por exemplo: professo
 const fontePadrao = () => ({ admin: 'Administração', representante: 'Representante da turma' })[eu.papel] || 'Não informado';
 const tiposEv = () => eu.papel === 'admin' ? Object.entries(CAT) : ['prova', 'trabalho', 'evento', 'mudanca'].map(k => [k, CAT[k]]);
 const sitC = () => eu.papel === 'admin' && { k: 'status', r: 'Situação', m: 1, t: 'sel', op: [['oficial', 'Oficial, conferi com a fonte'], ['aluno', 'Não oficial, enviado pela turma']] };
+const celC = (d, novoR) => NA_WEB && eu.papel !== 'aluno' && !novoR && { k: 'avisarCel', r: 'Avisar no celular', t: 'check', d };
 const Campos = {
-  aviso: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'corpo', r: 'Mensagem', t: 'area', o: 1 }, { m: 1, k: 'categoria', r: 'Categoria', t: 'sel', op: lista('categoria').map(c => [c.id, c.nome]) }, !umaTurma() && { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, { m: 1, k: 'validade', r: 'Válido até', t: 'date' }, fonteC, sitC()],
-  evento: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'categoria', r: 'Tipo', t: 'sel', op: tiposEv() }, { k: 'data', r: 'Data', t: 'date', o: 1 }, { m: 1, k: 'fim', r: 'Até', t: 'date', d: 'Preencha só se durar mais de um dia, como férias.' }, { m: 1, k: 'hora', r: 'Hora', t: 'time' }, { m: 1, k: 'aula', r: 'Tem aula?', t: 'sel', op: [['', 'Segue o normal'], ['nao', 'Não tem aula']], d: 'Feriado, férias e folga já contam como dias sem aula.' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, !umaTurma() && { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, { m: 1, k: 'descricao', r: 'Detalhes', t: 'area' }, fonteC, sitC()],
+  aviso: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'corpo', r: 'Mensagem', t: 'area', o: 1 }, NA_WEB && { k: 'foto', r: 'Foto', t: 'foto', d: 'Se aparecer alguém, publique só com a autorização da pessoa.' }, eu.papel === 'admin' && { k: 'fixado', r: 'Pôr em destaque no início', t: 'check', d: 'Fica no topo até você tirar ou destacar outro.' }, celC('Quem ligou as notificações recebe na hora.', form0), { m: 1, k: 'fotoTexto', r: 'O que aparece na foto', d: 'Para quem usa leitor de tela.' }, { m: 1, k: 'categoria', r: 'Categoria', t: 'sel', op: op(lista('categoria').map(c => [c.id, c.nome]), 'Nenhuma') }, !umaTurma() && { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, { m: 1, k: 'validade', r: 'Válido até', t: 'date' }, fonteC, sitC()],
+  enquete: () => [{ k: 'titulo', r: 'Pergunta', o: 1 }, { k: 'opcoes', r: 'Opções', t: 'area', o: 1, d: 'Uma por linha, de 2 a 8. Depois do primeiro voto, elas não mudam mais.' }, { k: 'validade', r: 'Votar até', t: 'date' }, celC('Quem ligou as notificações recebe na hora.', form0), fonteC, sitC()],
+  evento: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'categoria', r: 'Tipo', t: 'sel', op: tiposEv() }, { k: 'data', r: 'Data', t: 'date', o: 1, ano: 1 }, { m: 1, k: 'fim', r: 'Até', t: 'date', ano: 1, d: 'Preencha só se durar mais de um dia, como férias.' }, { m: 1, k: 'hora', r: 'Hora', t: 'time' }, { m: 1, k: 'aula', r: 'Tem aula?', t: 'sel', op: [['', 'Segue o normal'], ['nao', 'Não tem aula']], d: 'Feriado, férias e folga já contam como dias sem aula.' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, { k: 'estudar', r: 'O que estudar', t: 'area', se: 'prova,trabalho,recuperacao', d: 'Um assunto por linha. Cada pessoa marca o que já estudou.' }, celC('Quem ligou as notificações recebe na hora.', form0), !umaTurma() && { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, { m: 1, k: 'descricao', r: 'Detalhes', t: 'area' }, fonteC, sitC()],
   material: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'formato', r: 'Formato', t: 'sel', op: [['link', 'Link'], ['texto', 'Texto'], ['arquivo', 'Arquivo']] }, { k: 'url', r: 'Endereço do link', t: 'url', se: 'link' }, { k: 'conteudo', r: 'Conteúdo', t: 'area', se: 'texto' }, { k: 'arquivoNovo', r: 'Arquivo', t: 'file', se: 'arquivo', d: arquivos ? 'PDF, imagem, texto ou CSV, até 10 MB.' : 'Aqui, use link ou texto. Para um PDF, coloque no Google Drive e cole o link.' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, { m: 1, k: 'professor', r: 'Professor' }, { m: 1, k: 'assunto', r: 'Assunto' }, { m: 1, k: 'descricao', r: 'Descrição curta' }, !umaTurma() && { k: 'turma', r: 'Para quem', t: 'sel', op: alc() }, fonteC, sitC()],
   tarefa: () => [{ k: 'titulo', r: 'Tarefa', o: 1 }, { k: 'prazo', r: 'Prazo', t: 'date' }, { m: 1, k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }, { m: 1, k: 'detalhe', r: 'Detalhes', t: 'area' }],
   nota: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'texto', r: 'Nota', t: 'area' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }],
@@ -1068,15 +1133,30 @@ const Campos = {
   turma: () => [{ k: 'nome', r: 'Nome', o: 1 }, { k: 'serie', r: 'Série', o: 1 }, { k: 'curso', r: 'Curso' }, { k: 'turno', r: 'Turno', t: 'sel', op: TURNOS.map(t => [t, t]) }, { k: 'inicios', r: 'Início de cada aula', o: 1, d: 'Separe por vírgula, por exemplo: 07:00, 07:50, 08:40.' }, { k: 'recreio', r: 'Recreio', d: 'Início e fim, por exemplo: 15:30 às 16:00.' }, { k: 'duracao', r: 'Duração da aula, em minutos', t: 'number', o: 1 }],
   categoria: () => [{ k: 'nome', r: 'Nome', o: 1 }]
 };
-const PADRAO = { aviso: () => ({ turma: eu.turma, status: 'oficial', fonte: '' }), evento: () => ({ turma: eu.turma, status: 'oficial', categoria: rota === 'avaliacoes' ? 'prova' : F.cat || 'evento' }), material: () => ({ disciplina: rota === 'materiais' && F.disc !== '-' ? F.disc : '', turma: eu.turma, status: 'oficial', formato: 'link' }), disciplina: () => ({ cor: '#a6dcf4' }), turma: () => ({ duracao: 50 }) };
+const PADRAO = { aviso: () => ({ turma: eu.turma, status: 'oficial', fonte: '', avisarCel: '1' }), enquete: () => ({ status: 'oficial', avisarCel: '1' }), evento: () => ({ avisarCel: rota === 'avaliacoes' ? '1' : '', turma: eu.turma, status: 'oficial', categoria: rota === 'avaliacoes' ? 'prova' : F.cat || 'evento' }), material: () => ({ disciplina: rota === 'materiais' && F.disc !== '-' ? F.disc : '', turma: eu.turma, status: 'oficial', formato: 'link' }), disciplina: () => ({ cor: '#a6dcf4' }), turma: () => ({ duracao: 50 }) };
 
 function campoHtml(c, v) {
+  if (c.t === 'check') return h`<div class="campo"><label class="caixa" for="c-${c.k}"><input type="checkbox" id="c-${c.k}" name="${c.k}" value="1" ${v && h`checked`} aria-describedby="d-${c.k}"><span>${c.r}<small id="d-${c.k}">${c.d}</small></span></label></div>`;
+  if (c.t === 'foto') return h`<div class="campo"><label for="c-foto">Foto <span class="dica">(opcional)</span></label><div id="previa">${v && h`<img src="${fotoUrl(v)}" alt="Foto escolhida">`}</div><span class="bt escolhe-foto">${ic('soma')}Escolher foto<input type="file" id="c-foto" accept="image/*" aria-describedby="d-foto"></span><div id="tira-foto" ${!v && h`hidden`}><button type="button" class="limpo perigo" data-ac="tirarFoto">Tirar a foto</button></div><small id="d-foto">${c.d}</small></div>`;
   const at = h`id="c-${c.k}" name="${c.k}" ${c.o && h`required`} ${c.d && h`aria-describedby="d-${c.k}"`}`;
-  const el = c.t === 'area' ? h`<textarea ${at} maxlength="6000">${v}</textarea>` : c.t === 'sel' ? h`<select ${at}>${c.op.map(([a, b]) => h`<option value="${a ?? ''}" ${String(v ?? '') === String(a ?? '') && h`selected`}>${b}</option>`)}</select>` : c.t === 'file' ? h`<input type="file" ${at} ${!arquivos && h`disabled`} accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.md">` : h`<input ${at} type="${c.t === 'url' ? 'text' : c.t || 'text'}" ${c.t === 'url' && h`inputmode="url" placeholder="https://"`} ${c.t === 'number' && h`min="1" max="99999"`} value="${v}" maxlength="${c.t === 'url' ? 500 : 120}" autocomplete="off">`;
+  const el = c.t === 'area' ? h`<textarea ${at} maxlength="6000">${v}</textarea>` : c.t === 'sel' ? h`<select ${at}>${c.op.map(([a, b]) => h`<option value="${a ?? ''}" ${String(v ?? '') === String(a ?? '') && h`selected`}>${b}</option>`)}</select>` : c.t === 'file' ? h`<input type="file" ${at} ${!arquivos && h`disabled`} accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.md">` : h`<input ${at} type="${c.t === 'url' ? 'text' : c.t || 'text'}" ${c.t === 'url' && h`inputmode="url" placeholder="https://"`} ${c.t === 'number' && h`min="1" max="99999"`} ${c.ano && h`min="${INI_ANO}" max="${FIM_ANO}"`} value="${v}" maxlength="${c.t === 'url' ? 500 : 120}" autocomplete="off">`;
   return h`<div class="campo" ${c.se && h`data-se="${c.se}"`}><label for="c-${c.k}">${c.r}${!c.o && c.t !== 'sel' && c.t !== 'color' && !c.se && h` <span class="dica">(opcional)</span>`}</label>${el}${c.d && h`<small id="d-${c.k}">${c.d}</small>`}</div>`;
 }
-const mostraSe = () => { const f = $('#c-formato')?.value; jan.querySelectorAll('[data-se]').forEach(x => x.hidden = x.dataset.se !== f); };
+const mostraSe = () => { const f = [$('#c-formato')?.value, $('#c-categoria')?.value]; jan.querySelectorAll('[data-se]').forEach(x => x.hidden = !x.dataset.se.split(',').some(v => f.includes(v))); };
+/* diminui a foto no próprio aparelho; refazer a imagem também tira a localização que o celular grava nela */
+async function encolhe(a) {
+  const url = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(a); });
+  const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+  for (const [lado, q] of [[1280, .8], [1280, .65], [1024, .65], [800, .6], [640, .5]]) {
+    const k = Math.min(1, lado / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    const s = c.toDataURL('image/jpeg', q); if (s.length < 420000) return s;
+  }
+  throw 0;
+}
+let form0 = null; // item aberto para editar, para o formulário saber se é novo
 function editar(tipo, r, inicial) {
+  form0 = r || null;
   if (r && !Regras.editar(eu, r)) return recado('Você não tem permissão para editar este item.');
   if (!r && BASE_ESCOLA.includes(tipo) && !Regras.administrar(eu)) return;
   const v = { ...(r ? {} : PADRAO[tipo]?.()), ...r, ...inicial }, C = Campos[tipo]().filter(Boolean), pub = PUBLICAVEIS.includes(tipo);
@@ -1084,19 +1164,37 @@ function editar(tipo, r, inicial) {
     ${pub && eu.papel !== 'admin' && h`<p class="nota-prot">${eu.papel === 'aluno' ? 'A turma só vê depois que a administração aprovar.' : `Para ${eu.turma ? `a ${nomeDe(eu.turma)}` : 'a sua turma'}, publica na hora, com o selo “Enviado pela turma”.`} Não inclua notas, faltas, telefones ou dados pessoais de ninguém.</p>`}
     ${C.filter(c => !c.m).map(c => campoHtml(c, v[c.k]))}${C.some(c => c.m) && h`<details class="mais-op" ${r && h`open`}><summary>Mais opções</summary><div>${C.filter(c => c.m).map(c => campoHtml(c, v[c.k]))}</div></details>`}<p class="erro" id="erro" role="alert"></p><div class="linha-ac"><button class="pri">${pub && !r && eu.papel === 'aluno' ? 'Enviar para revisão' : 'Salvar'}</button><button type="button" data-ac="fechar">Cancelar</button></div></form>`);
   form = { tipo, id: r?.id, inicial }; mostraSe();
-  $('#ficha').onchange = mostraSe;
+  let fotoNova; // indefinida: não mexeu; vazia: tirou; texto: escolheu outra
+  Acoes.tirarFoto = () => { fotoNova = ''; $('#c-foto').value = ''; $('#previa').textContent = ''; $('#tira-foto').hidden = true; };
+  $('#ficha').onchange = async e => {
+    mostraSe();
+    if (e.target.id !== 'c-foto' || !e.target.files[0]) return;
+    $('#erro').textContent = '';
+    try { fotoNova = await encolhe(e.target.files[0]); if (!$('#previa')) return; por($('#previa'), h`<img src="${fotoNova}" alt="Foto escolhida">`); $('#tira-foto').hidden = false; }
+    catch { if ($('#erro')) { e.target.value = ''; $('#erro').textContent = 'Não foi possível abrir esta foto. Tente outra.'; } }
+  };
   $('#ficha').onsubmit = async e => {
     e.preventDefault();
     const bt = e.target.querySelector('.pri'), d = {}, erro = (t, k) => { $('#erro').textContent = t; if (k) { const D = $('#c-' + k).closest('details'); if (D) D.open = true; $('#c-' + k).focus(); } };
     if (bt.disabled) return;
-    for (const c of C) { if (c.t === 'file') continue; d[c.k] = $('#c-' + c.k).value.trim(); if (c.o && !d[c.k]) return erro(`Preencha o campo “${c.r}”.`, c.k); }
+    for (const c of C) { if (c.t === 'file') continue; if (c.t === 'foto') { d.foto = r?.foto || ''; continue; } if (c.t === 'check') { d[c.k] = $('#c-' + c.k).checked ? '1' : ''; continue; } d[c.k] = $('#c-' + c.k).value.trim(); if (c.o && !d[c.k]) return erro(`Preencha o campo “${c.r}”.`, c.k); }
+    const cel = d.avisarCel; delete d.avisarCel;
+    if (tipo === 'enquete') { const L = linhasDe(d.opcoes); if (L.length < 2 || L.length > 8 || new Set(L.map(normal)).size < L.length) return erro('Escreva de 2 a 8 opções diferentes, uma em cada linha.', 'opcoes'); if (L.some(x => x.length > 90)) return erro('Deixe cada opção com até 90 letras.', 'opcoes'); d.opcoes = L.join('\n'); if (r && r.opcoes !== d.opcoes && votosDe(r).total) return erro('Já tem voto nesta enquete. Para mudar as opções, crie outra.', 'opcoes'); }
+    if (tipo === 'evento' && !['prova', 'trabalho', 'recuperacao'].includes(d.categoria)) d.estudar = '';
+    if (tipo === 'evento') for (const k of ['data', 'fim']) if (d[k] && (d[k] < INI_ANO || d[k] > FIM_ANO)) return erro(`O calendário é de ${ANO}. Escolha uma data desse ano.`, k);
     if (d.fim && d.fim < d.data) return erro('O fim precisa ser depois do início.', 'fim');
     if (tipo === 'turma') { const hs = inicios(d); if (!hs.length || hs.length !== d.inicios.split(/[\s,;]+/).filter(Boolean).length) return erro('Confira os horários. Use o formato 07:00, separados por vírgula.', 'inicios'); if (d.recreio && !recreio(d)) return erro('Escreva o recreio com início e fim, como 15:30 às 16:00.', 'recreio'); d.inicios = hs.join(', '); d.duracao = +d.duracao; if (!(d.duracao >= 10 && d.duracao <= 240)) return erro('A duração deve ficar entre 10 e 240 minutos.', 'duracao'); }
     if (tipo === 'meta') { d.alvo = +d.alvo; if (!(d.alvo >= 1)) return erro('Informe um número a partir de 1.', 'alvo'); d.feito = r?.feito || 0; }
     if (pub) {
       d.turma = d.turma || null; d.fonte = d.fonte || fontePadrao();
-      const p = dadoPessoal([d.titulo, d.corpo, d.descricao, d.conteudo, d.fonte].join(' '), eu);
+      const p = dadoPessoal([d.titulo, d.corpo, d.descricao, d.conteudo, d.opcoes, d.estudar, d.fonte].join(' '), eu);
       if (p) return erro(`O texto parece ter ${p}. Tire esse dado antes de compartilhar.`);
+      if (fotoNova === '') d.foto = '';
+      else if (fotoNova) {
+        bt.disabled = true; bt.textContent = 'Enviando foto…';
+        try { d.foto = (await api('foto', { dados: fotoNova.split(',')[1] })).id; if (!$('#ficha')) return; }
+        catch (x) { bt.disabled = false; bt.textContent = 'Salvar'; return $('#erro') && erro(x.erro || 'A foto não foi enviada. Tente de novo.'); }
+      }
       if (tipo === 'material') {
         if (d.formato === 'link') { if (d.url && !/^[a-z]+:/i.test(d.url)) d.url = 'https://' + d.url; try { if (new URL(d.url).protocol !== 'https:') throw 0; } catch { return erro('Use um endereço completo que comece com https://', 'url'); } }
         if (d.formato === 'texto' && !d.conteudo) return erro('Escreva o conteúdo do material.', 'conteudo');
@@ -1121,11 +1219,12 @@ function editar(tipo, r, inicial) {
     if (ehPrivado(novoR)) novoR.dono = eu.id;
     if (pub) {
       novoR.autor = r?.autor || eu.id;
-      const mud = r ? C.filter(c => c.t !== 'file' && String(r[c.k] ?? '') !== String(d[c.k] ?? '')).map(c => c.r.toLowerCase()) : [];
+      const mud = r ? C.filter(c => c.t !== 'file' && c.k !== 'avisarCel' && String(r[c.k] ?? '') !== String(d[c.k] ?? '')).map(c => c.r.toLowerCase()) : [];
       novoR.historico = [...(r?.historico || []), { em, por: eu.id, oque: r ? (mud.length ? 'Alterou ' + mud.join(', ') : 'Salvou sem mudanças') : 'Criou' }];
     }
-    form = null; jan.close(); Repo.salvar(novoR);
+    form = null; jan.close(); if (cel && novoR.status !== 'revisao') Repo.avisarCelular(novoR.id); Repo.salvar(novoR);
     if (tipo === 'turma' && !r && lista('turma').length === 1 && !eu.turma) { const p = Repo.get('perfil'); Repo.salvar({ criadoEm: em, nome: '', ...p, id: 'perfil', tipo: 'perfil', dono: 'eu', turma: novoR.id, atualizadoEm: em }); }
+    if (tipo === 'enquete' && rota === 'mural' && F.mural !== 'enquete') { F.mural = 'enquete'; desenha(); }
     if (tipo === 'evento') { F.dia = d.data; F.mes = d.data.slice(0, 7); corpo(); }
     recado(pub && novoR.status === 'revisao' ? 'Enviado para revisão. Só você e a administração veem por enquanto.' : pub ? 'Publicado.' : 'Salvo.');
   };
@@ -1191,7 +1290,9 @@ const telaDuvidas = () => h`<div><button class="limpo" data-ac="modoPorta" data-
   ['Alguém já usou meu nome.', 'Avise o administrador. Ele exclui a conta errada e o nome fica livre para você.'],
   ['Esqueci minha senha.', 'Peça uma senha provisória ao administrador. Ao entrar com ela, você cria outra.'],
   ['Quem pode mudar as coisas?', 'Os administradores mudam tudo. O líder e o vice publicam para a turma. Os alunos mandam sugestões, que aparecem depois de aprovadas.'],
-  ['O que o administrador vê?', 'Seu nome, quando você entra e o tipo de aparelho. Ele não vê sua senha nem suas tarefas, notas, lembretes e metas.'],
+  ['O que o administrador vê?', 'Seu nome, quando você entra e o tipo de aparelho. Nos avisos e enquetes, aparece só quantas pessoas viram, sem os nomes. Ele não vê sua senha nem suas tarefas, notas, lembretes, metas e o que você marcou como estudado.'],
+  ['Alguém vê meu voto nas enquetes?', 'Não. O site mostra só o total de cada opção, até para o administrador.'],
+  ['Como recebo os avisos no celular?', 'Depois de entrar, toque em Mais e em Notificações. No iPhone, antes é preciso colocar o SchoolOS na tela de início.'],
   ['Este site é da escola?', 'Não. Foi feito pela turma. Para notas, faltas e avisos oficiais, use os canais da escola e da SEDU.']
 ].map(([p, r]) => h`<details><summary>${p}</summary><p>${r}</p></details>`)}</div>`;
 /* quem tem dois nomes na lista (nome e apelido) escolhe com qual quer aparecer */
@@ -1230,7 +1331,7 @@ async function segue(pessoa, p) {
     for (const k of Object.keys(digitado)) delete digitado[k];
     for (const k of ['nome', 'senha', 'codigo']) if ($('#e-' + k)) $('#e-' + k).value = '';
     await Repo.puxar(true); if (!Conta.eu) throw { erro: 'Não foi possível abrir sua conta agora. Tente de novo.' };
-    history.replaceState(null, '', '#inicio'); abrePorta();
+    if (!/^#ver-/.test(location.hash)) history.replaceState(null, '', '#inicio'); abrePorta();
     if (Conta.eu.trocar) { minhaConta(); recado('Você entrou com uma senha provisória. Crie a sua agora.'); }
   } catch (e) {
     if (e.cod === 'CODIGO') pedeCodigo = true;
@@ -1243,7 +1344,7 @@ const campoSenha = (id, n, ac) => h`<div class="campo"><label for="${id}">${n}</
 function minhaConta() {
   abrir('Minha conta', h`<div class="jan"><div class="lista"><div class="linha-ac"><span class="avatar mini">${iniciais(eu.nome)}</span><div><b>${eu.nome}</b><br><span class="dica">${eu.rotulo}, 3V1 ELE</span></div></div></div>
     <form id="troca" class="sec" novalidate><h3>Trocar a senha</h3>${campoSenha('s-atual', 'Senha atual', 'current-password')}${campoSenha('s-nova', 'Nova senha', 'new-password')}<p class="erro" id="t-erro" role="alert"></p><div><button class="pri">Salvar nova senha</button></div></form>
-    <div class="linha-ac"><button data-ac="sair">Sair deste aparelho</button>${!eu.dono && h`<button class="perigo" data-ac="excluirConta">Excluir minha conta</button>`}</div></div>`);
+    <div class="linha-ac"><button data-ac="notificacoes">Notificações</button><button data-ac="sair">Sair deste aparelho</button>${!eu.dono && h`<button class="perigo" data-ac="excluirConta">Excluir minha conta</button>`}</div></div>`);
   $('#troca').onsubmit = async e => {
     e.preventDefault(); const er = $('#t-erro'), bt = e.target.querySelector('.pri'); er.textContent = ''; bt.disabled = true;
     try { await api('senha', { atual: $('#s-atual').value, nova: $('#s-nova').value }); jan.close(); await Repo.puxar(true); recado('Senha trocada.'); } catch (x) { bt.disabled = false; er.textContent = x.erro; }
@@ -1252,11 +1353,76 @@ function minhaConta() {
 /* pede algo ao servidor, atualiza a tela e conta o resultado */
 async function pede(acao, x, ok) { try { const r = await api(acao, x); await Repo.puxar(true); if (ok) recado(ok); return r; } catch (e) { recado(e.erro); if (e.cod === 'ENTRAR') Repo.saiu(); } }
 const contaDe = id => Conta.contas.find(x => x.id === id) || { nome: '' };
+/* ---------- novo e visto: conta como visto o cartão que ficou um segundo na tela, ou o item aberto ---------- */
+function marcaVisto(ids) {
+  if (!NA_WEB || !Conta.dentro || Conta.como) return;
+  ids = ids.filter(i => { const r = Repo.get(i); return r && ehNovo(r) && ['aviso', 'enquete'].includes(r.tipo); });
+  if (!ids.length) return;
+  ids.forEach(i => Conta.vistos.add(i)); moldura();
+  api('visto', { ids }).catch(() => {});
+}
+const naTela = new Map(), olho = typeof IntersectionObserver === 'function' && new IntersectionObserver(L => L.forEach(x => {
+  const id = x.target.dataset.visto, ve = x.isIntersecting && (x.intersectionRatio >= .6 || x.intersectionRect.height > innerHeight * .4);
+  if (ve && !naTela.has(id)) naTela.set(id, setTimeout(() => { naTela.delete(id); if (!document.hidden && document.contains(x.target)) marcaVisto([id]); }, 1000));
+  else if (!ve) { clearTimeout(naTela.get(id)); naTela.delete(id); }
+}), { threshold: [0, .3, .6, 1] });
+function vigia() { if (!olho) return; olho.disconnect(); naTela.forEach(clearTimeout); naTela.clear(); document.querySelectorAll('#corpo [data-visto]').forEach(e => { if (ehNovo(Repo.get(e.dataset.visto) || { status: '' })) olho.observe(e); }); }
+
+/* ---------- notificações no celular ---------- */
+const TESTE = false;
+const temPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const ehIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const instalado = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const estadoPush = () => TESTE ? 'teste' : temPush() ? (Notification.permission === 'denied' ? 'negado' : Notification.permission === 'granted' && pref.push === 'sim' ? 'ligado' : 'desligado') : ehIphone && !instalado() ? 'instalar' : 'sem';
+const registraSW = async () => { await navigator.serviceWorker.register('/sw.js'); return navigator.serviceWorker.ready; };
+async function soltaPush() {
+  if (TESTE || !temPush()) return;
+  try { const s = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription(); if (s) { await api('desligarPush', { endpoint: s.endpoint }); await s.unsubscribe(); } } catch { /* sem conexão: o servidor tira depois, quando a entrega falhar */ }
+}
+const convitePush = () => NA_WEB && !pref.push && ['desligado', 'instalar'].includes(estadoPush()) && h`<section class="proximo convite"><span class="bola">${ic('sino')}</span><div><b>Receber os avisos no celular?</b><p>Chega uma notificação quando sair algo novo.</p><div class="linha-ac"><button class="pri" data-ac="notificacoes">Quero receber</button><button class="limpo" data-ac="naoAgora">Agora não</button></div></div></section>`;
+function janelaPush() {
+  const e = estadoPush();
+  abrir('Notificações', h`<div class="jan">${{
+    ligado: h`<p><b>Ligadas neste aparelho.</b> Você recebe quando sair um aviso, uma enquete ou uma prova.</p><div><button data-ac="desligarPush">Desligar neste aparelho</button></div>`,
+    desligado: h`<p>Receba uma notificação quando sair um aviso, uma enquete ou uma prova.</p><p class="dica">O celular vai perguntar se você permite. Toque em Permitir.</p><div><button class="pri" data-ac="ligarPush">Ligar neste aparelho</button></div>`,
+    instalar: h`<p>No iPhone, as notificações só funcionam com o SchoolOS na tela de início.</p><ol class="passo-a"><li>No Safari, toque em <b>Compartilhar</b>.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Abra o SchoolOS por esse ícone e entre na sua conta.</li><li>Volte aqui, em Mais, Notificações, e toque em <b>Ligar</b>.</li></ol>`,
+    negado: h`<p>As notificações estão bloqueadas neste aparelho.</p><p>${ehIphone ? 'Abra os Ajustes do iPhone, toque em Notificações, depois em SchoolOS, e permita.' : 'Abra as configurações deste site no navegador e permita as notificações. Depois, volte aqui.'}</p>`,
+    teste: h`<p>Na versão de teste, as notificações não funcionam. No site, cada pessoa liga por aqui.</p>`,
+    sem: h`<p>Este navegador não aceita notificações. Tente pelo Chrome no Android ou pela tela de início no iPhone.</p>`
+  }[e]}</div>`);
+}
+if (NA_WEB && !TESTE && 'serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', async e => { const id = e.data?.ver; if (!/^[\w-]{1,90}$/.test(id || '') || !Conta.dentro) return; await Repo.puxar(true); location.hash = 'ver-' + id; });
+
 /* ---------- ações dos botões ---------- */
 const revisar = (r, x, oque) => Repo.salvar({ ...r, ...x, atualizadoEm: agoraTxt(), historico: [...(r.historico || []), { em: agoraTxt(), por: eu.id, oque }] });
 const Acoes = {
   ver: d => detalhe(d.id), fechar: () => jan.close(),
-  novo: d => editar(d.tipo, null, d.data ? { data: d.data } : null),
+  novo: d => editar(d.tipo, null, d.data ? { data: d.data } : d.disc ? { disciplina: d.disc } : null),
+  verMural(d) { F.mural = d.k; F.q = ''; desenha(); $(`[data-ac=verMural][data-k="${d.k}"]`)?.focus({ preventScroll: true }); },
+  fixar(d) { const r = Repo.get(d.id); if (!Regras.administrar(eu)) return; revisar(r, { fixado: r.fixado ? '' : '1' }, r.fixado ? 'Tirou do destaque' : 'Pôs em destaque'); jan.close(); recado(r.fixado ? 'Saiu do destaque.' : 'Agora aparece no topo do início.'); },
+  async votar(d) {
+    if (!NA_WEB) return recado('A votação funciona no site.');
+    marcaVisto([d.id]);
+    jan.open || document.activeElement?.blur(); document.querySelectorAll('.voto button').forEach(b => { b.disabled = true; });
+    try { await api('votar', { id: d.id, op: +d.n }); F.trocar = ''; await Repo.puxar(true); recado('Voto registrado.'); } catch (e) { recado(e.erro); corpo(); }
+    if (jan.open && !form) detalhe(d.id);
+  },
+  trocarVoto(d) { F.trocar = F.trocar === d.id ? '' : d.id; if (jan.open) detalhe(d.id); else corpo(); },
+  irMateria(d) { jan.close(); zeraFiltros(); rota = 'materiais'; history.pushState(null, '', '#materiais'); F.disc = d.id; desenha(true); },
+  notificacoes: () => janelaPush(),
+  naoAgora() { pref.push = 'nao'; guardaPref(); corpo(); recado('Tudo bem. Dá para ligar depois em Mais, Notificações.'); },
+  async ligarPush() {
+    const b = jan.querySelector('[data-ac=ligarPush]'); if (b) { b.disabled = true; b.textContent = 'Ligando…'; }
+    try {
+      if (await Notification.requestPermission() !== 'granted') return janelaPush();
+      const reg = await registraSW(), { chave } = await api('chavePush'), bin = atob(chave.replace(/-/g, '+').replace(/_/g, '/'));
+      await (await reg.pushManager.getSubscription())?.unsubscribe();
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(bin, x => x.charCodeAt(0)) });
+      const r = await api('ligarPush', { sub: sub.toJSON() });
+      pref.push = 'sim'; guardaPref(); corpo(); if (jan.open) janelaPush(); recado(r.n ? 'Pronto! Você deve receber uma notificação de teste agora.' : 'Notificações ligadas neste aparelho.');
+    } catch (e) { if (jan.open) janelaPush(); recado(e.erro || 'Não foi possível ligar as notificações neste aparelho.'); }
+  },
+  async desligarPush() { await soltaPush(); pref.push = 'nao'; guardaPref(); janelaPush(); recado('Notificações desligadas neste aparelho.'); },
   editar(d) { const r = Repo.get(d.id); if (r) editar(r.tipo, r); },
   apagar(d) {
     const r = Repo.get(d.id); if (!r || !Regras.editar(eu, r)) return;
@@ -1280,8 +1446,8 @@ const Acoes = {
       Repo.salvar({ id: Repo.novoId(), tipo: 'sinal', ref: d.id, motivo: x.motivo, texto: x.texto.trim(), autor: eu.id, estado: 'aberto', criadoEm: agoraTxt(), atualizadoEm: agoraTxt() }); recado('Obrigado. O erro foi sinalizado.');
     }, h`<div class="campo"><label for="s-m">O que há de errado?</label><select id="s-m" name="motivo">${['Informação errada', 'Desatualizado', 'Link não funciona', 'Conteúdo inadequado', 'Expõe dados de alguém'].map(m => h`<option>${m}</option>`)}</select></div><div class="campo"><label for="s-t">Detalhe</label><textarea id="s-t" name="texto" maxlength="500"></textarea></div>`);
   },
-  aprovar(d) { revisar(Repo.get(d.id), { status: 'aluno' }, 'Publicou como enviado pela turma'); recado('Publicado como enviado pela turma.'); },
-  oficializar(d) { const r = Repo.get(d.id); confirmar('Tornar oficial', `“${r.titulo}” vai aparecer com o selo Oficial para: ${alcance(r)}. Fonte informada: ${r.fonte}.`, 'Tornar oficial', () => { revisar(Repo.get(d.id), { status: 'oficial' }, 'Conferiu e tornou oficial'); recado('Agora é oficial.'); }, h`<label class="campo linha"><input type="checkbox" id="conf" required>Conferi com a fonte</label>`); },
+  aprovar(d) { Repo.avisarCelular(d.id); revisar(Repo.get(d.id), { status: 'aluno' }, 'Publicou como enviado pela turma'); recado('Publicado como enviado pela turma.'); },
+  oficializar(d) { const r = Repo.get(d.id); confirmar('Tornar oficial', `“${r.titulo}” vai aparecer com o selo Oficial para: ${alcance(r)}. Fonte informada: ${r.fonte}.`, 'Tornar oficial', () => { if (!publicado(Repo.get(d.id))) Repo.avisarCelular(d.id); revisar(Repo.get(d.id), { status: 'oficial' }, 'Conferiu e tornou oficial'); recado('Agora é oficial.'); }, h`<label class="campo linha"><input type="checkbox" id="conf" required>Conferi com a fonte</label>`); },
   recusar(d) { confirmar('Recusar sugestão', 'Quem enviou vai ver o motivo e pode corrigir.', 'Recusar', x => { revisar(Repo.get(d.id), { status: 'recusado', motivo: x.motivo.trim() }, 'Recusou'); recado('Sugestão recusada.'); }, h`<div class="campo"><label for="r-m">Motivo</label><input id="r-m" name="motivo" required maxlength="200"></div>`); },
   resolver(d) { Repo.salvar({ ...Repo.get(d.id), estado: 'resolvido', atualizadoEm: agoraTxt() }); recado('Marcado como resolvido.'); },
   horario(d) {
@@ -1291,7 +1457,7 @@ const Acoes = {
     confirmar(`${['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'][d.dia]}, ${t.nome}`, 'Escolha a disciplina de cada aula.', 'Salvar', x => { const em = agoraTxt(); Repo.salvar({ id: g?.id || `hor-${t.id}-${d.dia}`, tipo: 'horario', turma: t.id, dia: +d.dia, criadoEm: em, ...g, atualizadoEm: em, aulas: inicios(t).map((_, i) => x['a' + i]) }); recado('Horário salvo.'); },
       inicios(t).map((hr, i) => h`<div class="campo"><label for="a${i}">${hr}</label><select id="a${i}" name="a${i}">${op(opDisc(), 'Sem aula').map(([v, n]) => h`<option value="${v}" ${g?.aulas[i] === v && h`selected`}>${n}</option>`)}</select></div>`));
   },
-  mes(d) { if (+d.n) { const [a, m] = F.mes.split('-').map(Number); F.mes = iso(new Date(a, m - 1 + +d.n, 1)).slice(0, 7); F.dia = ''; } else { F.mes = hoje().slice(0, 7); F.dia = hoje(); } corpo(); },
+  mes(d) { if (+d.n) { const [a, m] = F.mes.split('-').map(Number); F.mes = noAno(iso(new Date(a, m - 1 + +d.n, 1)).slice(0, 7)); F.dia = ''; } else { F.mes = noAno(hoje().slice(0, 7)); F.dia = hoje(); } corpo(); },
   materia(d) { F.disc = d.id; corpo(); scrollTo(0, 0); }, verCal(d) { F.ver = d.k; F.dia = ''; corpo(); }, verMes() { F.dia = ''; corpo(); },
   dia(d) { F.dia = F.dia === d.d ? '' : d.d; F.mes = d.d.slice(0, 7); corpo(); $('#dia-' + d.d)?.focus({ preventScroll: true }); },
   turma(d) { F.turma = d.id; corpo(); }, diaS(d) { F.diaS = +d.n; corpo(); },
@@ -1310,7 +1476,7 @@ const Acoes = {
   async continuar() { const b = $('.cont'); if (b) b.disabled = true; try { await api('continuar'); } catch (e) { if (e.cod === 'ENTRAR') { modoPorta = 'entrar'; Repo.saiu(); return recado('Sua conexão expirou. Entre de novo.'); } if (b) b.disabled = false; return recado(e.erro); } abrePorta(); },
   verSenha(d) { const i = document.getElementById(d.alvo), b = i.nextElementSibling, v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Ocultar' : 'Mostrar'; b.setAttribute('aria-pressed', v); },
   tentar() { Conta.estado = 'abrindo'; porta(); Repo.puxar(true); },
-  async sair() { try { await api('sair'); } catch { return recado('Sem conexão. Não foi possível sair agora.'); } modoPorta = 'menu'; Repo.saiu(); },
+  async sair() { await soltaPush(); if (pref.push === 'sim') { delete pref.push; guardaPref(); } try { await api('sair'); } catch { return recado('Sem conexão. Não foi possível sair agora.'); } modoPorta = 'menu'; Repo.saiu(); },
   excluirConta() { confirmar('Excluir minha conta', 'Seu nome, sua senha e sua área pessoal serão apagados de vez. O que você publicou para a turma continua, sem o seu nome.', 'Excluir de vez', async x => { try { await api('excluir', { senha: x['s-ex'] }); modoPorta = 'menu'; Repo.saiu(); recado('Conta excluída.'); } catch (e) { recado(e.erro); } }, campoSenha('s-ex', 'Digite sua senha para confirmar', 'current-password')); },
   painel(d) { const k = d.k; if (rota !== 'equipe') { zeraFiltros(); rota = 'equipe'; history.pushState(null, '', '#equipe'); F.painel = k; desenha(true); } else { F.painel = k; corpo(); } },
   modificar(d) {
@@ -1332,7 +1498,7 @@ const Acoes = {
     confirmar('Seu perfil', 'O nome aparece na tela inicial. A turma define as aulas do seu dia.', 'Salvar', x => { const em = agoraTxt(); Repo.salvar({ criadoEm: em, ...p, id: 'perfil', tipo: 'perfil', dono: 'eu', nome: x.nome.trim(), turma: x.turma, atualizadoEm: em }); recado('Perfil salvo.'); },
       h`<div class="campo"><label for="p-n">Seu nome</label><input id="p-n" name="nome" maxlength="60" required value="${p?.nome}" autocomplete="off"></div><div class="campo"><label for="p-t">Sua turma</label><select id="p-t" name="turma">${op(opTurma(), lista('turma').length ? 'Nenhuma' : 'Nenhuma cadastrada ainda').map(([v, n]) => h`<option value="${v}" ${v === (eu.turma || '') && h`selected`}>${n}</option>`)}</select></div>`);
   },
-  mais() { abrir('Mais', h`<div class="jan mais">${emGrupos((t, L) => { const X = L.filter(([r]) => !['inicio', 'calendario', 'mural', 'espaco'].includes(r)); return X.length > 0 && h`<div><h3>${t || 'Aulas'}</h3><div class="pessoas">${X.map(([r, n]) => h`<a class="bt" href="#${r}" data-ac="fechar">${ic(r)}${n}</a>`)}${t === 'Ajustes' && NA_WEB && h`<button data-ac="perfil">${ic('turma')}Minha conta</button>`}</div></div>`; })}</div>`); },
+  mais() { abrir('Mais', h`<div class="jan mais">${emGrupos((t, L) => { const X = L.filter(([r]) => !['inicio', 'calendario', 'mural', 'espaco'].includes(r)); return X.length > 0 && h`<div><h3>${t || 'Aulas'}</h3><div class="pessoas">${X.map(([r, n]) => h`<a class="bt" href="#${r}" data-ac="fechar">${ic(r)}${n}</a>`)}${t === 'Ajustes' && NA_WEB && h`<button data-ac="notificacoes">${ic('sino')}Notificações</button><button data-ac="perfil">${ic('turma')}Minha conta</button>`}</div></div>`; })}</div>`); },
   exportar: d => exportar(d.f),
   async copiar() { const c = $('#copia'); try { await navigator.clipboard.writeText(c.value); recado('Copiado.'); } catch { c.select(); recado('Selecionado. Use copiar no seu teclado.'); } },
   recomecar() { confirmar(NA_WEB ? 'Apagar minha área pessoal' : 'Apagar tudo', NA_WEB ? 'Suas tarefas, notas, lembretes, metas, favoritos e cores serão apagados de vez. Não dá para desfazer. Se quiser guardar, exporte um backup antes.' : 'Tudo o que você cadastrou será apagado de vez, inclusive sua área pessoal. Não dá para desfazer. Se quiser guardar, exporte um backup antes.', 'Apagar', async () => { try { const L = await Repo.recomecar(); if (arquivos) L.forEach(r => r.arquivo && arquivos.delete(r.arquivo.id).catch(() => {})); recado('Apagado.'); } catch { recado('Nem tudo foi apagado da sua conta. Tente de novo.'); } }); },
@@ -1342,10 +1508,15 @@ const Acoes = {
     catch (e) { if (e?.code !== 'declined') recado('Não foi possível baixar este arquivo agora.'); }
   }
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-ac]'); if (b && b.dataset.ac !== 'feita') Acoes[b.dataset.ac]?.({ ...b.dataset }); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-ac]'); if (b && !['feita', 'estudei'].includes(b.dataset.ac)) Acoes[b.dataset.ac]?.({ ...b.dataset }); });
 document.addEventListener('change', e => {
   if (e.target.dataset.tema) return guardaTema({ [e.target.dataset.tema]: e.target.value });
   if (e.target.dataset.ac === 'feita') return Acoes.feita(e.target.dataset);
+  if (e.target.dataset.ac === 'estudei') {
+    const r = Repo.get(e.target.dataset.id), x = linhasDe(r.estudar)[+e.target.dataset.n], id = `est-${eu.id}-${r.id}`, em = agoraTxt(), a = Repo.get(id), f = new Set(estudados(r)), foco = e.target.id;
+    if (e.target.checked) f.add(x); else f.delete(x);
+    const y = jan.scrollTop; Repo.salvar({ id, tipo: 'estudo', dono: eu.id, ref: r.id, feitos: [...f], criadoEm: a?.criadoEm || em, atualizadoEm: em }); detalhe(r.id); jan.scrollTop = y; document.getElementById(foco)?.focus({ preventScroll: true }); return;
+  }
   if (e.target.id === 'importar' && e.target.files[0]) { importar(e.target.files[0]); e.target.value = ''; }
 });
 document.addEventListener('input', e => { if (e.target.dataset.tema) return aplicaTema({ ...tema(), [e.target.dataset.tema]: e.target.value }); const f = e.target.dataset.f; if (!f || e.target.tagName === 'BUTTON') return; F[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; corpo(); });
