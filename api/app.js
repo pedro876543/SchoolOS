@@ -4,7 +4,7 @@
 const crypto = require('crypto');
 
 const DONO = 'dono';                   // identificador fixo do administrador principal
-const NOME_DONO = 'Pedro Henrique';    // quem parece com este nome precisa do CODIGO_ADMIN
+const NOME_DONO = 'Pedro Henrique';    // administrador principal; CODIGO_ADMIN é opcional e serve para recuperar a senha
 const DIAS = 60;               // tempo que a pessoa fica conectada no aparelho
 const URL_BANCO = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const CHAVE_BANCO = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -222,8 +222,10 @@ const SemConta = {
     validaSenha(x.senha);
     const [ja] = await banco(['HGET', 'so:nomes', p.id]);
     let u = ja ? ler((await banco(['HGET', 'so:usuarios', ja]))[0]) : null;
-    if (p.id === DONO) { // só entra como administrador principal quem tem o código
-      if (!process.env.CODIGO_ADMIN) throw new Falha(403, 'Falta criar o CODIGO_ADMIN nas configurações da Vercel.', 'SEMCODIGO');
+    if (p.id === DONO && !process.env.CODIGO_ADMIN) { // sem código configurado, a primeira conta com este nome é a do administrador, uma única vez
+      if (ja) throw new Falha(409, 'A conta do administrador já foi criada. Toque em Entrar e use a senha dela.', 'EXISTE');
+      await freio('criar:' + ipDe(req), 80, 3600);
+    } else if (p.id === DONO) { // com código configurado, ele cria a conta ou troca uma senha esquecida
       if (!x.codigo) throw new Falha(403, 'Este nome é do administrador. Digite o código de administrador.', 'CODIGO');
       await freio('codigo', 8, 900);
       if (!iguais(String(x.codigo).trim(), process.env.CODIGO_ADMIN.trim())) throw new Falha(403, 'Código de administrador incorreto.', 'CODIGO');
