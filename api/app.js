@@ -209,6 +209,7 @@ const presencas = l => { const M = mapa(l); return Object.keys(M).filter(k => da
 const marca = x => { if (!['p', 'a', 'f'].includes(x?.s)) throw new Falha(400, 'Escolha presente, atraso ou falta.'); if (x.s === 'a' && !(Number.isInteger(x.n) && x.n >= 1 && x.n <= 12)) throw new Falha(400, 'Escolha em que aula a pessoa chegou.'); return { s: x.s, n: x.s === 'a' ? x.n : 0 }; };
 const mesma = (a, b) => !!a && !!b && a.s === b.s && (a.n || 0) === (b.n || 0);
 const comoEsta = m => m.s === 'p' ? 'presente' : m.s === 'f' ? 'com falta' : `com atraso, chegou na ${m.n}ª aula`;
+const limpaDia = async d => (await turma()).flatMap(p => [['HDEL', 'so:pres:' + p.id, d, d + '#c'], ['HDEL', 'so:rep', p.id + ':' + d]]);
 function diaDaChamada(u, d) {
   if (!cuida(u)) throw new Falha(403, 'Só o líder, o vice-líder e a administração fazem a chamada.');
   if (!dataOk(d) || d > diaMenos(0)) throw new Falha(400, 'Escolha o dia de hoje ou um dia que já passou.');
@@ -226,7 +227,7 @@ async function dados(real, v, como) {
   const publica = papelDe(u) !== 'aluno', [g, p, w] = await banco(['GET', 'so:v'], ['GET', 'so:pv:' + u.id], ['GET', 'so:vv']), atual = `${g || 0}.${p || 0}${publica ? '.' + (w || 0) : ''}`;
   if (v === atual) return { v, igual: true };
   const L = papelDe(u) === 'dono' ? await turma() : null, lg = L ? (await banco(['LRANGE', 'so:log', 0, 299]))[0] : [];
-  const [e, m, us, vi, pr, ch, rp] = await banco(['HGETALL', 'so:escola'], ['HGETALL', 'so:p:' + u.id], ['HGETALL', 'so:usuarios'], ['HGETALL', 'so:vistos'], ['HGETALL', 'so:pres:' + real.pid], ['HGET', 'so:dias', diaMenos(0)], ['HGETALL', 'so:rep']), V = await votos(), VI = mapa(vi);
+  const [e, m, us, vi, pr, ch, rp] = await banco(['HGETALL', 'so:escola'], ['HGETALL', 'so:p:' + u.id], ['HGETALL', 'so:usuarios'], ['HGETALL', 'so:vistos'], ['HGETALL', 'so:pres:' + real.pid], ['HGETALL', 'so:dias'], ['HGETALL', 'so:rep']), V = await votos(), VI = mapa(vi);
   const adm = ehAdmin(u), U = Object.values(mapa(us)).filter(Boolean), escola = [];
   for (const r of Object.values(mapa(e))) {
     if (!r) continue;
@@ -245,7 +246,8 @@ async function dados(real, v, como) {
   if (publica) for (const r of escola) if (['aviso', 'enquete'].includes(r.tipo) && visivel(r) && (adm || r.autor === u.id)) viram[r.id] = U.filter(x => x.id !== r.autor && (VI[x.id] || []).includes(r.id)).length;
   return {
     reportes: publica ? await fila(rp, U, u) : undefined,
-    presenca: presencas(pr), chamadaHoje: !!ch,
+    presenca: presencas(pr), chamadaHoje: !!mapa(ch)[diaMenos(0)],
+    dias: Object.fromEntries(Object.entries(mapa(ch)).filter(([, x]) => x?.t === 'sem' || x?.t === 'parte').map(([k, x]) => [k, { t: x.t, q: x.q || 0, motivo: x.motivo || '' }])),
     enquetes, viram, pessoasTotal: U.length, vistos: VI[u.id] || [],
     v: atual, escola, pessoal: Object.values(mapa(m)).filter(Boolean), pessoas,
     eu: { id: u.id, nome: u.nome, papel: papelDe(u), cargo: u.cargo || '', trocar: !!u.trocar, testa: ehAdmin(real) },
@@ -405,10 +407,20 @@ const ComConta = {
     const L = await turma(), [us, f, ...P] = await banco(['HGETALL', 'so:usuarios'], ['HGET', 'so:dias', d], ...L.map(p => ['HMGET', 'so:pres:' + p.id, d, d + '#c'])), U = Object.values(mapa(us)).filter(Boolean);
     return { feita: ler(f), L: L.map((p, i) => { const c = U.find(y => y.pid === p.id), m = ler(P[i]?.[0]); return { p: p.id, nome: c?.nome || curto(p, L), conta: !!c, s: m?.s || '', n: m?.n || 0, c: ler(P[i]?.[1]) }; }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')) };
   },
+  /* tipo do dia: 'normal', 'parte' (teve só q aulas) ou 'sem' (não teve aula: ninguém leva falta e o dia não entra na conta) */
   async salvarChamada(u, x, res, req) {
     const q = finge(u, x.como), d = String(x.d || ''); diaDaChamada(q, d);
+    const t = ['sem', 'parte'].includes(x.t) ? x.t : 'normal', dia = { nome: u.nome, em: agora(), t, motivo: t === 'normal' ? '' : limpa(x.motivo).slice(0, 60) };
+    if (t === 'parte') { if (!Number.isInteger(x.q) || x.q < 1 || x.q > 11) throw new Falha(400, 'Diga quantas aulas teve.'); dia.q = x.q; }
+    if (t === 'sem') {
+      if (!dia.motivo) throw new Falha(400, 'Escolha o motivo.');
+      await freio('chamada:' + u.id, 60, 3600);
+      await banco(...await limpaDia(d), ['HSET', 'so:dias', d, JSON.stringify(dia)], ['INCR', 'so:v'], ['INCR', 'so:vv']);
+      const n = x.avisar && d === diaMenos(0) && (await banco(['HSETNX', 'so:avisados', 'semaula-' + d, agora()]))[0] ? await notifica(req, () => true, { t: 'Hoje não tem aula', b: `Motivo: ${dia.motivo}.`, id: 'chamada' }) : 0;
+      return { mudou: 1, n };
+    }
     const T = await turma(), M = new Map();
-    for (const y of Array.isArray(x.L) ? x.L.slice(0, 90) : []) if (T.some(p => p.id === y?.p)) M.set(y.p, marca(y));
+    for (const y of Array.isArray(x.L) ? x.L.slice(0, 90) : []) if (T.some(p => p.id === y?.p)) { const m = marca(y); if (dia.q && m.n > dia.q) throw new Falha(400, `Neste dia teve só ${dia.q} ${dia.q === 1 ? 'aula' : 'aulas'}. Confira quem chegou depois.`); M.set(y.p, m); }
     if (!M.size) throw new Falha(400, 'A chamada está vazia.');
     await freio('chamada:' + u.id, 60, 3600);
     const ids = [...M.keys()], antes = await banco(...ids.map(p => ['HMGET', 'so:pres:' + p, d, d + '#c'])), em = Date.now(), cmds = []; let mudou = 0;
@@ -420,13 +432,19 @@ const ComConta = {
       else if (mesma(c, n)) cmds.push(['HSET', 'so:pres:' + p, d + '#c', JSON.stringify({ ...c, r: 'aceito', por: u.nome })], ['HDEL', 'so:rep', p + ':' + d]);
       else cmds.push(['HSET', 'so:rep', p + ':' + d, JSON.stringify({ p, d, de: n, s: c.s, n: c.n, txt: c.txt, em: c.em })]);
     });
-    await banco(...cmds, ['HSET', 'so:dias', d, JSON.stringify({ nome: u.nome, em: agora() })], ['INCR', 'so:v']);
+    await banco(...cmds, ['HSET', 'so:dias', d, JSON.stringify(dia)], ['INCR', 'so:v']);
     let n = 0;
     if (d === diaMenos(0) && (await banco(['HSETNX', 'so:avisados', 'chamada-' + d, agora()]))[0]) {
       const [us] = await banco(['HGETALL', 'so:usuarios']), quem = {}; for (const y of Object.values(mapa(us))) if (y && M.has(y.pid)) quem[y.id] = comoEsta(M.get(y.pid));
       for (const t of new Set(Object.values(quem))) n += await notifica(req, o => quem[o.uid] === t, { t: 'Confira sua presença', b: `Hoje você está ${t}. Toque para confirmar ou reportar um erro.`, id: 'chamada' });
     }
     return { mudou, n };
+  },
+  /* apaga tudo daquele dia, como se a chamada nunca tivesse sido feita */
+  async apagarChamada(u, x) {
+    const q = finge(u, x.como), d = String(x.d || ''); if (!ehAdmin(q)) throw new Falha(403, 'Só a administração apaga uma chamada.'); diaDaChamada(q, d);
+    await banco(...await limpaDia(d), ['HDEL', 'so:dias', d], ['HDEL', 'so:avisados', 'chamada-' + d, 'semaula-' + d], ['INCR', 'so:v'], ['INCR', 'so:vv']);
+    return { ok: true };
   },
   /* a pessoa confirma a própria marcação ou reporta o que acha errado; a marcação só muda depois da análise */
   async responder(u, x, res, req) {
@@ -452,6 +470,7 @@ const ComConta = {
     if (!dataOk(d) || !/^\w{1,40}$/.test(p)) throw new Falha(400, 'Reporte inválido.');
     const [a] = await banco(['HGET', 'so:pres:' + p, d + '#c']), c = ler(a);
     if (c?.r !== 'analise') throw new Falha(409, 'Este reporte já foi analisado.');
+    const [dj] = await banco(['HGET', 'so:dias', d]), dd = ler(dj); if (x.ok && dd?.q && c.n > dd.q) throw new Falha(400, `Neste dia teve só ${dd.q} aulas, e o reporte fala da ${c.n}ª.`);
     if (c.em !== x.em) throw new Falha(409, 'A pessoa mudou o reporte. Confira de novo.');
     await banco(...(x.ok ? [['HSET', 'so:pres:' + p, d, JSON.stringify({ s: c.s, n: c.n || 0, em: Date.now() })]] : []), ['HSET', 'so:pres:' + p, d + '#c', JSON.stringify({ ...c, r: x.ok ? 'aceito' : 'nao', por: u.nome })], ['HDEL', 'so:rep', p + ':' + d], ['INCR', 'so:v']);
     const dono = Object.values(mapa((await banco(['HGETALL', 'so:usuarios']))[0])).find(y => y?.pid === p);
