@@ -121,6 +121,21 @@ main{padding:18px var(--lat) 60px}
 .estudar{display:grid;gap:12px;padding:18px;border-radius:22px;background:var(--suave)}.estudar h3{margin:0}.estudar ul{list-style:none;margin:0;padding:0}.estudar .lista>li{padding:9px 0}.estudar label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;font-weight:400;font-size:16px;cursor:pointer}.estudar input:checked+span{color:var(--fraco);text-decoration:line-through}.meta.estudo-l{flex-wrap:nowrap;gap:7px;align-items:flex-start}.estudo-l .ic{width:16px;height:16px;margin-top:3px}
 .escolhe-foto{position:relative;width:fit-content}.escolhe-foto input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}.escolhe-foto:focus-within{outline:3px solid light-dark(#3b7bf0,#fff);outline-offset:2px}
 
+/* contagem regressiva */
+.contagens{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}.contagens>*{display:grid;align-content:center;justify-items:start;gap:2px;min-height:96px;padding:16px 20px;border:0;border-radius:26px;background:var(--cartao);box-shadow:var(--sombra);color:var(--ink);text-align:left;text-decoration:none;font-weight:400}.contagens strong{font-size:34px;line-height:1.1;letter-spacing:-.02em}.contagens span{font-size:15px;color:var(--fraco)}.contagens .vaga{display:flex;align-items:center;gap:12px;background:none;box-shadow:none;border:1.5px dashed var(--linha)}
+.contagens.tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.contagens.tres>*{min-height:84px;padding:14px 16px}.contagens.tres strong{font-size:28px}
+.pres{margin-bottom:18px;align-items:flex-start}.pres .linha-ac{display:flex;margin-top:10px}.pres .linha-ac>*{padding-inline:15px}.pres div{gap:3px}
+/* chamada */
+.ch-topo{display:grid;gap:10px;margin-bottom:16px}.ch-soma{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}.ch-soma b{font-size:20px}.ch-soma b:not(:first-child){margin-left:14px}.ch-aviso{padding:10px 14px;border-radius:16px;background:#ffd257;color:#1b1e26;font-weight:600}
+.chamada{list-style:none;margin:0;display:grid}.chamada li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:12px 0;border-top:1px solid var(--linha)}.chamada li:first-child{border-top:0}.ch-n{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.ch-n b{flex-basis:100%;overflow-wrap:anywhere}.ch-n small{display:flex;align-items:center;gap:5px;color:var(--fraco);font-size:14px}.ch-n small .ic{width:15px;height:15px}.ch-n .diz{color:var(--ink);font-weight:600}
+.ch-b{display:flex;gap:4px;padding:4px;border-radius:24px;background:var(--suave)}.ch-b button{border:0;background:none;min-height:44px;padding:0 14px;border-radius:20px}.ch-b button[aria-pressed=true]{font-weight:600}.ch-b .s-p[aria-pressed=true]{background:light-dark(#1d6b3a,#9fe0b5);color:light-dark(#fff,#0d2415)}.ch-b .s-a[aria-pressed=true]{background:#ffd257;color:#1b1e26}.ch-b .s-f[aria-pressed=true]{background:light-dark(#b3202c,#ffa3a3);color:light-dark(#fff,#330c0c)}
+.ch-h{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-weight:400}.ch-h select{width:auto}.ch-salva{position:sticky;bottom:18px;z-index:3;display:grid;margin:14px 0}.ch-salva .pri{min-height:52px;box-shadow:var(--sombra)}
+.escolhas{border:0;margin:0;padding:0;display:grid;gap:8px}.escolhas input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--azul-txt)}.escolhas .caixa{align-items:center}
+.reportes{margin-bottom:16px;border:2px solid #ffd257}.reportes ul{list-style:none;margin:10px 0 0;padding:0;display:grid}.reportes li{display:grid;gap:6px;padding:14px 0;border-top:1px solid var(--linha)}.reportes li:last-child{padding-bottom:0}.cita{padding:10px 14px;border-radius:16px;background:var(--suave);overflow-wrap:anywhere}
+.estima{display:grid;gap:12px}.grande{font-size:17px}.grande strong{font-size:40px;line-height:1;letter-spacing:-.02em}.grande span{float:right;font-size:22px;font-weight:600;line-height:40px}.nota-est{padding:12px 14px;border-radius:16px;background:var(--suave);font-size:14px}
+/* montar horário */
+#hor{display:grid;gap:14px}.hor-l{display:grid;gap:10px}.hor-l label{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:12px;font-weight:400}.hor-l small{display:block;color:var(--fraco);font-size:13px}.so-dia{font-size:14px;margin:-2px 0 10px}.aulas .novo{display:inline-block;margin-top:3px}
+
 /* listas */
 .lista{list-style:none;margin:0;padding:0}.lista>li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--linha)}.lista>li:last-child{border:0}
 .lista .txt{flex:1;display:grid;gap:4px}
@@ -236,6 +251,7 @@ body.porta #papel,body.porta #lado,body.porta #baixo{display:none!important}body
 }
 @media(min-width:700px){.manchete:has(img){grid-template-columns:1.1fr 1fr}}
 @media(max-width:699px){
+  .contagens{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.contagens>*{padding:14px 16px}.contagens>:only-child{grid-column:1/-1}.chamada li{grid-template-columns:minmax(0,1fr)}.ch-b button{flex:1}.ch-salva{bottom:92px}
   .manchete-f{height:auto;aspect-ratio:16/9;min-height:0;max-height:none}.manchete>div{padding:16px 18px 18px}.manchete h2{font-size:20px}
   .portas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.portas a{padding:16px}
   .par{grid-template-columns:minmax(0,1fr)}.b-equipe{order:3}
@@ -296,7 +312,7 @@ body.porta #papel,body.porta #lado,body.porta #baixo{display:none!important}body
   <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h3M11 12h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/><circle cx="9" cy="12" r="2"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-soma" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-turma" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3.500 3.500 0 010 6M17.500 14.500c2.300.7 3.500 2.600 3.500 5.500"/></symbol>
+  <symbol id="i-chamada" viewBox="0 0 24 24"><path d="M9 4.5h6M8 6H6.5A1.5 1.5 0 0 0 5 7.5v11A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500v-11A1.500 1.500 0 0 0 17.500 6H16M9 3h6v4H9zM8.500 13.500l2.300 2.300 4.700-4.800"/></symbol><symbol id="i-turma" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3.500 3.500 0 010 6M17.500 14.500c2.300.7 3.500 2.600 3.500 5.500"/></symbol>
   <symbol id="i-d-mat" viewBox="0 0 24 24"><path d="M5 7h5M7.500 4.500v5M14 7h5M5.500 15l4 4M9.500 15l-4 4M14 15.500h5M14 18.500h5"/></symbol>
   <symbol id="i-d-por" viewBox="0 0 24 24"><path d="M3 18L8 6l5 12M4.700 14h6.600"/><circle cx="17.500" cy="15" r="3"/><path d="M20.500 12v6"/></symbol>
   <symbol id="i-d-his" viewBox="0 0 24 24"><path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16M5 17h14"/></symbol>
@@ -352,7 +368,9 @@ const FERIADOS = {
 const feriado = s => FERIADOS[s.slice(5)];
 const fimDe = r => r.fim || r.data;
 const SEM_AULA = ['feriado', 'ferias', 'folga'];
+const LETIVO = ['2027-02-02', '2027-12-16']; // primeiro e último dia com aula, pelo calendário da SEDU
 const diaLetivo = s => {
+  if (s < LETIVO[0] || s > LETIVO[1]) return false;
   const w = deIso(s).getDay();
   return w > 0 && w < 6 && !feriado(s) && !Repo.tudo().some(r => r.tipo === 'evento' && r.status === 'oficial' && (SEM_AULA.includes(r.categoria) || r.aula === 'nao') && r.data <= s && fimDe(r) >= s);
 };
@@ -360,7 +378,7 @@ const diaLetivo = s => {
 /* ---------- conta: no site publicado, vem do servidor (api/app.js) ---------- */
 const SITE = true; // o arquivo do site é montado com true
 const NA_WEB = SITE && /^https?:$/.test(location.protocol);
-const Conta = { eu: null, dentro: false, como: '', log: [], equipe: {}, contas: [], lista: [], pessoas: {}, vistos: new Set(), viram: {}, total: 0, enquetes: {}, estado: 'abrindo' };
+const Conta = { eu: null, dentro: false, como: '', log: [], equipe: {}, contas: [], lista: [], pessoas: {}, vistos: new Set(), viram: {}, total: 0, enquetes: {}, presenca: [], reportes: [], chamadaHoje: false, versao: '', estado: 'abrindo' };
 const fotoUrl = id => '/api/app?foto=' + id;
 async function api(acao, x) {
   let r, j;
@@ -576,7 +594,7 @@ const Repo = (() => {
         const x = await api('', forcar ? '' : versao);
         Conta.estado = 'ok';
         if (x.igual) return;
-        versao = x.v; Conta.eu = x.eu; Conta.equipe = x.equipe; Conta.contas = x.contas || []; Conta.lista = x.lista || []; Conta.log = x.log || []; Conta.pessoas = x.pessoas; Conta.vistos = new Set([...Conta.vistos, ...x.vistos]); Conta.viram = x.viram; Conta.total = x.pessoasTotal; Conta.enquetes = x.enquetes;
+        versao = Conta.versao = x.v; Conta.eu = x.eu; Conta.presenca = x.presenca; Conta.reportes = x.reportes || []; Conta.chamadaHoje = x.chamadaHoje; Conta.equipe = x.equipe; Conta.contas = x.contas || []; Conta.lista = x.lista || []; Conta.log = x.log || []; Conta.pessoas = x.pessoas; Conta.vistos = new Set([...Conta.vistos, ...x.vistos]); Conta.viram = x.viram; Conta.total = x.pessoasTotal; Conta.enquetes = x.enquetes;
         const n = new Map([...x.escola, ...x.pessoal].map(r => [r.id, r]));
         for (const id of pend) n.set(id, mudou.get(id));
         mudou = n; modo = 'site'; avisa();
@@ -585,7 +603,7 @@ const Repo = (() => {
       }
     })().finally(() => { puxando = null; });
   }
-  function saiu() { versao = ''; mudou = new Map(); pend = new Set(); Conta.eu = null; Conta.vistos = new Set(); Conta.enquetes = {}; Conta.dentro = false; Conta.como = ''; Conta.contas = []; Conta.log = []; Conta.estado = 'porta'; avisa(); }
+  function saiu() { versao = ''; mudou = new Map(); pend = new Set(); Conta.eu = null; Conta.vistos = new Set(); Conta.enquetes = {}; Conta.presenca = []; Conta.dentro = false; Conta.como = ''; Conta.contas = []; Conta.log = []; Conta.estado = 'porta'; avisa(); }
   async function enviarSite() {
     if (enviando || !Conta.eu) return;
     enviando = true;
@@ -732,6 +750,7 @@ const NOMES = { aviso: 'aviso', enquete: 'enquete', evento: 'data', material: 'm
 const FEM = ['evento', 'enquete', 'tarefa', 'nota', 'meta', 'disciplina', 'turma', 'categoria'];
 const corEv = r => cor(r.disciplina ? Repo.get(r.disciplina)?.cor : CORCAT[r.categoria]);
 const noDia = (r, d) => r.data <= d && fimDe(r) >= d;
+const formaturaEv = () => { const g = Repo.get(eu.turma)?.formatura; return g ? [{ id: '', tipo: 'evento', titulo: 'Formatura', categoria: 'evento', data: g, status: 'oficial', nacional: true }] : []; };
 const feriados = (de, ate) => { const s = []; for (let d = de; d <= ate; d = somaDias(d, 1)) if (feriado(d) && !lista('evento', r => r.categoria === 'feriado' && noDia(r, d)).length) s.push({ id: '', tipo: 'evento', titulo: feriado(d), categoria: 'feriado', data: d, status: 'oficial', nacional: true }); return s; };
 
 /* ---------- textos de data ---------- */
@@ -790,10 +809,37 @@ const opTurma = () => lista('turma').sort((a, b) => a.nome.localeCompare(b.nome)
 const opOrigem = [['oficial', 'Oficial'], ['aluno', 'Enviado pela turma'], ['revisao', 'Aguardando revisão']];
 const contem = (r, ...c) => !F.q || normal([r.titulo, ...c].join(' ')).includes(normal(F.q));
 
+/* quem cuida da turma: líder, vice-líder e administradores */
+const cuidaTurma = () => eu.papel !== 'aluno';
+/* horário da semana, e a mudança de um dia só, que vale mais que ele */
+const horSemana = (turma, dia) => Repo.tudo().find(r => r.tipo === 'horario' && r.turma === turma && r.dia === dia);
+const horDia = (turma, data) => Repo.tudo().find(r => r.tipo === 'horario' && r.turma === turma && r.data === data);
+const horDe = (turma, data) => horDia(turma, data) || horSemana(turma, deIso(data).getDay());
+const temHorario = turma => Repo.tudo().some(r => r.tipo === 'horario' && r.turma === turma && r.dia && r.aulas.some(Boolean));
+const profDe = d => d ? Repo.tudo().find(r => r.tipo === 'horario' && r.prof)?.prof[d.id] ?? d.professor ?? '' : '';
+const faltam = dt => Math.round((deIso(dt) - deIso(hoje())) / 864e5);
+/* chamada: o que a própria pessoa ainda precisa confirmar */
+const PRES = { p: 'Presente', a: 'Atraso', f: 'Falta' };
+const presTxt = x => PRES[x.s] + (x.s === 'a' ? `, chegou na ${x.n || 1}ª aula` : '');
+const falta1 = x => x.d >= somaDias(hoje(), -7) && !x.c;
+const opAula = n => inicios(Repo.get(eu.turma)).map((hr, i) => h`<option value="${i + 1}" ${(n || 1) === i + 1 && h`selected`}>${i + 1}ª aula, ${hr}</option>`);
+const paraConfirmar = () => NA_WEB && !Conta.como ? Conta.presenca.filter(falta1).sort((a, b) => a.d < b.d ? 1 : -1) : [];
+/* dia de semana com aula, pelo calendário */
+const temAula = diaLetivo;
+/* contagem regressiva: férias pelo calendário, formatura pela data que a administração escolheu */
+function contagens() {
+  const f = eventos(r => r.categoria === 'ferias' && publicado(r) && fimDe(r) >= hoje())[0], g = Repo.get(eu.turma)?.formatura, adm = Regras.administrar(eu), L = [];
+  if (f) L.push(f.data > hoje() ? [faltam(f.data), 'para as férias', '#calendario'] : [faltam(fimDe(f)) + 1, 'de férias pela frente', '#calendario']);
+  if (g && g >= hoje()) L.push([faltam(g), 'para a formatura', '']);
+  const num = ([n, q]) => n === 0 ? h`<strong>É hoje!</strong><span>${maius(q.replace(/^para (as?|os?) /, ''))}</span>` : h`<strong>${n}</strong><span>${n === 1 ? 'dia' : 'dias'} ${q}</span>`;
+  return (L.length > 0 || adm) && h`<div class="contagens">${L.map(x => x[2] ? h`<a href="${x[2]}">${num(x)}</a>` : adm ? h`<button data-ac="formatura" aria-label="Mudar a data da formatura, faltam ${x[0]} dias">${num(x)}</button>` : h`<div>${num(x)}</div>`)}${adm && !(g && g >= hoje()) && h`<button data-ac="formatura" class="vaga">${ic('soma')}<span>Definir a data da formatura</span></button>`}</div>`;
+}
+const cartaoPres = x => h`<section class="proximo pres"><span class="bola">${ic('chamada')}</span><div><small>Chamada ${x.d === hoje() ? 'de hoje' : `de ${curta(x.d)}`}</small><b>Você está como ${presTxt(x).toLowerCase()}. </b><div class="linha-ac"><button class="pri" data-ac="confirmaPres" data-d="${x.d}">Está certo</button><button data-ac="reporta" data-d="${x.d}">Reportar erro</button></div></div></section>`;
+
 /* aulas de uma turma em uma data */
 const aulasDe = (turma, data) => {
   if (!diaLetivo(data)) return [];
-  const g = Repo.tudo().find(r => r.tipo === 'horario' && r.turma === turma && r.dia === deIso(data).getDay());
+  const g = horDe(turma, data);
   const t = Repo.get(turma), hs = inicios(t);
   return g ? hs.map((ini, i) => ({ d: g.aulas[i], ini, fim: fimDaAula(t, i) })).filter(a => a.d && Repo.get(a.d)) : [];
 };
@@ -823,15 +869,16 @@ const Telas = {
       const abertas = lista('tarefa', t => !t.feita);
       const E = evs[0];
       const { lider, vice } = Conta.equipe;
-      const passos = Regras.administrar(eu) ? [...(eu.dono ? [['Coloque a lista da turma', Conta.lista.length > 1, 'painel', 'lista', 'Só quem está nela consegue criar conta.']] : []), ['Monte o horário da semana', lista('horario').length > 0, 'ir', 'horarios', 'Assim a tela inicial mostra a próxima aula.'], ...(eu.dono ? [['Escolha o líder e o vice-líder', !!(lider && vice), 'painel', 'funcoes', 'Eles ajudam a publicar para a turma.']] : [])] : [];
+      const passos = Regras.administrar(eu) ? [...(eu.dono ? [['Coloque a lista da turma', Conta.lista.length > 1, 'painel', 'lista', 'Só quem está nela consegue criar conta.']] : []), ['Monte o horário da semana', temHorario(eu.turma), 'ir', 'horarios', 'Assim a tela inicial mostra a próxima aula.'], ...(eu.dono ? [['Escolha o líder e o vice-líder', !!(lider && vice), 'painel', 'funcoes', 'Eles ajudam a publicar para a turma.']] : [])] : [];
       const passo = passos.find(p => !p[1]), novos = avisosAtivos().filter(ehNovo).length, votar = paraVotar().length, provas = sete('prova') + sete('trabalho');
-      const heroi = prox ? { h: '#horarios', t: ja ? 'Aula de agora' : 'Sua próxima aula', n: prox.ini, p: maius(dataLonga(dia)), b: `${D.nome}${D.professor ? `, ${D.professor}` : ''}`, i: 'livros' }
+      const heroi = prox ? { h: '#horarios', t: ja ? 'Aula de agora' : 'Sua próxima aula', n: prox.ini, p: maius(dataLonga(dia)), b: `${D.nome}${profDe(D) ? `, ${profDe(D)}` : ''}`, i: 'livros' }
         : E ? { h: '#calendario', t: noDia(E, hoje()) ? 'Acontecendo agora' : 'Próxima data', n: fmt(E.data, { day: 'numeric', month: 'short' }).replace(' de ', ' ').replace('.', ''), p: maius(quando(E)), b: E.titulo, i: desenhoDe(E) }
         : { h: '#calendario', t: 'Tudo pronto para começar', n: 'Em branco', p: 'Coloque a primeira data no calendário.', b: '', i: 'livros' };
       const porta1 = (href, i, t, d, n) => h`<a href="#${href}"><span class="bola">${ic(i)}</span><b>${t}</b><small>${d}</small>${n > 0 && h`<span class="conta">${n}</span>`}</a>`;
       const fixa = avisosAtivos().filter(r => publicado(r) && r.fixado).sort((a, b) => b.ts - a.ts)[0];
       return h`${fixa && h`<article class="manchete">${fotoDe(fixa, 'manchete-f')}<div><span class="meta"><b>Em destaque</b>${ehNovo(fixa) && h`<span class="novo">Novo</span>`}</span><h2>${abre(fixa)}</h2><p>${fixa.corpo}</p></div></article>`}
-        ${convitePush()}<a class="heroi" href="${heroi.h}"><div><span>${heroi.t}</span><strong>${heroi.n}</strong><p>${heroi.p}</p><p><b>${heroi.b}</b></p></div>${il(heroi.i)}</a>
+        ${paraConfirmar().slice(0, 1).map(cartaoPres)}${Conta.reportes.length > 0 && cuidaTurma() && h`<section class="proximo pres"><span class="bola">${ic('chamada')}</span><div><small>Chamada</small><b>${Conta.reportes.length === 1 ? '1 reporte para analisar' : `${Conta.reportes.length} reportes para analisar`}</b><div class="linha-ac"><a class="bt pri" href="#chamada">Analisar</a></div></div></section>`}${NA_WEB && eu.papel === 'representante' && !Conta.chamadaHoje && temAula(hoje()) && h`<section class="proximo pres"><span class="bola">${ic('chamada')}</span><div><small>Hoje tem aula</small><b>A chamada ainda não foi feita</b><div class="linha-ac"><a class="bt pri" href="#chamada">Fazer a chamada</a></div></div></section>`}${convitePush()}<a class="heroi" href="${heroi.h}"><div><span>${heroi.t}</span><strong>${heroi.n}</strong><p>${heroi.p}</p><p><b>${heroi.b}</b></p></div>${il(heroi.i)}</a>
+        ${contagens()}
         ${passo && h`<section class="passos proximo"><span class="bola">${ic('seta')}</span><div><small>Próximo passo</small><button class="abre" data-ac="${passo[2]}" data-tipo="${passo[3]}" data-k="${passo[3]}">${passo[0]}</button><p>${passo[4]}</p></div></section>`}
         <h2 class="pergunta">O que você quer ver?</h2>
         <nav class="portas" aria-label="Atalhos">${porta1('calendario', 'calendario', 'Calendário', 'Férias, feriados e datas')}${porta1('horarios', 'horarios', 'Horário', 'As aulas da semana')}${porta1('mural', 'mural', 'Avisos', [novos && (novos === 1 ? '1 novo' : `${novos} novos`), votar && (votar === 1 ? '1 enquete para votar' : `${votar} enquetes para votar`)].filter(Boolean).join(', ') || 'Recados da turma', novos + votar)}${porta1('avaliacoes', 'avaliacoes', 'Provas e entregas', provas ? 'Nos próximos 7 dias' : 'Nada nos próximos 7 dias', provas)}${porta1('materiais', 'materiais', 'Materiais', 'Separados por matéria')}${porta1('espaco', 'espaco', 'Meu espaço', abertas.length ? (abertas.length === 1 ? '1 tarefa aberta' : `${abertas.length} tarefas abertas`) : 'Suas tarefas e notas', abertas.length)}</nav>`;
@@ -844,7 +891,7 @@ const Telas = {
       const n = Math.ceil((ini.getDay() + new Date(a, m, 0).getDate()) / 7) * 7, ate = somaDias(de, n - 1), V = F.ver || 'tudo';
       const semAula = r => publicado(r) && (SEM_AULA.includes(r.categoria) || r.aula === 'nao');
       const grupo = r => r.tipo === 'tarefa' ? 'tarefa' : semAula(r) ? 'sem' : ['prova', 'trabalho', 'externa', 'recuperacao'].includes(r.categoria) ? 'prova' : r.categoria === 'comemorativa' ? 'com' : 'escola';
-      const evs = [...feriados(de, ate), ...eventos(), ...lista('tarefa', t => t.prazo && !t.feita).map(t => ({ ...t, data: t.prazo }))].filter(r => V === 'tudo' ? grupo(r) !== 'com' : grupo(r) === V);
+      const evs = [...feriados(de, ate), ...formaturaEv(), ...eventos(), ...lista('tarefa', t => t.prazo && !t.feita).map(t => ({ ...t, data: t.prazo }))].filter(r => V === 'tudo' ? grupo(r) !== 'com' : grupo(r) === V);
       const doDia = d => evs.filter(r => noDia(r, d)).sort((a, b) => pesoEv(a) - pesoEv(b) || porData(a, b));
       const dias = Array.from({ length: n }, (_, i) => { const d = somaDias(de, i), x = doDia(d); return { d, x, fer: x.some(r => r.categoria === 'ferias' && semAula(r)), sem: x.some(r => grupo(r) === 'sem'), g: [...new Set(x.map(grupo))].filter(g => g !== 'sem') }; });
       const doMes = dias.filter(y => y.d.slice(0, 7) === F.mes), tem = f => doMes.some(f), nomeMes = ini.toLocaleDateString('pt-BR', { month: 'long' });
@@ -860,17 +907,28 @@ const Telas = {
     } },
 
   horarios: {
-    topo: () => cab('Horário', 'da semana', '', { busca: 'Matéria ou professor', filtros: !umaTurma() && h`${seletor('serie', 'Série', [...new Set(lista('turma').map(t => t.serie).filter(Boolean))].sort().map(s => [s, s]), 'Todas')}${seletor('turno', 'Turno', TURNOS.map(t => [t, t]), 'Todos')}` }),
+    topo: () => cab('Horário', 'da semana', '', { bt: cuidaTurma() && h`<button class="pri" data-ac="horario">${temHorario(F.turma || eu.turma) ? 'Mudar horário' : 'Montar horário'}</button>`, busca: temHorario(eu.turma) && 'Matéria ou professor', filtros: !umaTurma() && h`${seletor('serie', 'Série', [...new Set(lista('turma').map(t => t.serie).filter(Boolean))].sort().map(s => [s, s]), 'Todas')}${seletor('turno', 'Turno', TURNOS.map(t => [t, t]), 'Todos')}` }),
     corpo() {
       const ts = lista('turma', t => (!F.serie || t.serie === F.serie) && (!F.turno || t.turno === F.turno)).sort((a, b) => a.nome.localeCompare(b.nome));
       if (!ts.length) return lista('turma').length ? vazio('Nenhuma turma com esses filtros', 'Mude a série ou o turno.') : vazio('Nenhuma turma cadastrada', 'Cadastre a turma com os horários de início das aulas e depois monte a semana.', Regras.administrar(eu) && novo('turma', 'Nova turma'));
       const t = ts.find(x => x.id === (F.turma || eu.turma)) || ts[0], hs = inicios(t), w = new Date().getDay(), sel = +F.diaS || (w > 0 && w < 6 ? w : 1), rec = recreio(t);
-      if (!Repo.tudo().some(r => r.tipo === 'horario' && r.turma === t.id) && !Regras.administrar(eu)) return h`${vazio('O horário ainda não saiu', 'Quando sair, as matérias de cada dia aparecem aqui.')}<section class="bloco" style="margin-top:16px"><h2>Horas das aulas</h2><ol class="aulas" style="margin-top:10px">${hs.flatMap((hr, k) => [rec && k > 0 && hs[k - 1] < rec[0] && hr >= rec[1] && h`<li><div><b>Recreio</b></div><time>${rec.join(' às ')}</time></li>`, h`<li><div><b>${k + 1}ª aula</b></div><time>${hr} às ${fimDaAula(t, k)}</time></li>`])}</ol></section>`;
+      if (!temHorario(t.id)) return h`${vazio('O horário ainda não saiu', cuidaTurma() ? 'Toque em Montar horário e escolha as matérias de cada dia.' : 'Quando sair, as matérias de cada dia aparecem aqui.')}<section class="bloco" style="margin-top:16px"><h2>Horas das aulas</h2><ol class="aulas" style="margin-top:10px">${hs.flatMap((hr, k) => [rec && k > 0 && hs[k - 1] < rec[0] && hr >= rec[1] && h`<li><div><b>Recreio</b></div><time>${rec.join(' às ')}</time></li>`, h`<li><div><b>${k + 1}ª aula</b></div><time>${hr} às ${fimDaAula(t, k)}</time></li>`])}</ol></section>`;
       return h`<div class="abas" ${umaTurma() && h`hidden`}>${ts.map(x => h`<button data-ac="turma" data-id="${x.id}" aria-pressed="${x === t ? 'true' : 'false'}">${x.nome}</button>`)}</div>
         <div class="abas dias-p">${['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].map((n, i) => h`<button data-ac="diaS" data-n="${i + 1}" aria-pressed="${i + 1 === sel ? 'true' : 'false'}">${n}</button>`)}</div>
-        <div class="dias">${['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'].map((nm, i) => { const g = Repo.tudo().find(r => r.tipo === 'horario' && r.turma === t.id && r.dia === i + 1);
-          return h`<section class="bloco ${i + 1 === sel ? 'sel' : ''} ${i + 1 === w ? 'eh-hoje' : ''}"><h3>${nm}</h3><ol class="aulas">${hs.map((hr, k) => { const d = g && Repo.get(g.aulas[k]); const fora = F.q && !normal(`${d?.nome} ${d?.professor}`).includes(normal(F.q));
-            return h`<li ${fora && h`style="opacity:.25"`}>${bola(d?.id)}<div><b>${d?.nome || 'A definir'}</b><small>${d?.professor || `até ${fimDaAula(t, k)}`}</small></div><time>${hr}</time></li>`; })}</ol>${Regras.administrar(eu) && h`<button class="limpo" data-ac="horario" data-turma="${t.id}" data-dia="${i + 1}">Editar ${nm.toLowerCase()}</button>`}</section>`; })}</div>${recreio(t) && h`<p class="dica" style="margin-top:14px">${t.nome}${t.curso && `, ${t.curso}`}. Recreio das ${recreio(t).join(' às ')}.</p>`}`;
+        <div class="dias">${['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'].map((nm, i) => { const dt = somaDias(hoje(), (w === 0 ? 1 : w === 6 ? 2 : 1 - w) + i), so = horDia(t.id, dt), n = horSemana(t.id, i + 1), g = so || n;
+          return h`<section class="bloco ${i + 1 === sel ? 'sel' : ''} ${i + 1 === w ? 'eh-hoje' : ''}"><h3>${nm}</h3>${so && h`<p class="so-dia"><span class="novo">Mudou</span> Só em ${curta(dt)}</p>`}${!so && !n?.aulas.some(Boolean) ? h`<p class="dica">Ainda não colocado.</p>` : h`<ol class="aulas">${hs.map((hr, k) => { const d = g && Repo.get(g.aulas[k]), pr = profDe(d), fora = F.q && !normal(`${d?.nome} ${pr}`).includes(normal(F.q));
+            const nova = so ? (so.aulas[k] || '') !== (n?.aulas[k] || '') : n?.mudou?.[k] >= somaDias(hoje(), -7);
+            return h`<li ${fora && h`style="opacity:.25"`}>${bola(d?.id)}<div><b>${d?.nome || 'Sem aula'}</b><small>${pr || `até ${fimDaAula(t, k)}`}</small>${nova && !so && h`<span class="novo">Mudou</span>`}</div><time>${hr}</time></li>`; })}</ol>`}${cuidaTurma() && h`<button class="limpo" data-ac="horario" data-dia="${i + 1}">Mudar ${nm.toLowerCase()}</button>`}</section>`; })}</div>
+        ${(L => L.length > 0 && h`<section class="bloco" style="margin-top:16px"><h2>Mudanças marcadas</h2><ul class="lista curta">${L.map(r => h`<li><div class="txt">${cuidaTurma() ? h`<button class="abre" data-ac="horario" data-data="${r.data}">${maius(dataLonga(r.data))}</button>` : h`<b>${maius(dataLonga(r.data))}</b>`}<span class="meta">${r.aulas.map(a => a ? nomeDe(a) : 'Sem aula').join(', ')}</span></div></li>`)}</ul></section>`)(Repo.tudo().filter(r => r.tipo === 'horario' && r.turma === t.id && r.data > hoje()).sort(porData))}
+        <p class="dica" style="margin-top:14px">${recreio(t) && `Recreio das ${recreio(t).join(' às ')}. `}${(x => x && `Atualizado ${distancia(x.slice(0, 10))}, às ${x.slice(11, 16)}.`)(Repo.tudo().filter(r => r.tipo === 'horario' && r.turma === t.id).map(r => r.atualizadoEm).sort().at(-1))}</p>`;
+    } },
+
+  chamada: {
+    topo: () => cab('Chamada', 'da turma', ''),
+    corpo() {
+      const faz = cuidaTurma(), aba = faz ? F.chamada || 'fazer' : 'minha';
+      const abas = faz && !Conta.como && h`<div class="abas">${[['fazer', 'Fazer a chamada'], ['minha', 'Minha presença']].map(([k, n]) => h`<button data-ac="verChamada" data-k="${k}" aria-pressed="${k === aba ? 'true' : 'false'}">${n}</button>`)}</div>`;
+      return h`${abas}${aba === 'minha' ? minhaPresenca() : folhaChamada()}`;
     } },
 
   mural: {
@@ -954,7 +1012,7 @@ const Telas = {
 
   cadastros: { admin: true,
     topo: () => cab('Cadastros', 'da escola', 'Matérias, horários das aulas e categorias do mural.'),
-    corpo: () => [['disciplina', 'Disciplinas', 'Nova disciplina', r => r.professor], ['turma', 'Turma', 'Nova turma', r => [r.serie, r.curso, r.turno, `${inicios(r).length} aulas por dia`, `${inicios(r)[0]} às ${fimAula(inicios(r).at(-1), r.duracao)}`].filter(Boolean).join(', ')], ['categoria', 'Categorias do mural', 'Nova categoria', () => '']].map(([t, n, b, x]) =>
+    corpo: () => [['disciplina', 'Disciplinas', 'Nova disciplina', r => profDe(r)], ['turma', 'Turma', 'Nova turma', r => [r.serie, r.curso, r.turno, `${inicios(r).length} aulas por dia`, `${inicios(r)[0]} às ${fimAula(inicios(r).at(-1), r.duracao)}`].filter(Boolean).join(', ')], ['categoria', 'Categorias do mural', 'Nova categoria', () => '']].map(([t, n, b, x]) =>
       h`<section class="sec bloco"><div class="linha-ac" style="justify-content:space-between"><h2>${n}</h2><div class="linha-ac">${!(t === 'turma' && lista('turma').length) && novo(t, b)}</div></div>${!lista(t).length && h`<p class="dica">Nada cadastrado ainda.</p>`}<ul class="lista">${lista(t).sort((a, c) => a.nome.localeCompare(c.nome)).map(r => h`<li>${t === 'disciplina' && h`<span style="width:26px;height:26px;border-radius:7px;background:${cor(r.cor)}"></span>`}<div class="txt"><b>${r.nome}</b><span class="meta">${x(r)}</span></div><button data-ac="editar" data-id="${r.id}" aria-label="Editar ${r.nome}">Editar</button><button class="icone limpo" data-ac="apagar" data-id="${r.id}" aria-label="Apagar ${r.nome}">${ic('x')}</button></li>`)}</ul></section>`) },
 
   equipe: { admin: true, dono: true,
@@ -1025,9 +1083,9 @@ function responder(q) {
 }
 
 /* ---------- desenhar ---------- */
-const MENU = [['inicio', 'Início'], ['calendario', 'Calendário'], ['horarios', 'Horário'], ['mural', 'Avisos'], ['avaliacoes', 'Provas e entregas'], ['materiais', 'Materiais'], ['espaco', 'Meu espaço'], ['equipe', 'Painel'], ['revisao', 'Revisão'], ['cadastros', 'Cadastros'], ['aparencia', 'Aparência'], ['dados', 'Seus dados']];
-const podeAbrir = r => !(Telas[r].admin && !Regras.administrar(eu)) && !(Telas[r].dono && !eu.dono);
-const GRUPOS = [['', ['inicio', 'calendario', 'horarios', 'mural']], ['Estudo', ['avaliacoes', 'materiais', 'espaco']], ['Administração', ['equipe', 'revisao', 'cadastros']], ['Ajustes', ['aparencia', 'dados']]];
+const MENU = [['inicio', 'Início'], ['calendario', 'Calendário'], ['horarios', 'Horário'], ['chamada', 'Chamada'], ['mural', 'Avisos'], ['avaliacoes', 'Provas e entregas'], ['materiais', 'Materiais'], ['espaco', 'Meu espaço'], ['equipe', 'Painel'], ['revisao', 'Revisão'], ['cadastros', 'Cadastros'], ['aparencia', 'Aparência'], ['dados', 'Seus dados']];
+const podeAbrir = r => (r !== 'chamada' || NA_WEB) && !(Telas[r].admin && !Regras.administrar(eu)) && !(Telas[r].dono && !eu.dono);
+const GRUPOS = [['', ['inicio', 'calendario', 'horarios', 'chamada', 'mural']], ['Estudo', ['avaliacoes', 'materiais', 'espaco']], ['Administração', ['equipe', 'revisao', 'cadastros']], ['Ajustes', ['aparencia', 'dados']]];
 const emGrupos = f => GRUPOS.map(([t, R]) => [t, menu().filter(([r]) => R.includes(r))]).filter(([, L]) => L.length).map(([t, L]) => f(t, L));
 const menu = () => MENU.filter(([r]) => podeAbrir(r));
 const itemMenu = ([r, n], conta) => h`<a href="#${r}" ${r === rota && h`aria-current="page"`}>${ic(r)}<span>${n}</span>${conta && r === 'revisao' && (c => c > 0 && h`<span class="conta">${c}</span>`)(pendencias().rev.length + pendencias().sin.length)}</a>`;
@@ -1051,6 +1109,7 @@ function irPara() {
   /* endereço que vem da notificação: abre a tela certa e o item */
   const verId = /^ver-([\w-]{1,90})$/.exec(r)?.[1], item = verId && Repo.get(verId);
   if (verId) r = item?.tipo === 'evento' ? (['prova', 'trabalho'].includes(item.categoria) ? 'avaliacoes' : 'calendario') : item?.tipo === 'material' ? 'materiais' : 'mural';
+  const tela = verId && ['chamada', 'horarios'].includes(verId); if (tela) r = verId;
   if (r === 'conteudo' || (NA_WEB && !Conta.dentro)) return;
   const nova = Telas[r] && podeAbrir(r) ? r : 'inicio';
   if (nova !== rota) { const q = nova === 'busca' ? F.q : ''; zeraFiltros(); F.q = q; }
@@ -1058,7 +1117,7 @@ function irPara() {
   if (item?.tipo === 'enquete') F.mural = 'enquete';
   rota = nova; if (jan.open && !form) jan.close();
   desenha(true);
-  if (verId && !form) detalhe(verId);
+  if (verId && !tela && !form) detalhe(verId);
 }
 
 /* ---------- janela e recados ---------- */
@@ -1129,7 +1188,7 @@ const Campos = {
   nota: () => [{ k: 'titulo', r: 'Título', o: 1 }, { k: 'texto', r: 'Nota', t: 'area' }, { k: 'disciplina', r: 'Disciplina', t: 'sel', op: op(opDisc(), 'Nenhuma') }],
   lembrete: () => [{ k: 'titulo', r: 'Lembrar de', o: 1 }, { k: 'data', r: 'Data', t: 'date', o: 1 }, { k: 'hora', r: 'Hora', t: 'time' }],
   meta: () => [{ k: 'titulo', r: 'Meta', o: 1 }, { k: 'alvo', r: 'Quanto quero alcançar', t: 'number', o: 1 }, { k: 'unidade', r: 'Unidade', d: 'Por exemplo: exercícios, páginas, horas.' }],
-  disciplina: () => [{ k: 'nome', r: 'Nome', o: 1 }, { k: 'professor', r: 'Professor' }, { k: 'cor', r: 'Cor', t: 'color' }],
+  disciplina: () => [{ k: 'nome', r: 'Nome', o: 1 }, { k: 'cor', r: 'Cor', t: 'color' }],
   turma: () => [{ k: 'nome', r: 'Nome', o: 1 }, { k: 'serie', r: 'Série', o: 1 }, { k: 'curso', r: 'Curso' }, { k: 'turno', r: 'Turno', t: 'sel', op: TURNOS.map(t => [t, t]) }, { k: 'inicios', r: 'Início de cada aula', o: 1, d: 'Separe por vírgula, por exemplo: 07:00, 07:50, 08:40.' }, { k: 'recreio', r: 'Recreio', d: 'Início e fim, por exemplo: 15:30 às 16:00.' }, { k: 'duracao', r: 'Duração da aula, em minutos', t: 'number', o: 1 }],
   categoria: () => [{ k: 'nome', r: 'Nome', o: 1 }]
 };
@@ -1291,6 +1350,7 @@ const telaDuvidas = () => h`<div><button class="limpo" data-ac="modoPorta" data-
   ['Esqueci minha senha.', 'Peça uma senha provisória ao administrador. Ao entrar com ela, você cria outra.'],
   ['Quem pode mudar as coisas?', 'Os administradores mudam tudo. O líder e o vice publicam para a turma. Os alunos mandam sugestões, que aparecem depois de aprovadas.'],
   ['O que o administrador vê?', 'Seu nome, quando você entra e o tipo de aparelho. Nos avisos e enquetes, aparece só quantas pessoas viram, sem os nomes. Ele não vê sua senha nem suas tarefas, notas, lembretes, metas e o que você marcou como estudado.'],
+  ['Quem vê minha presença na chamada?', 'Só você, o líder, o vice-líder e a administração. Você confirma ou reporta um erro em até 7 dias, e o líder ou o vice decide.'],
   ['Alguém vê meu voto nas enquetes?', 'Não. O site mostra só o total de cada opção, até para o administrador.'],
   ['Como recebo os avisos no celular?', 'Depois de entrar, toque em Mais e em Notificações. No iPhone, antes é preciso colocar o SchoolOS na tela de início.'],
   ['Este site é da escola?', 'Não. Foi feito pela turma. Para notas, faltas e avisos oficiais, use os canais da escola e da SEDU.']
@@ -1353,6 +1413,102 @@ function minhaConta() {
 /* pede algo ao servidor, atualiza a tela e conta o resultado */
 async function pede(acao, x, ok) { try { const r = await api(acao, x); await Repo.puxar(true); if (ok) recado(ok); return r; } catch (e) { recado(e.erro); if (e.cod === 'ENTRAR') Repo.saiu(); } }
 const contaDe = id => Conta.contas.find(x => x.id === id) || { nome: '' };
+/* ---------- chamada ---------- */
+let CH = null; // folha aberta: { d, quem, versao, L, feita, sujo }
+async function carregaChamada(d) {
+  const x = CH?.d === d && CH.quem === eu.id ? CH : (CH = { d, quem: eu.id }); x.lendo = true; x.versao = Conta.versao;
+  try { const r = await api('chamada', { d, como: Conta.como }); if (CH !== x || x.sujo) return; Object.assign(x, r, { erro: '', L: r.L.map(y => ({ ...y, s: y.s || 'p' })) }); }
+  catch (e) { x.erro = e.erro; } finally { x.lendo = false; if (CH === x && rota === 'chamada') corpo(); }
+}
+function folhaChamada() {
+  if (!CH || CH.quem !== eu.id) carregaChamada(hoje());
+  else if (CH.versao !== Conta.versao && !CH.sujo && !CH.lendo) carregaChamada(CH.d);
+  const { d, L, feita, erro, sujo } = CH, n = k => L.filter(x => x.s === k).length;
+  const quemDiz = x => !x.conta ? h`<small>Ainda não criou conta</small>` : !feita ? '' : !x.c ? h`<small>Ainda não confirmou</small>` : { ok: h`<small>${ic('ok')}Confirmou</small>`, analise: h`<small class="diz">Reportou um erro</small>`, aceito: h`<small>${ic('ok')}Reporte aceito por ${x.c.por}</small>`, nao: h`<small>Reporte não aceito por ${x.c.por}</small>` }[x.c.r];
+  const Q = Conta.reportes;
+  return h`${Q.length > 0 && h`<section class="bloco reportes"><h2>${Q.length === 1 ? '1 reporte para analisar' : `${Q.length} reportes para analisar`}</h2><ul>${Q.map(x => h`<li><b>${x.nome}</b><span class="meta">${maius(dataLonga(x.d))}</span><p>Está como <b>${presTxt(x.de).toLowerCase()}</b> e diz que o certo é <b>${presTxt(x).toLowerCase()}</b>.</p>${x.txt && h`<p class="cita">“${x.txt}”</p>`}${x.seu ? h`<p class="dica">Este é seu. Quem decide é o outro representante ou a administração.</p>` : h`<div class="linha-ac"><button class="pri" data-ac="analisa" data-p="${x.p}" data-d="${x.d}" data-ok="1">Aceitar</button><button data-ac="analisa" data-p="${x.p}" data-d="${x.d}" data-ok="0">Não aceitar</button></div>`}</li>`)}</ul></section>`}<section class="bloco ch-topo"><div class="campo"><label for="ch-dia">Dia</label><input type="date" id="ch-dia" value="${d}" max="${hoje()}" ${eu.papel !== 'admin' && h`min="${somaDias(hoje(), -7)}"`}></div>
+    ${!temAula(d) && h`<p class="dica">Pelo calendário, não tem aula neste dia.</p>`}
+    ${L && h`<p>${feita ? h`Feita por <b>${feita.nome}</b>, às ${feita.em.slice(11, 16)}.` : 'Todos começam como presentes. Mude só quem atrasou ou faltou e salve.'}</p><p class="ch-soma"><b>${n('p')}</b> ${n('p') === 1 ? 'presente' : 'presentes'}<b>${n('a')}</b> ${n('a') === 1 ? 'atraso' : 'atrasos'}<b>${n('f')}</b> ${n('f') === 1 ? 'falta' : 'faltas'}</p>`}</section>
+    ${erro ? vazio('Não foi possível abrir a chamada', erro) : !L ? h`<p class="dica" role="status">Abrindo a chamada…</p>` : h`<ul class="bloco chamada">${L.map(x => h`<li><div class="ch-n"><b>${x.nome}</b>${quemDiz(x)}</div>
+      <div class="ch-b" role="group" aria-label="${x.nome}">${Object.entries(PRES).map(([k, t]) => h`<button data-ac="marcaPres" data-p="${x.p}" data-s="${k}" class="s-${k}" aria-pressed="${x.s === k ? 'true' : 'false'}">${t}</button>`)}</div>
+      ${x.s === 'a' && h`<label class="ch-h" for="h-${x.p}">Chegou na <select id="h-${x.p}" data-chegou="${x.p}">${opAula(x.n)}</select></label>`}</li>`)}</ul>
+    <div class="ch-salva" ${feita && !sujo && h`hidden`}><button class="pri" data-ac="salvarChamada">${feita ? 'Salvar mudanças' : 'Salvar chamada'}</button></div>`}
+    <p class="dica">É um controle da turma. Não substitui a chamada oficial do professor.</p>`;
+}
+/* conta de aulas: cada dia com chamada vale todas as aulas do dia; quem chegou na 3ª perdeu 2 */
+function contaAulas(P) {
+  const dia = inicios(Repo.get(eu.turma)).length, n = k => P.filter(x => x.s === k).length;
+  const perdeu = P.reduce((t, x) => t + (x.s === 'f' ? dia : x.s === 'a' ? Math.min(dia, (x.n || 1) - 1) : 0), 0), total = P.length * dia;
+  return { dia, total, perdeu, foi: total - perdeu, pct: total ? Math.round((total - perdeu) / total * 100) : 0, p: n('p'), a: n('a'), f: n('f') };
+}
+function minhaPresenca() {
+  const T = Conta.presenca, pend = paraConfirmar();
+  if (!T.length) return vazio('Nenhuma chamada ainda', 'Quando o líder ou o vice fizer a chamada, sua presença aparece aqui.');
+  const meses = [...new Set(T.map(x => x.d.slice(0, 7)))], m = meses.includes(F.mesP) ? F.mesP : meses.at(-1), k = meses.indexOf(m), P = T.filter(x => x.d.startsWith(m)).reverse(), c = contaAulas(P), g = contaAulas(T);
+  const nm = maius(fmt(m + '-01', { month: 'long' })), pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+  const situ = x => !x.c ? (falta1(x) ? 'Falta você conferir' : 'Você não conferiu') : { ok: 'Você confirmou', analise: `Em análise: você disse ${presTxt(x.c).toLowerCase()}`, aceito: `Reporte aceito por ${x.c.por}`, nao: `Reporte não aceito por ${x.c.por}` }[x.c.r];
+  return h`${pend.map(cartaoPres)}<section class="bloco estima"><div class="cal-nav"><h2>${nm} <span>${m.slice(0, 4)}</span></h2><button class="icone" data-ac="mesPres" data-m="${meses[k - 1] || ''}" aria-label="Mês anterior" ${k === 0 && h`disabled`}>${ic('esq')}</button><button class="icone" data-ac="mesPres" data-m="${meses[k + 1] || ''}" aria-label="Próximo mês" ${k === meses.length - 1 && h`disabled`}>${ic('dir')}</button></div>
+      <p class="grande"><strong>${c.foi}</strong> de ${c.total} aulas <span>${c.pct}%</span></p><div class="barra" role="img" aria-label="${c.pct}% de presença em ${nm.toLowerCase()}"><i style="width:${c.pct}%"></i></div>
+      <p>${c.perdeu ? `Você perdeu ${pl(c.perdeu, 'aula', 'aulas')}: ${[c.f && pl(c.f, 'dia de falta', 'dias de falta'), c.a && pl(c.a, 'atraso', 'atrasos')].filter(Boolean).join(' e ')}.` : c.a ? `${pl(c.a, 'atraso', 'atrasos')}, sem perder aula inteira.` : 'Você não perdeu nenhuma aula.'}</p>
+      ${meses.length > 1 && h`<p class="dica">No ano: ${g.foi} de ${g.total} aulas, ${g.pct}%.</p>`}
+      <p class="nota-est"><b>É só uma estimativa.</b> Conta ${c.dia} aulas em cada dia que teve chamada aqui. Quem chega atrasado perde as aulas anteriores à que chegou. O que vale é o registro da escola.</p></section>
+    <section class="bloco" style="margin-top:16px"><h2>Dia a dia</h2><ul class="lista curta">${P.map(x => h`<li><span class="qd">${curta(x.d)}</span><div class="txt"><b>${presTxt(x)}</b><span class="meta"><span>${situ(x)}</span>${x.d >= somaDias(hoje(), -7) && ['ok', 'analise'].includes(x.c?.r) && h`<button class="limpo" data-ac="reporta" data-d="${x.d}">${x.c.r === 'ok' ? 'Reportar erro' : 'Mudar reporte'}</button>`}</span></div></li>`)}</ul></section>
+    <p class="dica" style="margin-top:14px">Só você, o líder, o vice e a administração veem sua presença. Dá para reportar um erro em até 7 dias.</p>`;
+}
+
+/* ---------- montar e mudar o horário ---------- */
+let HO = null;
+function abreHorario(d) {
+  const t = Repo.get(F.turma || eu.turma), hs = inicios(t), enche = a => hs.map((_, i) => a?.[i] || '');
+  const w = new Date().getDay(), prox = somaDias(hoje(), w === 5 ? 3 : w === 6 ? 2 : 1);
+  HO = { t, hs, modo: d.data ? 'dia' : 'semana', dia: +d.dia || +F.diaS || (w > 0 && w < 6 ? w : 1), sem: Object.fromEntries([1, 2, 3, 4, 5].map(k => [k, enche(horSemana(t.id, k)?.aulas)])), data: d.data || prox, prof: Object.fromEntries(lista('disciplina').map(x => [x.id, profDe(x)])), tinha: temHorario(t.id) };
+  HO.antes = JSON.stringify(HO.sem); HO.profAntes = JSON.stringify(HO.prof); HO.um = enche(horDe(t.id, HO.data)?.aulas);
+  abrir(HO.tinha ? 'Mudar horário' : 'Montar horário', h`<form class="jan" id="f-hor"><div id="hor"></div><p class="erro" id="hor-erro" role="alert"></p><label class="caixa" for="hor-cel"><input type="checkbox" id="hor-cel" checked><span>Avisar no celular<small>Quem ligou as notificações recebe na hora.</small></span></label><div class="linha-ac"><button class="pri">Salvar horário</button><button type="button" data-ac="fechar">Cancelar</button></div></form>`);
+  form = $('#f-hor'); pintaHor();
+  $('#f-hor').onchange = e => { if (e.target.id !== 'hor-data' || !e.target.value) return; HO.data = e.target.value; HO.um = enche(horDe(t.id, HO.data)?.aulas); pintaHor(); };
+  $('#f-hor').onsubmit = e => {
+    e.preventDefault(); guardaHor(); const nm = ['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'], er = $('#hor-erro');
+    if (HO.modo === 'dia') {
+      if (!HO.data || HO.data < hoje()) { er.textContent = 'Escolha hoje ou um dia que ainda vai chegar.'; return; }
+      if (JSON.stringify(HO.um) === JSON.stringify(enche(horSemana(t.id, deIso(HO.data).getDay())?.aulas)) && !horDia(t.id, HO.data)) { er.textContent = 'Está igual ao horário normal. Mude alguma aula.'; return; }
+      return mandaHor({ data: HO.data, aulas: HO.um }, `${maius(dataLonga(HO.data))}: ${HO.um.map(a => a ? nomeDe(a) : 'sem aula').join(', ')}.`);
+    }
+    if (!Object.values(HO.sem).flat().some(Boolean)) { er.textContent = 'Escolha pelo menos uma matéria.'; return; }
+    const A = JSON.parse(HO.antes), dif = [1, 2, 3, 4, 5].flatMap(k => HO.sem[k].map((a, i) => a !== A[k][i] && `${nm[k]}, ${i + 1}ª aula: ${a ? nomeDe(a) : 'sem aula'}`).filter(Boolean));
+    /* só vai o que esta pessoa mudou, para não desfazer o que outra acabou de salvar */
+    mandaHor({ dias: Object.fromEntries([1, 2, 3, 4, 5].filter(k => JSON.stringify(HO.sem[k]) !== JSON.stringify(A[k])).map(k => [k, HO.sem[k]])), prof: JSON.stringify(HO.prof) === HO.profAntes ? undefined : HO.prof }, !HO.tinha ? 'As aulas da semana já estão no site.' : dif.length > 3 ? `${dif.slice(0, 2).join('. ')} e mais ${dif.length - 2} mudanças.` : dif.join('. ') + '.');
+  };
+}
+function guardaHor() {
+  if (!HO || !$('#hor')) return;
+  const a = [...document.querySelectorAll('#hor [data-aula]')].map(e => e.value);
+  if (a.length) { if (HO.modo === 'dia') HO.um = a; else HO.sem[HO.dia] = a; }
+  document.querySelectorAll('#hor [data-prof]').forEach(e => { HO.prof[e.dataset.prof] = e.value.trim(); });
+}
+function pintaHor() {
+  const dia = HO.modo === 'dia', A = dia ? HO.um : HO.sem[HO.dia], aberto = $('#hor details')?.open;
+  por($('#hor'), h`<div class="abas">${[['semana', 'Toda semana'], ['dia', 'Só um dia']].map(([k, n]) => h`<button type="button" data-ac="horModo" data-k="${k}" aria-pressed="${k === HO.modo ? 'true' : 'false'}">${n}</button>`)}</div>
+    ${dia ? h`<p class="dica">Para quando um professor faltar ou trocarem a aula. O horário normal volta sozinho no outro dia.</p><div class="campo"><label for="hor-data">Dia da mudança</label><input type="date" id="hor-data" value="${HO.data}" min="${hoje()}"></div>${horDia(HO.t.id, HO.data) && h`<div><button type="button" data-ac="horNormal">Voltar ao horário normal neste dia</button></div>`}`
+      : h`<div class="abas">${['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].map((n, i) => h`<button type="button" data-ac="horDia" data-n="${i + 1}" aria-pressed="${i + 1 === HO.dia ? 'true' : 'false'}">${n}</button>`)}</div>`}
+    <div class="hor-l">${HO.hs.map((hr, i) => h`<label for="aula-${i}"><span><b>${i + 1}ª aula</b><small>${hr} às ${fimDaAula(HO.t, i)}</small></span><select id="aula-${i}" data-aula="${i}">${op(opDisc(), 'Sem aula').map(([v, n]) => h`<option value="${v}" ${A[i] === v && h`selected`}>${n}</option>`)}</select></label>`)}</div>
+    ${!dia && h`<details class="mais-op" ${aberto && h`open`}><summary>Professores</summary><div>${opDisc().map(([id, n]) => h`<div class="campo"><label for="prof-${id}">${n}</label><input id="prof-${id}" data-prof="${id}" value="${HO.prof[id] || ''}" maxlength="60" autocomplete="off"></div>`)}</div></details>`}`);
+}
+async function mandaHor(x, texto) {
+  const bt = $('#f-hor .pri'), avisar = $('#hor-cel').checked, em = agoraTxt(), t = HO.t.id; bt.disabled = true;
+  if (!NA_WEB) { // só neste aparelho: grava direto
+    const base = { tipo: 'horario', turma: t, criadoEm: em, atualizadoEm: em };
+    if (x.dias) for (const k of [1, 2, 3, 4, 5]) if (x.dias[k]) Repo.salvar({ ...base, id: horSemana(t, k)?.id || `hor-${t}-${k}`, dia: k, aulas: x.dias[k] });
+    if (x.data) { const r = horDia(t, x.data); if (x.normal) { if (r) Repo.salvar({ ...r, apagado: true, atualizadoEm: em }); } else Repo.salvar({ ...base, id: r?.id || `hor-${t}-${x.data}`, data: x.data, aulas: x.aulas }); }
+    if (x.prof) Repo.salvar({ ...base, id: `hor-${t}-prof`, aulas: [], prof: x.prof });
+    form = null; jan.close(); return recado('Horário salvo.');
+  }
+  try {
+    const r = await api('horario', { ...x, turma: t, texto, avisar, como: Conta.como });
+    form = null; jan.close(); await Repo.puxar(true);
+    recado(!r.mudou ? 'Nada mudou no horário.' : r.n ? `Horário salvo. ${r.n} ${r.n === 1 ? 'aparelho avisado' : 'aparelhos avisados'}.` : 'Horário salvo. A turma já vê a mudança.');
+  } catch (e) { bt.disabled = false; $('#hor-erro').textContent = e.erro; }
+}
+
 /* ---------- novo e visto: conta como visto o cartão que ficou um segundo na tela, ou o item aberto ---------- */
 function marcaVisto(ids) {
   if (!NA_WEB || !Conta.dentro || Conta.como) return;
@@ -1450,12 +1606,36 @@ const Acoes = {
   oficializar(d) { const r = Repo.get(d.id); confirmar('Tornar oficial', `“${r.titulo}” vai aparecer com o selo Oficial para: ${alcance(r)}. Fonte informada: ${r.fonte}.`, 'Tornar oficial', () => { if (!publicado(Repo.get(d.id))) Repo.avisarCelular(d.id); revisar(Repo.get(d.id), { status: 'oficial' }, 'Conferiu e tornou oficial'); recado('Agora é oficial.'); }, h`<label class="campo linha"><input type="checkbox" id="conf" required>Conferi com a fonte</label>`); },
   recusar(d) { confirmar('Recusar sugestão', 'Quem enviou vai ver o motivo e pode corrigir.', 'Recusar', x => { revisar(Repo.get(d.id), { status: 'recusado', motivo: x.motivo.trim() }, 'Recusou'); recado('Sugestão recusada.'); }, h`<div class="campo"><label for="r-m">Motivo</label><input id="r-m" name="motivo" required maxlength="200"></div>`); },
   resolver(d) { Repo.salvar({ ...Repo.get(d.id), estado: 'resolvido', atualizadoEm: agoraTxt() }); recado('Marcado como resolvido.'); },
-  horario(d) {
+  horario(d) { if (cuidaTurma()) abreHorario(d); },
+  horModo(d) { guardaHor(); HO.modo = d.k; pintaHor(); },
+  horDia(d) { guardaHor(); HO.dia = +d.n; pintaHor(); },
+  async horNormal() { await mandaHor({ data: HO.data, normal: true }, `${maius(dataLonga(HO.data))}: volta o horário normal.`); },
+  marcaPres(d) { const x = CH.L.find(y => y.p === d.p); x.s = d.s; x.n = d.s === 'a' ? x.n || 1 : 0; CH.sujo = true; corpo(); document.querySelector(`[data-ac=marcaPres][data-p="${d.p}"][data-s="${d.s}"]`)?.focus({ preventScroll: true }); },
+  async analisa(d) {
+    const x = Conta.reportes.find(y => y.p === d.p && y.d === d.d); if (!x) return;
+    if (CH?.sujo && CH.d === x.d) return recado('Salve a chamada antes de analisar.');
+    await pede('analisar', { p: x.p, d: x.d, em: x.em, ok: d.ok === '1', como: Conta.como }, d.ok === '1' ? `Aceito. ${x.nome} agora está como ${presTxt(x).toLowerCase()}.` : `Não aceito. ${x.nome} continua como ${presTxt(x.de).toLowerCase()}.`);
+  },
+  async salvarChamada() {
+    const b = document.querySelector('.ch-salva .pri'); if (b) b.disabled = true;
+    try { const r = await api('salvarChamada', { d: CH.d, como: Conta.como, L: CH.L.map(({ p, s, n }) => ({ p, s, n: s === 'a' ? n || 1 : 0 })) }); CH.sujo = false; CH.versao = ''; await Repo.puxar(true); recado(r.n ? `Chamada salva. ${r.n} ${r.n === 1 ? 'aparelho avisado' : 'aparelhos avisados'}.` : 'Chamada salva. Cada pessoa já pode confirmar.'); }
+    catch (e) { recado(e.erro); } corpo();
+  },
+  verChamada(d) { F.chamada = d.k; corpo(); },
+  async confirmaPres(d) { const x = Conta.presenca.find(y => y.d === d.d); if (x) await pede('responder', { d: x.d, s: x.s, n: x.n }, 'Presença confirmada.'); },
+  reporta(d) {
+    const x = Conta.presenca.find(y => y.d === d.d); if (!x) return;
+    const j = x.c || {};
+    confirmar('Reportar erro', `Você está como ${presTxt(x).toLowerCase()}. Diga o que aconteceu. O líder ou o vice analisa e decide.`, 'Enviar reporte', async v => {
+      const n = v.s === 'a' ? +v.n : 0; if (v.s === x.s && n === (x.n || 0)) return recado('Isso é igual ao que já está marcado.');
+      await pede('responder', { d: x.d, s: v.s, n, txt: v.txt }, 'Reporte enviado. Agora é com o líder ou o vice.');
+    }, h`<fieldset class="escolhas"><legend class="so-leitor">O que aconteceu</legend>${Object.entries({ p: 'Eu estava presente', a: 'Cheguei atrasado', f: 'Eu faltei' }).map(([k, n]) => h`<label class="caixa" for="ds-${k}"><input type="radio" id="ds-${k}" name="s" value="${k}" required ${j.s === k && h`checked`}><span>${n}</span></label>`)}</fieldset><div class="campo" id="ds-aula" ${j.s !== 'a' && h`hidden`}><label for="ds-n">Chegou em que aula?</label><select id="ds-n" name="n">${opAula(j.n)}</select></div><div class="campo"><label for="ds-t">Explique <span class="dica">(opcional)</span></label><input id="ds-t" name="txt" maxlength="140" value="${j.txt || ''}" autocomplete="off"><small>Não precisa contar motivo pessoal nem de saúde.</small></div>`);
+  },
+  mesPres(d) { F.mesP = d.m; corpo(); },
+  formatura() {
     if (!Regras.administrar(eu)) return;
-    if (!lista('disciplina').length) return recado('Cadastre as disciplinas primeiro, em Cadastros.');
-    const t = Repo.get(d.turma), g = Repo.tudo().find(r => r.tipo === 'horario' && r.turma === d.turma && r.dia === +d.dia);
-    confirmar(`${['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'][d.dia]}, ${t.nome}`, 'Escolha a disciplina de cada aula.', 'Salvar', x => { const em = agoraTxt(); Repo.salvar({ id: g?.id || `hor-${t.id}-${d.dia}`, tipo: 'horario', turma: t.id, dia: +d.dia, criadoEm: em, ...g, atualizadoEm: em, aulas: inicios(t).map((_, i) => x['a' + i]) }); recado('Horário salvo.'); },
-      inicios(t).map((hr, i) => h`<div class="campo"><label for="a${i}">${hr}</label><select id="a${i}" name="a${i}">${op(opDisc(), 'Sem aula').map(([v, n]) => h`<option value="${v}" ${g?.aulas[i] === v && h`selected`}>${n}</option>`)}</select></div>`));
+    const t = Repo.get(eu.turma);
+    confirmar('Data da formatura', 'Aparece como contagem regressiva no início de todo mundo. Deixe em branco para tirar.', 'Salvar', v => { Repo.salvar({ ...t, formatura: v.f, atualizadoEm: agoraTxt() }); recado(v.f ? 'Contagem da formatura ligada.' : 'Contagem da formatura desligada.'); }, h`<div class="campo"><label for="f-form">Data</label><input type="date" id="f-form" name="f" min="${hoje()}" max="2029-12-31" value="${t.formatura || ''}"></div>`);
   },
   mes(d) { if (+d.n) { const [a, m] = F.mes.split('-').map(Number); F.mes = noAno(iso(new Date(a, m - 1 + +d.n, 1)).slice(0, 7)); F.dia = ''; } else { F.mes = noAno(hoje().slice(0, 7)); F.dia = hoje(); } corpo(); },
   materia(d) { F.disc = d.id; corpo(); scrollTo(0, 0); }, verCal(d) { F.ver = d.k; F.dia = ''; corpo(); }, verMes() { F.dia = ''; corpo(); },
@@ -1466,7 +1646,7 @@ const Acoes = {
   papeis() {
     if (NA_WEB) return abrir('Testar como', h`<div class="jan"><p>Veja o site como a turma vê. As regras valem de verdade: como aluno, o que você enviar vai para a revisão.</p><div class="pessoas">${[['', 'Administrador', 'Sua função de verdade.'], ['representante', 'Representante', 'Como o líder e o vice-líder.'], ['aluno', 'Aluno', 'Como o resto da turma.']].map(([p, n, f]) => h`<button data-ac="verComo" data-p="${p}" aria-pressed="${p === Conta.como ? 'true' : 'false'}"><span>${n}<small>${f}</small></span></button>`)}</div></div>`);
     abrir('Ver no modo', h`<div class="jan"><p>Troque para ver o app como cada pessoa veria. Seus dados são os mesmos em todos os modos.</p><div class="pessoas">${PAPEIS.map(p => h`<button data-ac="papel" data-id="${p.id}" aria-pressed="${p.id === eu.papel ? 'true' : 'false'}"><span>${p.rotulo}<small>${p.faz}</small></span></button>`)}</div></div>`); },
-  async verComo(d) { if (jan.open) jan.close(); if (Repo.pendentes) return recado('Espere terminar de salvar e tente de novo.'); Conta.como = d.p; await Repo.puxar(true); zeraFiltros(); if (rota === 'inicio' || !podeAbrir(rota)) { rota = 'inicio'; history.replaceState(null, '', '#inicio'); } desenha(true); recado(d.p ? `Você está testando como ${d.p}.` : 'De volta à administração.'); },
+  async verComo(d) { if (jan.open) jan.close(); if (Repo.pendentes) return recado('Espere terminar de salvar e tente de novo.'); Conta.como = d.p; CH = null; await Repo.puxar(true); zeraFiltros(); if (rota === 'inicio' || !podeAbrir(rota)) { rota = 'inicio'; history.replaceState(null, '', '#inicio'); } desenha(true); recado(d.p ? `Você está testando como ${d.p}.` : 'De volta à administração.'); },
   papel(d) { pref.papel = d.id; guardaPref(); quemSou(); jan.close(); zeraFiltros(); if (Telas[rota].admin && !Regras.administrar(eu)) { rota = 'inicio'; location.hash = 'inicio'; } desenha(true); },
   ir(d) { location.hash = d.tipo; },
   souEu(d) { const p = opcoes.L[+d.n]; document.querySelectorAll('#escolha button').forEach(b => { b.disabled = true; }); segue(p.id, p); },
@@ -1510,6 +1690,9 @@ const Acoes = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-ac]'); if (b && !['feita', 'estudei'].includes(b.dataset.ac)) Acoes[b.dataset.ac]?.({ ...b.dataset }); });
 document.addEventListener('change', e => {
+  if (e.target.id === 'ch-dia') { const v = e.target.value; if (!v) return; if (CH?.sujo) { e.target.value = CH.d; return confirmar('Trocar de dia', 'As marcações que você ainda não salvou vão se perder.', 'Trocar mesmo assim', () => { CH = null; carregaChamada(v); corpo(); }); } CH = null; carregaChamada(v); return corpo(); }
+  if (e.target.name === 's' && $('#ds-aula')) { $('#ds-aula').hidden = e.target.value !== 'a'; return; }
+  if (e.target.dataset.chegou) { CH.L.find(y => y.p === e.target.dataset.chegou).n = +e.target.value; CH.sujo = true; const b = document.querySelector('.ch-salva'); if (b) b.hidden = false; return; }
   if (e.target.dataset.tema) return guardaTema({ [e.target.dataset.tema]: e.target.value });
   if (e.target.dataset.ac === 'feita') return Acoes.feita(e.target.dataset);
   if (e.target.dataset.ac === 'estudei') {

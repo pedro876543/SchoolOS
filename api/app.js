@@ -199,12 +199,34 @@ async function salvar(u, r) {
 async function votos() { const [l] = await banco(['HGETALL', 'so:votos']), V = {}; for (let i = 0; i < (l || []).length; i += 2) { const [e, p] = l[i].split(':'); (V[e] ??= []).push([p, +l[i + 1]]); } return V; }
 const visivel = r => r && !r.apagado && ['oficial', 'aluno'].includes(r.status);
 
+/* ---------- chamada da turma ----------
+   so:pres:<pessoa> guarda, por dia, o que o líder marcou ("2027-03-10") e o que a pessoa respondeu ("2027-03-10#c").
+   O aluno nunca muda a própria marcação: ele confirma ou reporta, e o líder, o vice ou a administração decide.
+   A resposta tem r: 'ok' (confirmou), 'analise', 'aceito' ou 'nao'. so:rep é a fila dos reportes em análise. */
+const cuida = u => papelDe(u) !== 'aluno'; // líder, vice e administradores
+const diaMenos = n => new Date(Date.now() - 108e5 - n * 864e5).toISOString().slice(0, 10);
+const presencas = l => { const M = mapa(l); return Object.keys(M).filter(k => dataOk(k) && M[k]).sort().map(d => ({ d, ...M[d], c: M[d + '#c'] || null })); };
+const marca = x => { if (!['p', 'a', 'f'].includes(x?.s)) throw new Falha(400, 'Escolha presente, atraso ou falta.'); if (x.s === 'a' && !(Number.isInteger(x.n) && x.n >= 1 && x.n <= 12)) throw new Falha(400, 'Escolha em que aula a pessoa chegou.'); return { s: x.s, n: x.s === 'a' ? x.n : 0 }; };
+const mesma = (a, b) => !!a && !!b && a.s === b.s && (a.n || 0) === (b.n || 0);
+const comoEsta = m => m.s === 'p' ? 'presente' : m.s === 'f' ? 'com falta' : `com atraso, chegou na ${m.n}ª aula`;
+function diaDaChamada(u, d) {
+  if (!cuida(u)) throw new Falha(403, 'Só o líder, o vice-líder e a administração fazem a chamada.');
+  if (!dataOk(d) || d > diaMenos(0)) throw new Falha(400, 'Escolha o dia de hoje ou um dia que já passou.');
+  if (!ehAdmin(u) && d < diaMenos(7)) throw new Falha(403, 'A chamada pode ser corrigida por até 7 dias. Depois, fale com a administração.');
+}
+
+async function fila(l, U, u) { // reportes esperando análise, do mais antigo para o mais novo
+  const F = Object.values(mapa(l)).filter(Boolean); if (!F.length) return [];
+  const T = await turma();
+  return F.filter(x => T.some(p => p.id === x.p)).sort((a, b) => a.em - b.em).map(x => ({ ...x, nome: U.find(y => y.pid === x.p)?.nome || curto(T.find(p => p.id === x.p), T), seu: !ehAdmin(u) && x.p === u.pid }));
+}
+
 async function dados(real, v, como) {
   const u = finge(real, como);
   const publica = papelDe(u) !== 'aluno', [g, p, w] = await banco(['GET', 'so:v'], ['GET', 'so:pv:' + u.id], ['GET', 'so:vv']), atual = `${g || 0}.${p || 0}${publica ? '.' + (w || 0) : ''}`;
   if (v === atual) return { v, igual: true };
   const L = papelDe(u) === 'dono' ? await turma() : null, lg = L ? (await banco(['LRANGE', 'so:log', 0, 299]))[0] : [];
-  const [e, m, us, vi] = await banco(['HGETALL', 'so:escola'], ['HGETALL', 'so:p:' + u.id], ['HGETALL', 'so:usuarios'], ['HGETALL', 'so:vistos']), V = await votos(), VI = mapa(vi);
+  const [e, m, us, vi, pr, ch, rp] = await banco(['HGETALL', 'so:escola'], ['HGETALL', 'so:p:' + u.id], ['HGETALL', 'so:usuarios'], ['HGETALL', 'so:vistos'], ['HGETALL', 'so:pres:' + real.pid], ['HGET', 'so:dias', diaMenos(0)], ['HGETALL', 'so:rep']), V = await votos(), VI = mapa(vi);
   const adm = ehAdmin(u), U = Object.values(mapa(us)).filter(Boolean), escola = [];
   for (const r of Object.values(mapa(e))) {
     if (!r) continue;
@@ -222,6 +244,8 @@ async function dados(real, v, como) {
   }
   if (publica) for (const r of escola) if (['aviso', 'enquete'].includes(r.tipo) && visivel(r) && (adm || r.autor === u.id)) viram[r.id] = U.filter(x => x.id !== r.autor && (VI[x.id] || []).includes(r.id)).length;
   return {
+    reportes: publica ? await fila(rp, U, u) : undefined,
+    presenca: presencas(pr), chamadaHoje: !!ch,
     enquetes, viram, pessoasTotal: U.length, vistos: VI[u.id] || [],
     v: atual, escola, pessoal: Object.values(mapa(m)).filter(Boolean), pessoas,
     eu: { id: u.id, nome: u.nome, papel: papelDe(u), cargo: u.cargo || '', trocar: !!u.trocar, testa: ehAdmin(real) },
@@ -375,6 +399,97 @@ const ComConta = {
       : r.tipo === 'evento' ? { t: ({ prova: 'Prova marcada: ', trabalho: 'Entrega marcada: ' }[r.categoria] || 'Nova data: ') + corta(r.titulo, 60), b: `Dia ${dia}${r.hora ? ', às ' + r.hora : ''}.${opcoesDe({ opcoes: r.estudar }).length ? ' Veja o que estudar.' : ''}` } : { t: 'Novo material', b: corta(r.titulo, 120) };
     return { n: await notifica(req, () => true, { ...m, id: r.id }) };
   },
+  /* folha de um dia, para quem faz a chamada */
+  async chamada(u, x) {
+    const q = finge(u, x.como), d = String(x.d || ''); diaDaChamada(q, d);
+    const L = await turma(), [us, f, ...P] = await banco(['HGETALL', 'so:usuarios'], ['HGET', 'so:dias', d], ...L.map(p => ['HMGET', 'so:pres:' + p.id, d, d + '#c'])), U = Object.values(mapa(us)).filter(Boolean);
+    return { feita: ler(f), L: L.map((p, i) => { const c = U.find(y => y.pid === p.id), m = ler(P[i]?.[0]); return { p: p.id, nome: c?.nome || curto(p, L), conta: !!c, s: m?.s || '', n: m?.n || 0, c: ler(P[i]?.[1]) }; }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')) };
+  },
+  async salvarChamada(u, x, res, req) {
+    const q = finge(u, x.como), d = String(x.d || ''); diaDaChamada(q, d);
+    const T = await turma(), M = new Map();
+    for (const y of Array.isArray(x.L) ? x.L.slice(0, 90) : []) if (T.some(p => p.id === y?.p)) M.set(y.p, marca(y));
+    if (!M.size) throw new Falha(400, 'A chamada está vazia.');
+    await freio('chamada:' + u.id, 60, 3600);
+    const ids = [...M.keys()], antes = await banco(...ids.map(p => ['HMGET', 'so:pres:' + p, d, d + '#c'])), em = Date.now(), cmds = []; let mudou = 0;
+    ids.forEach((p, i) => {
+      const a = ler(antes[i]?.[0]), c = ler(antes[i]?.[1]), n = M.get(p); if (mesma(a, n)) return;
+      mudou++; cmds.push(['HSET', 'so:pres:' + p, d, JSON.stringify({ ...n, em })]);
+      if (!c) return;
+      if (c.r !== 'analise') cmds.push(['HDEL', 'so:pres:' + p, d + '#c']); // mudou depois da resposta: a pessoa confere de novo
+      else if (mesma(c, n)) cmds.push(['HSET', 'so:pres:' + p, d + '#c', JSON.stringify({ ...c, r: 'aceito', por: u.nome })], ['HDEL', 'so:rep', p + ':' + d]);
+      else cmds.push(['HSET', 'so:rep', p + ':' + d, JSON.stringify({ p, d, de: n, s: c.s, n: c.n, txt: c.txt, em: c.em })]);
+    });
+    await banco(...cmds, ['HSET', 'so:dias', d, JSON.stringify({ nome: u.nome, em: agora() })], ['INCR', 'so:v']);
+    let n = 0;
+    if (d === diaMenos(0) && (await banco(['HSETNX', 'so:avisados', 'chamada-' + d, agora()]))[0]) {
+      const [us] = await banco(['HGETALL', 'so:usuarios']), quem = {}; for (const y of Object.values(mapa(us))) if (y && M.has(y.pid)) quem[y.id] = comoEsta(M.get(y.pid));
+      for (const t of new Set(Object.values(quem))) n += await notifica(req, o => quem[o.uid] === t, { t: 'Confira sua presença', b: `Hoje você está ${t}. Toque para confirmar ou reportar um erro.`, id: 'chamada' });
+    }
+    return { mudou, n };
+  },
+  /* a pessoa confirma a própria marcação ou reporta o que acha errado; a marcação só muda depois da análise */
+  async responder(u, x, res, req) {
+    const d = String(x.d || ''), r = marca(x);
+    if (!dataOk(d) || d < diaMenos(7)) throw new Falha(403, 'O prazo para responder é de 7 dias.');
+    const [a, b] = await banco(['HGET', 'so:pres:' + u.pid, d], ['HGET', 'so:pres:' + u.pid, d + '#c']), m = ler(a), c = ler(b), rep = u.pid + ':' + d;
+    if (!m) throw new Falha(404, 'A chamada deste dia ainda não foi feita.');
+    if (c && ['aceito', 'nao'].includes(c.r)) throw new Falha(403, 'Este dia já foi analisado. Se ainda estiver errado, fale com o líder ou o vice.');
+    await freio('responder:' + u.id, 40, 3600);
+    const igual = mesma(m, r), v = { ...r, r: igual ? 'ok' : 'analise', txt: igual ? '' : corta(x.txt, 140), em: Date.now() };
+    await banco(['HSET', 'so:pres:' + u.pid, d + '#c', JSON.stringify(v)], igual ? ['HDEL', 'so:rep', rep] : ['HSET', 'so:rep', rep, JSON.stringify({ p: u.pid, d, de: { s: m.s, n: m.n }, s: v.s, n: v.n, txt: v.txt, em: v.em })], ['INCR', 'so:pv:' + u.id], ['INCR', 'so:vv']);
+    if (!igual && !c) {
+      const U = Object.values(mapa((await banco(['HGETALL', 'so:usuarios']))[0])).filter(Boolean), L = U.filter(y => y.cargo && y.id !== u.id), vai = (L.length ? L : U.filter(y => y.pid === DONO && y.id !== u.id)).map(y => y.id);
+      await notifica(req, o => vai.includes(o.uid), { t: 'Reporte na chamada', b: `${u.nome} reportou um erro. Toque para analisar.`, id: 'chamada' });
+    }
+    return { ok: true, analise: !igual };
+  },
+  /* líder, vice ou administração decide um reporte. Ninguém analisa o próprio, a não ser a administração */
+  async analisar(u, x, res, req) {
+    const q = finge(u, x.como), p = String(x.p || ''), d = String(x.d || '');
+    if (!cuida(q)) throw new Falha(403, 'Só o líder, o vice-líder e a administração analisam os reportes.');
+    if (!ehAdmin(q) && p === u.pid) throw new Falha(403, 'Você não pode analisar o seu próprio reporte. Peça para o vice, o líder ou a administração.');
+    if (!dataOk(d) || !/^\w{1,40}$/.test(p)) throw new Falha(400, 'Reporte inválido.');
+    const [a] = await banco(['HGET', 'so:pres:' + p, d + '#c']), c = ler(a);
+    if (c?.r !== 'analise') throw new Falha(409, 'Este reporte já foi analisado.');
+    if (c.em !== x.em) throw new Falha(409, 'A pessoa mudou o reporte. Confira de novo.');
+    await banco(...(x.ok ? [['HSET', 'so:pres:' + p, d, JSON.stringify({ s: c.s, n: c.n || 0, em: Date.now() })]] : []), ['HSET', 'so:pres:' + p, d + '#c', JSON.stringify({ ...c, r: x.ok ? 'aceito' : 'nao', por: u.nome })], ['HDEL', 'so:rep', p + ':' + d], ['INCR', 'so:v']);
+    const dono = Object.values(mapa((await banco(['HGETALL', 'so:usuarios']))[0])).find(y => y?.pid === p);
+    if (dono) await notifica(req, o => o.uid === dono.id, { t: x.ok ? 'Reporte aceito' : 'Reporte não aceito', b: `Dia ${d.split('-').reverse().slice(0, 2).join('/')}: ${x.ok ? 'sua presença foi corrigida.' : 'a marcação foi mantida.'}`, id: 'chamada' });
+    return { ok: true };
+  },
+  /* horário: o da semana, a mudança de um dia só e os professores */
+  async horario(u, x, res, req) {
+    const q = finge(u, x.como); if (!cuida(q)) throw new Falha(403, 'Só o líder, o vice-líder e a administração mudam o horário.');
+    const t = String(x.turma || ''); if (!/^[\w-]{1,40}$/.test(t)) throw new Falha(400, 'Turma inválida.');
+    const lista = a => { if (!Array.isArray(a) || a.length > 12 || !a.every(i => typeof i === 'string' && /^[\w-]{0,60}$/.test(i))) throw new Falha(400, 'Horário inválido.'); return a; };
+    await freio('horario:' + u.id, 60, 3600);
+    const E = Object.values(mapa((await banco(['HGETALL', 'so:escola']))[0])).filter(r => r?.tipo === 'horario' && !r.apagado && r.turma === t), em = agora(), hojeD = diaMenos(0), cmds = [];
+    const grava = (a, id, r) => cmds.push(['HSET', 'so:escola', a?.id || id, JSON.stringify({ criadoEm: em, ...a, ...r, id: a?.id || id, tipo: 'horario', turma: t, autor: u.id, atualizadoEm: em, ts: Date.now() })]);
+    const tinha = E.some(r => r.dia && r.aulas?.some(Boolean));
+    let mudou = 0;
+    if (x.dias && typeof x.dias === 'object') for (const k of [1, 2, 3, 4, 5]) if (x.dias[k]) {
+      const n = lista(x.dias[k]), a = E.find(r => r.dia === k), v = a?.aulas || [];
+      if (n.every((i, j) => i === (v[j] || '')) && n.length >= v.length) continue;
+      const mu = Object.fromEntries(Object.entries(a?.mudou || {}).filter(([, d]) => d >= diaMenos(7)));
+      if (tinha) n.forEach((i, j) => { if (i !== (v[j] || '')) mu[j] = hojeD; });
+      grava(a, `hor-${t}-${k}`, { dia: k, aulas: n, mudou: mu }); mudou++;
+    }
+    if (x.data) {
+      if (!dataOk(x.data) || x.data < hojeD) throw new Falha(400, 'Escolha hoje ou um dia que ainda vai chegar.');
+      const a = E.find(r => r.data === x.data);
+      if (x.normal) { if (a) { cmds.push(['HSET', 'so:escola', a.id, JSON.stringify({ ...a, apagado: true, autor: u.id, atualizadoEm: em, ts: Date.now() })]); mudou++; } }
+      else { const n = lista(x.aulas); if (JSON.stringify(n) !== JSON.stringify(a?.aulas)) { grava(a, `hor-${t}-${x.data}`, { data: x.data, aulas: n }); mudou++; } }
+    }
+    if (x.prof && typeof x.prof === 'object') {
+      const p = Object.fromEntries(Object.entries(x.prof).filter(([k]) => /^[\w-]{1,60}$/.test(k)).slice(0, 60).map(([k, v]) => [k, limpa(v).slice(0, 60)])), a = E.find(r => r.prof);
+      if (JSON.stringify(p) !== JSON.stringify(a?.prof || {})) { grava(a, `hor-${t}-prof`, { aulas: [], prof: p }); }
+    }
+    if (cmds.length) await banco(...cmds, ['INCR', 'so:v']);
+    let n = 0;
+    if (mudou && x.avisar) { n = await notifica(req, () => true, { t: x.data ? 'Mudança no horário' : tinha ? 'O horário mudou' : 'O horário da semana saiu', b: corta(x.texto, 140) || 'Toque para ver.', id: 'horarios' }); }
+    return { mudou: cmds.length, n };
+  },
   salvar: async (u, x) => ({ r: await salvar(finge(u, x.como), x.r) }),
   async continuar(u, x, res, req) { await visita(req, u, 'Continuou conectado'); return { ok: true }; },
   async senha(u, x, res) {
@@ -423,6 +538,8 @@ const SoDono = {
     const fora = U.filter(u => !novos.some(p => p.id === u.pid));
     if (fora.length) throw new Falha(400, `Já tem conta e saiu da lista: ${fora.map(u => u.nome).join(', ')}. Remova a conta antes de tirar o nome.`);
     for (const u of U) { const n = u.apelido || curto(novos.find(p => p.id === u.pid), novos); if (n !== u.nome) cmds.push(gravaUsuario({ ...u, nome: n })); }
+    for (const o of antes) if (!novos.some(p => p.id === o.id)) cmds.push(['DEL', 'so:pres:' + o.id]); // saiu da turma: a presença sai junto
+    const rep = Object.keys(mapa((await banco(['HGETALL', 'so:rep']))[0])).filter(k => !novos.some(p => k.startsWith(p.id + ':'))); if (rep.length) cmds.push(['HDEL', 'so:rep', ...rep]);
     await banco(['SET', 'so:turma', JSON.stringify(novos)], ...cmds, ['INCR', 'so:v']);
     return { total: novos.length };
   },
